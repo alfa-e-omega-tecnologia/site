@@ -1,0 +1,33 @@
+name: Atlas Sentinela - dados diários
+on:
+  schedule:
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/atlas-sentinela.yml'
+      - 'observatorio-militarizacao/coletar.py'
+permissions:
+  contents: write
+concurrency:
+  group: atlas-sentinela
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atualizar indicadores públicos
+        run: python3 observatorio-militarizacao/coletar.py
+      - name: Validar contrato JSON
+        run: python3 -m json.tool observatorio-militarizacao/dados.json > /dev/null
+      - name: Commit somente da base de dados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add observatorio-militarizacao/dados.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(atlas): atualizar indicadores públicos do Sentinela"
+          git pull --rebase origin main
+          git push origin HEAD:main
