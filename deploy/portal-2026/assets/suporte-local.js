@@ -48,7 +48,7 @@ const syncDevice = () => {
   const notNeeded = scoped || productOnly;
   deviceField.hidden = notNeeded;
   device.disabled = notNeeded;
-  device.required = !notNeeded;
+  device.required = !notNeeded && service.value !== serviceOptions.lojas.label;
   if (modality) { byId('modalidade-campo').hidden=notNeeded; modality.disabled=notNeeded; }
   if (packField && pack) {
     const isFormat = service.value === formatService;
@@ -79,7 +79,7 @@ form.addEventListener('submit', event => {
     Object.hasOwn(mediaRates,service.value) ? 'Valor de referência: '+(window.AOPrecos?.format(window.AOPrecos.get(priceKeyByLabel[service.value]),true)??mediaRates[service.value]) : '',
     modality && !modality.disabled && Object.hasOwn(modalityLabels,modality.value) ? 'Modalidade: '+modalityLabels[modality.value] : '',
     pack && !pack.disabled && Object.hasOwn(packageLabels,pack.value) ? 'Pacote: ' + packageLabels[pack.value] + (window.AOPrecos ? ' · ' + window.AOPrecos.format(window.AOPrecos.get(pack.value),true) : '') : '',
-    device.disabled ? '' : 'Equipamento: ' + device.value,
+    device.disabled || !device.value ? '' : 'Equipamento: ' + device.value,
     issue.value.trim() ? 'O que está acontecendo: ' + issue.value.trim() : '',
     'Como funciona a avaliação e qual é o prazo estimado?'
   ].filter(Boolean).join('\n');
