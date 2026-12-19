@@ -1,0 +1,132 @@
+/* Preserve the desktop composition; give narrow screens their own rhythm. */
+.ao-menu-toggle[hidden], #ao-primary-menu[hidden] {display:none!important}
+.ao-menu-toggle {
+  display:inline-flex;align-items:center;justify-content:center;gap:.42rem;
+  min-height:44px;padding:.4rem .72rem;background:#55cdb719;
+  border:1px solid var(--bar-frame,var(--line,#638c9b));border-radius:999px;
+  color:inherit;font:700 .88rem/1.2 system-ui,sans-serif;white-space:nowrap;cursor:pointer
+}
+.ao-menu-toggle svg {fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+.ao-menu-toggle:is(:hover,[aria-expanded="true"]) {background:#55cdb735}
+.ao-menu-toggle:focus-visible {outline:2px solid var(--cp-ice,var(--blue,#98e8fa));outline-offset:3px}
+@media (min-width:1041px) and (max-width:1160px) {
+  .stellar-home .panel-header .cin-top {grid-template-columns:minmax(0,1fr) auto}
+  .stellar-home .panel-header .orbit-nav {grid-column:1/-1;grid-row:2;justify-self:stretch;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+  .stellar-home .panel-header .cin-controls {grid-column:2;grid-row:1}
+}
+@media (max-width:1040px) {
+  .stellar-home .panel-header .cin-top {
+    grid-template-columns:minmax(0,1fr) auto;gap:.38rem .65rem;padding-block:.48rem
+  }
+  .stellar-home .panel-header .ao-menu-toggle {grid-column:2;grid-row:1}
+  .stellar-home .panel-header .cin-controls {grid-column:1/-1;grid-row:2;justify-content:flex-start;padding:0;border:0;gap:.65rem}
+  .stellar-home .panel-header .cin-controls select {min-height:44px}
+  .stellar-home .panel-header .orbit-nav {
+    grid-column:1/-1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr));
+    padding:.36rem;border-radius:1.15rem;margin:.14rem 0 .34rem;gap:.16rem .32rem
+  }
+  .stellar-home .panel-header .orbit-nav a {justify-content:flex-start;white-space:normal;min-height:44px;padding:.46rem .56rem}
+  .stellar-home .panel-header .panel-nav-icon {width:.94rem;height:.94rem}
+  .support-cinema .sd-unified-header .nav {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    gap:.42rem .56rem;min-height:0;padding-block:.47rem
+  }
+  .support-cinema .sd-unified-header .nav .brand {min-height:44px;grid-row:1;grid-column:1}
+  .support-cinema .sd-unified-header .ao-menu-toggle {grid-column:2;grid-row:1;justify-self:end}
+  .support-cinema .sd-unified-header .nav .nav-cta {grid-column:1/-1;grid-row:2;justify-self:start;min-height:44px;border-radius:999px}
+  .support-cinema .sd-unified-header .nav nav {
+    grid-column:1/-1;grid-row:3;width:100%;display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:.16rem .32rem;
+    padding:.34rem;border-radius:1.15rem;text-align:left
+  }
+  .support-cinema .sd-unified-header .nav nav :is(a,button) {
+    min-height:44px;white-space:normal;justify-content:flex-start;padding:.4rem .55rem;text-align:left;
+    border-radius:.78rem;font-size:.83rem
+  }
+  .stellar-home .mission-photo img {object-position:57% 59%}
+  .stellar-home #frentes .portfolio-divisions .cin-card {border-radius:1.25rem;overflow:hidden}
+  .stellar-home #frentes .portfolio-divisions .cin-card .ao-cover {
+    aspect-ratio:16/10;height:auto;min-height:0;max-height:none;
+    background:radial-gradient(ellipse at center,var(--cp-panel-2),var(--cp-panel) 72%)
+  }
+  .stellar-home #frentes .portfolio-divisions .cin-card .ao-cover img {
+    width:100%;height:100%;object-fit:contain;object-position:center
+  }
+  .stellar-home #iniciativas .cin-quick,.stellar-home #institucional .cin-panel {border-radius:1.15rem}
+  .support-cinema .sd-bench,.support-cinema .sd-library,.support-cinema .sd-rates,
+  .support-cinema .sd-media-card,.support-cinema .service-grid .sd-service,
+  .support-cinema .sd-equipment-group .service-grid .service,.ao-tech-mobile .service {
+    border-radius:1.2rem
+  }
+  .support-cinema .sd-product-image {height:clamp(115px,26vw,153px);object-fit:contain}
+  .support-cinema .sd-cover {grid-template-rows:clamp(122px,38vw,165px) auto;border-radius:.72rem}
+  .support-cinema .sd-cover img {height:100%}
+  .support-cinema .sd-hero .primary,.support-cinema .sd-hero .secondary {border-radius:999px;min-height:44px}
+}
+@media (max-width:650px) {
+  .stellar-home .cin-hero .institute-hero-copy {padding-bottom:.65rem}
+  .stellar-home .ao-explore .ao-explore-frame {padding:1rem;border-radius:1.2rem}
+  .stellar-home .service-showcase {padding-block:2rem 2.45rem}
+  .support-cinema .sd-route {background:transparent;border:0;padding:0;gap:.47rem;box-shadow:none}
+  .support-cinema .sd-route :is(a,a:first-child,a:last-child) {
+    border:1px solid #5270879c;border-radius:1rem;padding:.64rem .84rem
+  }
+  .support-cinema .service-grid .sd-service {padding:1rem;min-height:0}
+  .support-cinema .service-grid .sd-service a {min-height:44px;display:inline-flex;align-items:center;margin-top:.16rem}
+  .support-cinema .sd-rates {padding:1rem}
+  .support-cinema .sd-format-prices dl div,.support-cinema .sd-quick a {border-radius:.78rem}
+}
+@media (max-width:380px) {
+  .stellar-home .panel-header .orbit-nav a,.support-cinema .sd-unified-header .nav nav :is(a,button) {font-size:.78rem;padding-inline:.41rem}
+}
+@media (max-width:1040px) {
+  .stellar-home #solucoes .ao-visual.ao-service-scene {height:auto;min-height:0;aspect-ratio:64/25;border-radius:1.12rem 1.12rem .36rem .36rem}
+  .stellar-home #solucoes .ao-service-scene img {height:100%;object-fit:contain}
+  .support-cinema .sd-service .sd-service-art {min-height:88px}
+  .support-cinema .sd-service .sd-service-art img {width:min(100%,180px);height:86px;object-fit:contain}
+}
+.support-cinema .sd-unified-header .nav nav .ao-mobile-quote {display:none}
+@media (max-width:1040px) {
+  .stellar-home .panel-header .orbit-nav {grid-row:2}
+  .stellar-home .panel-header .cin-controls {grid-row:3}
+  .stellar-home .panel-header .ao-menu-toggle:not([hidden])[aria-expanded="false"] ~ .cin-controls {display:none}
+  .support-cinema .sd-unified-header .nav nav {grid-row:2}
+  .support-cinema .sd-unified-header .ao-menu-toggle:not([hidden]) ~ .nav-cta {display:none}
+  .support-cinema .sd-unified-header .nav nav .ao-mobile-quote {display:flex}
+}
+@media (max-width:650px) {
+  .stellar-home .cin-hero .institute-emblem img {max-width:min(45vw,156px)}
+  .stellar-home .cin-hero-grid {padding-block:1.85rem 2rem;gap:1.35rem}
+  .support-cinema .sd-hero {padding-top:1.85rem;gap:1.45rem}
+  .support-cinema .sd-hero .sd-wordmark {display:none}
+  .support-cinema .sd-hero .sd-hero-secondary {gap:.42rem}
+  .support-cinema .sd-hero .sd-hero-secondary a {font-size:.85rem;padding:.58rem .85rem}
+}
+@media (max-width:1040px) {
+  .support-cinema .sd-unified-header .ao-menu-toggle[hidden] ~ nav {grid-row:3}
+}
+@media (max-width:650px) {
+  .ao-tech-mobile .grid li,.ao-tech-mobile .callout {border-radius:1.25rem}
+  .ao-tech-mobile .paths a {border-radius:999px;min-height:44px}
+}
+@media (min-width:1041px) {
+  .support-cinema .sd-unified-header .nav {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .75rem;align-items:center;
+    min-height:0;padding-block:.52rem
+  }
+  .support-cinema .sd-unified-header .nav nav {
+    grid-row:2;grid-column:1/-1;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.16rem .24rem
+  }
+  .support-cinema .sd-unified-header .nav .nav-cta {grid-row:1;grid-column:2}
+  .support-cinema .sd-unified-header .nav nav :is(a,button) {
+    justify-content:flex-start;white-space:normal;min-height:44px;padding:.3rem .55rem;font-size:.9rem
+  }
+}
+@media (max-width:650px) {
+  .neon-district.stellar-home .cin-hero::after {
+    background:linear-gradient(180deg,#081013ef 0%,#081013d9 37%,#08101356 55%,#0810130c 73%,#081218 100%)
+  }
+}
+/* The decorative hero gradient should not extend beyond the phone viewport. */
+.support-cinema .sd-hero::before {inset-inline:0}
