@@ -153,6 +153,24 @@ if shared.is_file():
         ]
         shared.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n")
 
+# Release allowlist: only public pages and their assets; the private Site is not a source tree for Pages.
+portal = ROOT / "deploy" / "portal-2026"
+manifest = ROOT / "deploy" / "portal-public-2026.json"
+for name in json.loads(manifest.read_text(encoding="utf-8")):
+    part = Path(name)
+    if (part.is_absolute() or ".." in part.parts or
+        not (len(part.parts) == 1 and part.suffix == ".html" or
+             len(part.parts) >= 2 and part.parts[0] == "assets" and
+             part.suffix in {".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".woff2", ".ico", ".txt"}) or
+        re.search(r"admin|fixture|preview-demo|backup\.zip", name, re.I)):
+        raise RuntimeError("Caminho proibido no manifesto do portal: " + name)
+    source = portal / part
+    target = output / part
+    if source.is_symlink() or not source.is_file():
+        raise RuntimeError("Fonte de publicação inválida: " + name)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+
 # Fail closed if an internal corporate artifact would enter the public Pages build.
 private_names = {"central-comercial.html", "central-local.html", "radar-autonomo.html",
                  "radar-autonomo.js", "estimador-ofertas.js", "radar-pncp.py", "radar-ted.py",

@@ -1,0 +1,23 @@
+/* Shared portal rail. Entirely scoped; native page layouts stay intact. */
+.ao-portal-rail{--rail:#11252d;--ink:#edf8f8;--line:#446069;--accent:#a5e7da;display:block;width:100%;clear:both;background:var(--rail);color:var(--ink);border-bottom:1px solid var(--line);font:600 .9rem/1.4 system-ui,sans-serif;position:relative;z-index:3}
+.ao-portal-rail .ao-rail-inner{width:min(1160px,calc(100% - 1.5rem));margin:0 auto;display:flex;align-items:center;gap:.3rem .65rem;flex-wrap:wrap;padding:.23rem 0}
+.ao-portal-rail a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;min-height:42px;padding:.22rem .55rem;border-radius:.55rem;white-space:nowrap}
+.ao-portal-rail a:hover,.ao-portal-rail a:focus-visible{color:var(--accent);background:#254149;outline:1px solid var(--accent);outline-offset:-1px}
+.ao-portal-rail .ao-rail-main{color:var(--accent);font-weight:800}
+.ao-portal-rail .ao-rail-location{margin-left:auto;color:#d5b89f;font-weight:650}
+@media(max-width:600px){.ao-portal-rail .ao-rail-inner{gap:.13rem .25rem}.ao-portal-rail .ao-rail-location{display:none}.ao-portal-rail a{min-height:44px}}
+
+/* Busca e continuidade fazem parte da home e acompanham os módulos. */
+.ao-explore,.ao-quick{--ao-e-bg:#101f27;--ao-e-panel:#173139;--ao-e-ink:#f2faf9;--ao-e-sub:#c4d7da;--ao-e-line:#567680;--ao-e-action:#a6ebdc;--ao-e-copper:#ffc398;color:var(--ao-e-ink);font:1rem/1.55 system-ui,sans-serif}
+html[data-home-theme="light"] .ao-explore,html[data-home-theme="light"] .ao-quick{--ao-e-bg:#f4f9fa;--ao-e-panel:#e6f3f1;--ao-e-ink:#13282d;--ao-e-sub:#314951;--ao-e-line:#87a7aa;--ao-e-action:#1c615a;--ao-e-copper:#875034}
+.ao-explore{padding:clamp(1.75rem,4vw,3.2rem) 0;scroll-margin-top:6rem}
+.ao-explore .ao-explore-frame{border-radius:1.15rem;padding:clamp(1.2rem,3vw,2.4rem);border:1px solid var(--ao-e-line);background:radial-gradient(ellipse at 86% 18%,#35686345,transparent 55%),var(--ao-e-bg);display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;align-items:center}
+.ao-explore h2{margin:.25rem 0;font-size:clamp(1.6rem,4vw,2.8rem);line-height:1.12;color:var(--ao-e-ink);letter-spacing:-.035em}.ao-explore p,.ao-quick p{color:var(--ao-e-sub);margin:.45rem 0}.ao-explore .ao-e-kicker{color:var(--ao-e-copper);letter-spacing:.1em;font-size:.83rem;font-weight:800}
+.ao-explore label,.ao-quick label{display:block;color:var(--ao-e-ink);font-weight:700;margin:0 0 .3rem}.ao-exp-controls{display:flex;gap:.5rem}.ao-explore input,.ao-quick input{font:inherit;min-height:46px;border-radius:.65rem;border:1px solid var(--ao-e-line);min-width:0;width:100%;padding:.65rem;background:var(--ao-e-panel);color:var(--ao-e-ink)}.ao-explore input::placeholder,.ao-quick input::placeholder{color:var(--ao-e-sub)}
+.ao-exp-button,.ao-portal-rail .ao-exp-button{font:700 .9rem/1.35 system-ui,sans-serif;min-height:44px;cursor:pointer;white-space:nowrap;padding:.55rem .8rem;border-radius:.6rem;border:1px solid var(--ao-e-line,var(--line));color:var(--ao-e-ink,var(--ink));background:var(--ao-e-panel,#254149)}
+.ao-portal-rail .ao-exp-button{min-height:40px}
+.ao-quick{width:min(620px,calc(100% - 1.5rem));max-height:85dvh;overflow:auto;padding:1.2rem;border:1px solid var(--ao-e-line);border-radius:1rem;background:var(--ao-e-bg)}
+.ao-quick::backdrop{background:#020b10ca}.ao-quick-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem}.ao-quick h2{color:var(--ao-e-ink);font-size:1.5rem;margin:.4rem 0 .8rem}
+.ao-results{display:grid;gap:.4rem}.ao-result-link,.ao-resume a{color:var(--ao-e-action)!important;text-decoration:underline;text-underline-offset:.22em;min-height:44px;padding:.45rem .65rem}.ao-result-link{background:var(--ao-e-panel);border:1px solid var(--ao-e-line);border-radius:.55rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.15rem .6rem}.ao-result-link small,.ao-resume small{color:var(--ao-e-sub)}.ao-resume{grid-column:1/-1;border-top:1px solid var(--ao-e-line);padding-top:.65rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.ao-resume[hidden]{display:none!important}
+.ao-explore :focus-visible,.ao-quick :focus-visible{outline:3px solid var(--ao-e-copper);outline-offset:3px}
+@media(max-width:690px){.ao-explore .ao-explore-frame{grid-template-columns:1fr}.ao-portal-rail .ao-exp-button{min-height:44px}}

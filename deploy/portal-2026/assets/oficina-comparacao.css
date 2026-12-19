@@ -1,0 +1,10 @@
+body.support .offer-comparison{--o-bg:#0e1b24;--o-card:#172e3a;--o-ink:#eef8f9;--o-sub:#bfd4da;--o-edge:#577782;--o-copper:#efbf9f;--o-accent:#a1ead7;color:var(--o-ink);scroll-margin-top:1rem}
+body.support .offer-comparison .offer-kicker{color:var(--o-copper);font-weight:800;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;margin:0}
+body.support .offer-comparison h2{font-size:clamp(1.5rem,3vw,2.55rem);line-height:1.14;letter-spacing:-.034em;color:var(--o-ink);margin:.25rem 0 .4rem}
+body.support .offer-comparison p{color:var(--o-sub);margin:.25rem 0 .8rem}
+body.support .offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+body.support .offer-grid article{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;padding:clamp(.8rem,2.2vw,1.35rem);border-radius:1.05rem;border:1px solid var(--o-edge);background:linear-gradient(150deg,var(--o-card),var(--o-bg))}
+body.support .offer-grid h3{color:var(--o-ink);margin:.15rem 0;line-height:1.2;font-size:clamp(1.1rem,2.3vw,1.43rem)}
+body.support .offer-grid a{display:inline-flex;gap:.36rem;align-items:center;min-height:44px;margin-top:auto;padding:.4rem .65rem;border:1px solid var(--o-edge);border-radius:.7rem;text-decoration:none;font-weight:740;color:var(--o-accent);background:var(--o-card)}
+body.support .offer-grid a:is(:hover,:focus-visible){border-color:var(--o-accent);outline:2px solid var(--o-accent);outline-offset:2px}
+@media(max-width:720px){body.support .offer-grid{grid-template-columns:1fr}}

@@ -1,0 +1,100 @@
+/* Carta diurna da home. O tema escuro e as páginas internas não herdam esta folha. */
+html[data-home-theme="light"] body.stellar-home {
+  --day-ink:#1d3748; --day-muted:#385462; --day-paper:#e3edf1; --day-panel:#dce9ee;
+  --day-line:#9db6c2; --day-teal:#195857; --day-metal:#47667a;
+  --ao-bg:#e5eef2; --ao-card:#dce9ee; --ao-border:#9db6c2; --ao-fg:#1d3748;
+  --ao-muted:#385462; --ao-action:#195857; --ao-action-text:#f3f9f9;
+  color:var(--day-ink);background:#dbe6ec;
+}
+html[data-home-theme="light"] body.stellar-home .panel-header {
+  --bar-bg:#e4edf1;--bar-frame:#9bb6c1;--bar-tab:#ccdee5;--bar-signal:#794f2d;
+  background:linear-gradient(106deg,#e4eef1,#d9e7ed 66%,#e2ecec);
+}
+html[data-home-theme="light"] body.stellar-home .panel-header :is(a,span,select) {color:var(--day-ink);text-shadow:none;}
+html[data-home-theme="light"] body.stellar-home .panel-header .orbit-nav {box-shadow:0 4px 12px #3b637516;}
+html[data-home-theme="light"] body.stellar-home .cin-hero {
+  background:#e0edf1;color:var(--day-ink);border-bottom:1px solid #adbfca;
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .mission-photo {display:none;}
+html[data-home-theme="light"] body.stellar-home .cin-hero::after {
+  background:
+    radial-gradient(ellipse at 72% 43%,#f3faf993,transparent 55%),
+    repeating-linear-gradient(0deg,#648b9c14 0 1px,transparent 1px 42px),
+    repeating-linear-gradient(90deg,#648b9c13 0 1px,transparent 1px 42px),
+    linear-gradient(120deg,#edf4f4,#d7e6ec 72%,#bdcedb);
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .institute-hero-copy {
+  padding:0;border:0;background:none;box-shadow:none;
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero :is(.cin-wordmark,.cin-line,.hero-intro) {
+  color:var(--day-ink);text-shadow:none;filter:none;
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .cin-wordmark svg {filter:none;}
+html[data-home-theme="light"] body.stellar-home .cin-hero .hero-intro {
+  padding:.85rem 0 .85rem .9rem;border-color:#82a5b4;background:none;
+  color:var(--day-muted);box-shadow:none;line-height:1.6;
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .institute-emblem {
+  background:url(ceu-missao/emblema-diurno.svg) center/contain no-repeat;border:0;box-shadow:none;filter:none;
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .institute-emblem img,
+html[data-home-theme="light"] body.stellar-home .cin-hero .institute-emblem::before,
+html[data-home-theme="light"] body.stellar-home .cin-hero .institute-emblem::after {visibility:hidden;}
+html[data-home-theme="light"] body.stellar-home .cin-hero .hero-actions {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:unset;
+  gap:clamp(.35rem,1vw,.65rem);align-items:stretch;
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .hero-actions a {
+  min-width:0;min-height:3rem;max-width:none;width:100%;padding:.52rem .25rem;white-space:normal;
+  text-align:center;justify-content:center;line-height:1.2;
+  font:700 clamp(.73rem,1.16vw,.92rem)/1.2 system-ui,sans-serif;
+  background:#d4e5eb;color:#1d4356;border:1px solid #8baab8;box-shadow:none;text-shadow:none;
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .hero-actions .button-primary {
+  background:#21565d;color:#f0fbfa;border-color:#21565d;
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .hero-actions .button-secondary:hover {background:#c6dce5;}
+html[data-home-theme="light"] body.stellar-home .cin-hero .hero-actions .button-primary:hover {background:#19464f;}
+html[data-home-theme="light"] body.stellar-home .stellar-field {
+  background-color:#dce8ee;
+  background-image:linear-gradient(180deg,#e4eef2f2 0%,#d8e6edef 42%,#dfebeff2 100%),var(--field-image);
+}
+html[data-home-theme="light"] body.stellar-home .ao-explore {
+  --ao-e-bg:#e3eef2;--ao-e-panel:#d4e6eb;--ao-e-ink:#1d3748;--ao-e-sub:#385462;
+  --ao-e-line:#9db6c2;--ao-e-action:#195857;
+}
+html[data-home-theme="light"] body.stellar-home .ao-explore .ao-explore-frame {
+  background:radial-gradient(ellipse at 93% 7%,#b9d4d5a0,transparent 67%),#e4eef2;
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes .ao-card,#frentes .cin-card) {
+  color:var(--day-ink);background:linear-gradient(150deg,#e8f0f2,#d5e3ea);
+  border-color:#9db6c2;box-shadow:0 9px 22px #254e631c;
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes .ao-service-scene,#frentes .cin-card-art) {
+  position:relative;background:#284359;border-bottom:3px solid #6a8c9c;
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes .ao-service-scene,#frentes .cin-card-art) img {
+  filter:brightness(1.16) saturate(.86);
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes .ao-service-scene,#frentes .cin-card-art)::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,#48718540,transparent 45%);
+}
+html[data-home-theme="light"] body.stellar-home #iniciativas .ao-part-card {--ao-card:#e8f0f2;--ao-bg:#d5e3ea;}
+html[data-home-theme="light"] body.stellar-home .deck-footer {
+  background:#d1e1e8;color:var(--day-ink);border-top:1px solid #9db6c2;
+}
+@media(max-width:730px) {
+ html[data-home-theme="light"] body.stellar-home .cin-hero .cin-hero-grid {
+   gap:1rem;min-height:unset;padding-block:clamp(1.25rem,5vw,2.2rem);
+ }
+ html[data-home-theme="light"] body.stellar-home .cin-hero .institute-emblem {
+   width:min(62vw,260px);height:auto;aspect-ratio:1;min-height:0;margin:0 auto;
+ }
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .institute-emblem {
+ mix-blend-mode:normal;isolation:isolate;
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero :is(.cin-kicker,.geek-eyebrow) {
+ color:#36596b;text-shadow:none;filter:none;
+}

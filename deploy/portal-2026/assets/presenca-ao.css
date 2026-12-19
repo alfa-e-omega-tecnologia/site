@@ -1,0 +1,150 @@
+:root{--ao-bg:#0d1c24;--ao-card:#152933;--ao-border:#476270;--ao-fg:#f1f8fa;--ao-muted:#c4d8df;--ao-accent:#ffbd8a;--ao-action:#a6e8dc;--ao-action-text:#102326}
+html[data-home-theme="light"]{--ao-bg:#f6fafb;--ao-card:#fff;--ao-border:#9bafb7;--ao-fg:#152631;--ao-muted:#354f5c;--ao-accent:#8e4629;--ao-action:#135a58;--ao-action-text:#fff}
+.ao-presenca,.ao-summary{color:var(--ao-fg);line-height:1.58;background:var(--ao-bg)}
+.ao-landing{margin:0;font:1.0625rem/1.6 system-ui,-apple-system,sans-serif}
+.ao-landing .ao-wrap{width:min(1120px,calc(100% - 2rem));margin-inline:auto}
+.ao-landing .ao-topbar{border-bottom:1px solid var(--ao-border);padding:1rem 0}
+.ao-logo{display:flex;align-items:center;gap:.6rem;font-weight:750}
+.ao-logo img{width:36px;height:36px}
+.ao-topbar .ao-wrap,.ao-foot .ao-wrap,.ao-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1.2rem}
+.ao-nav a{min-height:44px;display:inline-flex;align-items:center}
+.ao-presenca a,.ao-summary a{color:var(--ao-action);text-underline-offset:.25em}
+.ao-presenca :focus-visible,.ao-summary :focus-visible{outline:3px solid var(--ao-accent);outline-offset:4px}
+.ao-hero{padding:clamp(2rem,6vw,6rem) 0;background:radial-gradient(ellipse at 82% 18%,#1b525e66,transparent 58%),var(--ao-bg)}
+.ao-hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:2rem}
+.ao-landing h1,.ao-summary h2{font-size:clamp(2rem,4vw,3.55rem);line-height:1.08;letter-spacing:-.035em;margin:.4rem 0 1rem;color:var(--ao-fg)}
+.ao-landing h2{font-size:clamp(1.5rem,3vw,2.45rem);line-height:1.15;margin:.35rem 0 1rem}
+.ao-landing h3,.ao-summary h3{font-size:1.22rem;line-height:1.28;margin:.35rem 0 .55rem;color:var(--ao-fg)}
+.ao-presenca p,.ao-summary p{color:var(--ao-muted);max-width:65ch}
+.ao-eyebrow{color:var(--ao-accent)!important;font-size:.85rem;letter-spacing:.095em;font-weight:750}
+.ao-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+.ao-button,.ao-summary .ao-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1rem;border-radius:.6rem;background:var(--ao-action);color:var(--ao-action-text);font-weight:760;text-decoration:none;border:1px solid transparent}
+.ao-button.ao-secondary{background:none;border-color:var(--ao-border);color:var(--ao-action)}
+.ao-panel,.ao-card{border:1px solid var(--ao-border);background:var(--ao-card);border-radius:1rem;padding:1.2rem;min-width:0}
+.ao-panel figcaption{color:var(--ao-muted);font-size:.95rem;margin:.7rem 0 0}
+.ao-panel svg{display:block;width:100%;height:auto;max-height:260px}
+.ao-section,.ao-summary{padding:clamp(2.1rem,5vw,4rem) 0;scroll-margin-top:110px}
+.ao-summary{border-block:1px solid var(--ao-border);background:color-mix(in srgb,var(--ao-bg) 91%,transparent)}
+.ao-cards,.ao-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.15rem 0 0}
+.ao-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ao-summary .ao-card p{font-size:1rem;margin:.5rem 0 .9rem}
+.ao-summary .ao-card a,.ao-shortcuts a{min-height:44px;display:inline-flex;align-items:center;font-weight:710}
+.ao-summary .ao-card:focus-within,.ao-summary .ao-card:hover{border-color:var(--ao-action)}
+.ao-mark{display:inline-grid;place-items:center;color:var(--ao-accent);width:2.55rem;height:2.55rem;background:var(--ao-bg);border:1px solid var(--ao-border);border-radius:.55rem}
+.ao-mark svg{height:1.4rem;width:1.4rem}
+.ao-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.ao-faq details{border-bottom:1px solid var(--ao-border);padding:.8rem 0}
+.ao-faq summary{cursor:pointer;color:var(--ao-fg);font-weight:720;min-height:36px}
+.ao-foot{border-top:1px solid var(--ao-border);padding:1.25rem 0}
+.ao-skip{position:absolute;left:.5rem;top:.5rem;transform:translateY(-180%);background:var(--ao-card);padding:.6rem;z-index:50}
+.ao-skip:focus{transform:none}
+@media(max-width:850px){.ao-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){.ao-hero-grid,.ao-cards,.ao-shortcuts,.ao-details{grid-template-columns:1fr}.ao-panel{margin:0}.ao-hero h1{font-size:clamp(2rem,10vw,3rem)}.ao-nav{gap:.3rem .9rem}}
+.ao-features{display:grid;grid-template-columns:1.65fr 1fr;gap:1rem;margin:1.35rem 0}
+.ao-features .ao-card{padding:clamp(1.2rem,3.6vw,2.3rem);border-color:var(--ao-border)}
+.ao-features .ao-feature-main{background:radial-gradient(ellipse at right top,#517c822e,transparent 67%),var(--ao-card);border-color:var(--ao-action)}
+.ao-features h3{font-size:clamp(1.4rem,2.7vw,2.2rem)}
+.ao-features .ao-feature-detail{margin-bottom:0}
+.ao-feature-tool{align-content:center}
+@media(max-width:710px){.ao-features{grid-template-columns:1fr}}
+/* A vitrine fica sobre a mesma carta celeste das frentes, sem faixa opaca. */
+.stellar-home #solucoes{background:transparent;border:0}
+.stellar-home #solucoes .ao-card{
+ --scene-color:#87ddce;
+ padding:0 1.25rem 1.2rem;overflow:hidden;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--ao-card) 86%,transparent),color-mix(in srgb,var(--ao-bg) 96%,transparent));
+ border-color:color-mix(in srgb,var(--scene-color,var(--ao-border)) 40%,var(--ao-border));box-shadow:0 14px 28px #05131c38
+}
+.stellar-home #solucoes .ao-feature-main{--scene-color:#ffbd8a}
+.stellar-home #solucoes .ao-feature-tool{--scene-color:#8de3ef;align-content:start}
+.stellar-home #solucoes .ao-card:nth-child(2n){--scene-color:#8de3ef}
+.stellar-home #solucoes .ao-cards .ao-card:nth-child(3n){--scene-color:#d6b981}
+.stellar-home #solucoes .ao-card:hover,.stellar-home #solucoes .ao-card:focus-within{border-color:var(--ao-action);box-shadow:0 12px 30px color-mix(in srgb,var(--ao-action) 19%,transparent)}
+.stellar-home #solucoes .ao-visual{
+ display:grid;place-items:center;min-height:clamp(88px,11vw,143px);margin:0 -1.25rem 1rem;
+ background:radial-gradient(ellipse at 44% 32%,color-mix(in srgb,var(--scene-color) 24%,transparent),transparent 67%),
+ repeating-linear-gradient(124deg,transparent 0 24px,color-mix(in srgb,var(--scene-color) 9%,transparent) 25px 26px,transparent 27px 52px);
+ border-bottom:1px solid color-mix(in srgb,var(--scene-color) 33%,transparent);
+}
+.stellar-home #solucoes .ao-features .ao-visual{min-height:clamp(112px,14vw,182px)}
+.stellar-home #solucoes .ao-mark{color:var(--scene-color);width:64px;height:64px;border:1px solid color-mix(in srgb,var(--scene-color) 60%,transparent);border-radius:16px;background:#132832;box-shadow:0 0 22px color-mix(in srgb,var(--scene-color) 22%,transparent)}
+.stellar-home #solucoes .ao-mark svg{width:35px;height:35px}
+.stellar-home #solucoes .ao-features .ao-mark{width:80px;height:80px}
+.stellar-home #solucoes .ao-features .ao-mark svg{width:45px;height:45px}
+html[data-home-theme="light"] .stellar-home #solucoes .ao-card{background:color-mix(in srgb,var(--ao-card) 93%,transparent)}
+@media(max-width:610px){.stellar-home #solucoes .ao-visual{min-height:96px}.stellar-home #solucoes .ao-features .ao-visual{min-height:120px}}
+
+/* Home: os dois títulos usam a mesma escala tipográfica. */
+body.geek-home.neon-district :is(#frentes-titulo,#solucoes-titulo) {
+  font-size: clamp(2rem, 4.7vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+body.geek-home.neon-district #solucoes-titulo {
+  color: #fff;
+  text-shadow: none;
+}
+
+/* Ilustrações editoriais na vitrine de serviços. */
+.stellar-home #solucoes .ao-visual.ao-service-scene {
+  display: block; position: relative; overflow: hidden; min-height: 0;
+  height: clamp(146px, 15.5vw, 226px); background: #0b1529;
+}
+.stellar-home #solucoes .ao-service-scene img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+}
+@media(max-width: 600px) {
+  .stellar-home #solucoes .ao-visual.ao-service-scene {height: clamp(146px, 41vw, 202px);}
+}
+
+/* Convites de participação: ações em destaque, separadas dos links do rodapé. */
+.stellar-home .ao-part .ao-part-grid {
+ display:grid; grid-template-columns:1.26fr 1fr 1fr; gap:.9rem; margin-top:1.5rem;
+}
+.stellar-home .ao-part a.ao-part-card {
+ --part-accent:#9ccefb; display:flex; flex-direction:column; align-items:flex-start; gap:.65rem;
+ position:relative; isolation:isolate; overflow:hidden; padding:clamp(1.15rem,2.6vw,1.8rem); text-decoration:none;
+ border:1px solid color-mix(in srgb,var(--part-accent) 35%,var(--ao-border)); border-radius:1.1rem;
+ background:radial-gradient(ellipse at 92% 5%,color-mix(in srgb,var(--part-accent) 20%,transparent),transparent 64%),linear-gradient(150deg,var(--ao-card),var(--ao-bg));
+}
+.stellar-home .ao-part a.ao-part-card::before {
+ content:""; position:absolute; inset:0; z-index:-1; opacity:.17; pointer-events:none;
+ background:repeating-radial-gradient(ellipse at 100% 0%,transparent 0 24px,var(--part-accent) 25px 26px,transparent 27px 39px);
+ mask-image:linear-gradient(to left,#000,transparent 72%);
+}
+.stellar-home .ao-part a.ao-part-active {--part-accent:#80e2c4}
+.stellar-home .ao-part a.ao-part-projects {--part-accent:#f2c88d}
+.stellar-home .ao-part a.ao-part-card:hover {border-color:var(--ao-action);}
+.stellar-home .ao-part a.ao-part-card:focus-visible {outline:2px solid var(--ao-action);outline-offset:4px;}
+.stellar-home .ao-part .ao-part-card h3,.stellar-home .ao-part .ao-part-card p {margin:0;}
+.stellar-home .ao-part .ao-part-card h3 {font-size:clamp(1.12rem,1.65vw,1.4rem);}
+.stellar-home .ao-part .ao-part-icon {display:grid;place-items:center;width:3rem;height:3rem;border-radius:.85rem;
+ color:var(--ao-action);border:1px solid color-mix(in srgb,var(--part-accent) 45%,var(--ao-border)); background:color-mix(in srgb,var(--part-accent) 14%,var(--ao-bg));}
+.stellar-home .ao-part .ao-part-icon svg {width:1.55rem;height:1.55rem;}
+.stellar-home .ao-part .ao-part-action {margin-top:auto;padding-top:.45rem;font-weight:740;color:var(--ao-action);}
+.stellar-home .ao-part .ao-part-more {display:flex;align-items:center;gap:.25rem 1.15rem;flex-wrap:wrap;margin-top:.7rem;color:var(--ao-muted);}
+.stellar-home .ao-part .ao-part-more a {display:inline-flex;align-items:center;min-height:44px;}
+@media(max-width:760px) {
+ .stellar-home .ao-part .ao-part-grid {grid-template-columns:1fr;}
+}
+
+/* No tema claro, a carta celeste permanece; o texto ganha contraste sem sombra escura. */
+html[data-home-theme="light"] body.stellar-home :is(#explorar,#solucoes,#frentes,#iniciativas) :is(h2,h3,p,a,span,small,strong) {
+ text-shadow: none;
+}
+html[data-home-theme="light"] body.stellar-home #solucoes-titulo {
+ color:#18304e;
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes,#frentes,#iniciativas) > .container > :is(h2,p:not(.ao-eyebrow):not(.cin-kicker)) {
+ position:relative;
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes,#frentes,#iniciativas) > .container > :is(h2,p) {
+ color:#18304e;
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes,#frentes,#iniciativas) > .container > :is(p.ao-eyebrow,p.cin-kicker) {
+ color:#5b422a;
+}
+html[data-home-theme="light"] body.stellar-home #solucoes .ao-card h3,
+html[data-home-theme="light"] body.stellar-home #iniciativas .ao-part-card h3 {
+ color:#152631;
+}

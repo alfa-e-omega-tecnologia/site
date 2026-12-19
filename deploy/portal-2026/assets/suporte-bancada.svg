@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 450" fill="none">
+<defs>
+<linearGradient id="bg" x2="740" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#142e39"/><stop offset=".55" stop-color="#081921"/><stop offset="1" stop-color="#172129"/></linearGradient>
+<radialGradient id="ambient"><stop stop-color="#398984" stop-opacity=".46"/><stop offset="1" stop-color="#398984" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="150" y1="130" x2="590" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#354a52"/><stop offset=".38" stop-color="#202e39"/><stop offset=".76" stop-color="#101d28"/><stop offset="1" stop-color="#263e49"/></linearGradient>
+<linearGradient id="board" x1="182" y1="150" x2="555" y2="289" gradientUnits="userSpaceOnUse"><stop stop-color="#183d3b"/><stop offset="1" stop-color="#11292e"/></linearGradient>
+<linearGradient id="copper" x1="170" y1="135" x2="560" y2="370" gradientUnits="userSpaceOnUse"><stop stop-color="#ffc98a"/><stop offset=".52" stop-color="#93603f"/><stop offset="1" stop-color="#e6a270"/></linearGradient>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" stroke="#769aa1" stroke-opacity=".13"/></pattern>
+<pattern id="perforated" width="8" height="7" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.4" fill="#90acac" opacity=".38"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h740v450H0z"/><ellipse cx="400" cy="193" rx="342" ry="218" fill="url(#ambient)"/><path fill="url(#grid)" d="M0 0h740v450H0z"/>
+<g stroke="#557d86" stroke-width="1" opacity=".46"><path d="M0 58h142l43-34h211m344 372H581l-36 26H398M0 354h121l46 58h85M738 64H602l-29-34H453"/><path d="M47 114h82l41 31m506 178h-58l-46-45M48 302h95m474-174h79"/><circle cx="47" cy="114" r="4"/><circle cx="676" cy="323" r="4"/><circle cx="47" cy="302" r="4"/><circle cx="696" cy="128" r="4"/></g>
+<path d="m115 302 108-150 383-21 46 122-174 159-295-39z" fill="#040d15" opacity=".68"/>
+<path d="m126 255 158-152 276 19 63 101-160 135-267-17z" fill="url(#metal)" stroke="#68858b" stroke-width="1.7"/>
+<path d="m126 255 70 86 267 17 160-135v19L465 378l-272-17-67-85z" fill="#121d26" stroke="#41565f" stroke-width="1.8"/>
+<path d="m150 254 141-132 250 18 56 82-143 119-243-18z" fill="url(#board)" stroke="#6d9991" stroke-width="1.8"/>
+<path d="m157 253 138-125 239 17 54 76" stroke="url(#copper)" opacity=".71"/>
+<g transform="matrix(1 .065 -.49 .72 260 119)">
+<g stroke="#638c7b" stroke-width="1.5" opacity=".72">
+<path d="M16 24h63l17 15h33m-118 9h89l18 18h35m-148 12h70l20 20h43M3 100h60l35 27h40M10 131h60l21 17h112M13 151h58l26 22h33M16 187h88l23 23h70M8 213h76l36 22h99M21 237h55l38 26h103"/>
+<path d="M196 44h38l25 22h57m-125 2h39l23 24h49m-90 12h29l19 21h72m-125 0h22l27 25h52m-99 11h23l31 22h47m-140 20h47l31-27m-21 68 39-20h56"/>
+</g>
+<g stroke="#c59165" opacity=".68"><path d="M32 39h45l33 31h25m-98 35h32l26 28h40m64 49h51l32 38h33m-119-100h82l34 34h32"/><circle cx="32" cy="39" r="3"/><circle cx="37" cy="105" r="3"/><circle cx="315" cy="220" r="3"/><circle cx="344" cy="154" r="3"/></g>
+<g fill="#111f28" stroke="#81bab0"><rect x="123" y="68" width="88" height="87" rx="7"/><rect x="138" y="82" width="58" height="57" rx="5" fill="#304649"/><rect x="146" y="90" width="42" height="41" rx="4" fill="#102b32"/><rect x="47" y="54" width="41" height="34" rx="4"/><rect x="250" y="126" width="55" height="31" rx="4"/><rect x="62" y="204" width="39" height="31" rx="4"/><rect x="318" y="183" width="43" height="50" rx="5"/></g>
+<g stroke="#d3a57d" stroke-width="2"><path d="M133 61v-6m13 6v-6m13 6v-6m13 6v-6m13 6v-6m13 6v-6M133 163v6m13-6v6m13-6v6m13-6v6m13-6v6m13-6v6M116 81h-6m6 14h-6m6 14h-6m6 14h-6m6 14h-6m108-56h6m-6 14h6m-6 14h6m-6 14h6m-6 14h6"/></g>
+<g stroke="#8adac9" stroke-width="2.3"><path d="m152 118 8-15 8 15m-12-4h8m9 4h10m-8-3a6 6 0 1 1 7 0"/><path d="M52 69h30m174 72h44m-230 79h24m240-27h12m-12 9h12"/></g>
+<rect x="237" y="26" width="106" height="16" rx="4" fill="#0b1b25" stroke="#5fa999"/><rect x="244" y="29" width="90" height="10" rx="2" fill="url(#perforated)"/>
+<g fill="#8bf7dc"><circle cx="99" cy="40" r="3"/><circle cx="232" cy="172" r="3"/><circle cx="289" cy="195" r="3"/><circle cx="55" cy="169" r="3"/><circle cx="320" cy="78" r="3"/></g>
+</g>
+<g fill="#081820" stroke="#77918f"><circle cx="158" cy="256" r="4"/><circle cx="454" cy="338" r="4"/><circle cx="590" cy="220" r="4"/><circle cx="292" cy="125" r="4"/></g>
+<path d="m213 348 116 7m13 1 41 3" stroke="#6ca69e" stroke-width="3" stroke-linecap="round"/><path d="m397 360 41 3" stroke="#efad72" stroke-width="3" stroke-linecap="round"/>
+<g font-family="monospace" font-size="11" fill="#aec8c7" letter-spacing="1.4"><text x="24" y="85">[ AO / PLACA 01 ]</text><text x="527" y="406">OFICINA DIGITAL</text></g>
+<g stroke="#e1ac80" stroke-width="1.6"><path d="M16 35V16h19m670 0h19v19M16 415v19h19m670 0h19v-19"/><path d="M24 97h69m445 316h147" opacity=".55"/></g>
+</svg>

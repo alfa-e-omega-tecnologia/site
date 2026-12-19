@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark" data-home-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'none'; connect-src 'none'; base-uri 'none'">
+<title>Alfaverso | Alfa e Ômega</title>
+<link rel="stylesheet" href="assets/alfaverso.css"><script defer src="assets/alfaverso.js"></script>
+<link rel="stylesheet" href="./assets/ao-navegacao.css?v=experiencia1"><script type="module" src="./assets/ao-experiencia.js"></script></head><body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<nav class="ao-portal-rail" aria-label="Navegação Alfa e Ômega"><div class="ao-rail-inner"><a class="ao-rail-main" href="./#explorar"><span aria-hidden="true">◎</span> Alfa e Ômega</a><a href="./">Início</a><a href="mapa-do-site.html">Mapa do site</a><button class="ao-exp-button" type="button" data-ao-search>Buscar no site</button><span class="ao-rail-location">Alfaverso</span></div></nav><header class="wrap top"><a href="index.html#frentes">← Alfa e Ômega</a><a href="#missao">Jogar missão</a></header>
+<main class="wrap" id="main"><section class="hero" aria-labelledby="titulo">
+<svg viewBox="0 0 96 96" width="76" height="76" role="img" aria-label="Símbolo orbital do Alfaverso"><path d="m48 12 32 58H16z" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="48" cy="51" rx="41" ry="16" transform="rotate(-25 48 51)" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="78" cy="30" r="5" fill="currentColor"/></svg>
+<p class="kicker">ALFA E ÔMEGA | FICÇÃO ORIGINAL</p><h1 id="titulo">Alfaverso</h1><p>Histórias, personagens e um quebra-cabeça que dá pra jogar sem conta e sem sair do navegador.</p>
+<a class="primary" href="#missao">Jogar: Sinais da Neblina</a>
+</section>
+<section id="acervo" aria-labelledby="acervo-titulo"><h2 id="acervo-titulo">Histórias e personagens</h2>
+<div class="actions" role="group" aria-label="Filtrar acervo" id="av-filters" hidden>
+<button type="button" data-av-filter="todos" aria-pressed="true">Tudo</button><button type="button" data-av-filter="historia" aria-pressed="false">Histórias</button><button type="button" data-av-filter="personagem" aria-pressed="false">Personagens</button>
+</div>
+<ul class="grid">
+<li class="card" data-av-kind="historia"><p class="kicker">HISTÓRIA</p><h3>Sinais da Neblina</h3><p>O mapa de um arquipélago desaparece quando a neblina cobre suas lanternas.</p><details><summary>Ler trecho</summary><p>O cais sumiu primeiro. Depois, o horizonte. Ina encostou o ouvido na pedra e ouviu três notas. O caminho ainda estava ali. Alguém só precisava colocar as luzes na ordem certa.</p></details></li>
+<li class="card" data-av-kind="personagem"><p class="kicker">PERSONAGEM</p><h3>Ina das Marés</h3><p>Cartógrafa que registra os lugares pelo som, não apenas pela forma.</p><details><summary>Conhecer Ina</summary><p>Ina carrega um bloco de papel encerado. Quando não acha oeste, desenha primeiro aquilo que consegue ouvir.</p></details></li>
+<li class="card" data-av-kind="historia"><p class="kicker">HISTÓRIA</p><h3>O jardim que muda de lugar</h3><p>Um viveiro nômade deixa sementes onde ninguém espera.</p><details><summary>Ler trecho</summary><p>Quando Fio foi buscar a rega, o jardim ocupava a praça. Quando voltou, encontrou o próprio vaso do outro lado do canal, como se a cidade tivesse feito as pazes com a primavera.</p></details></li>
+<li class="card" data-av-kind="personagem"><p class="kicker">PERSONAGEM</p><h3>Fio</h3><p>Guardião de sementes e inventor de cadernos minúsculos.</p><details><summary>Conhecer Fio</summary><p>Fio coleciona cheiros de terra molhada numa caixa de metal. Ainda tenta descobrir como contar para os outros o que guardou ali.</p></details></li>
+</ul></section>
+<section id="missao" class="card mission" aria-labelledby="missao-titulo">
+<p class="kicker">MISSÃO | 2 A 5 MINUTOS</p><h2 id="missao-titulo">Sinais da Neblina</h2><p>Acenda as três lanternas na ordem que traz o mapa de volta ao cais.</p>
+<ol><li>A lanterna Âmbar acende depois da Coral.</li><li>A lanterna Índigo não é a primeira.</li><li>Coral e Âmbar não acendem uma logo após a outra.</li></ol>
+<noscript>O acervo funciona sem JavaScript. Para jogar, habilite-o no navegador.</noscript>
+<div id="av-game" hidden><div class="actions" role="group" aria-label="Selecionar lanterna">
+<button type="button" data-av-signal="coral">Coral</button><button type="button" data-av-signal="indigo">Índigo</button><button type="button" data-av-signal="ambar">Âmbar</button></div>
+<p id="av-progress" aria-live="polite"></p><div class="actions"><button type="button" class="primary" id="av-check">Conferir ordem</button><button type="button" id="av-reset">Limpar sequência</button></div>
+<p id="av-feedback" role="status">Escolha as três lanternas.</p><p id="av-save">O progresso fica neste navegador, sem conta ou envio externo.</p></div>
+</section></main>
+<footer class="wrap top foot"><a href="#main">Voltar ao topo</a><p>Alfaverso | Histórias originais</p></footer>
+</body></html>
