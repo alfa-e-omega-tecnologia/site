@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-18T16:24:50.652307+00:00",
-  "status": "parcial",
+  "checked_at": "2026-12-19T15:31:15.212550+00:00",
+  "status": "ok",
   "metrics": [
     {
       "id": "poverty",
@@ -1456,14 +1456,5 @@
       "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=1W"
     }
   ],
-  "errors": [
-    {
-      "id": "sanitation",
-      "reason": "TimeoutError"
-    },
-    {
-      "id": "education",
-      "reason": "TimeoutError"
-    }
-  ]
+  "errors": []
 }
