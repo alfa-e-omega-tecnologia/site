@@ -23,6 +23,10 @@ const priceKeyByLabel={"Instalação de jogo": "jogo", "Instalação de três jo
 const modality=byId('modalidade');
 const modalityLabels=Object.freeze({local:'Suporte no local ('+(window.AOPrecos?.format(window.AOPrecos.get('local-visit'),true)??'R$ 20')+' se o suporte for realizado)',retirada:'Retirada e devolução (sem taxa)',escritorio:'Entrega no escritório (endereço no agendamento)'});
 Object.assign(serviceOptions,{"peca-microfone": {"label": "Microfones", "topics": []}, "peca-pc": {"label": "PC completo", "topics": []}, "peca-ring-light": {"label": "Ring lights", "topics": []}, "live": {"label": "Configuração de estação de live com OBS Studio", "topics": []}});
+const scopedOffers = {"software-profissional":{"label":"Programas profissionais e científicos","key":"especial","unit":"por programa","scope":"Download de fonte oficial, instalação, ativação com licença do cliente e teste de abertura. Exemplos compatíveis: Photoshop, CorelDRAW, AutoCAD, SketchUp, QGIS, R e Python.","starts":false,"cents":7000},"software-ambiente":{"label":"Ambiente técnico com plug-ins ou bibliotecas","key":"software-ambiente","unit":"por PC","scope":"Um programa e até dois complementos compatíveis.","starts":true,"cents":11000},"rede-diagnostico":{"label":"Diagnóstico de Wi-Fi e internet","key":"rede-diagnostico","unit":"por local","scope":"Até 45 minutos, em até três pontos com um dispositivo. Se a falha estiver na linha, a operadora é a responsável.","starts":false,"cents":7000},"rede-visitantes":{"label":"Wi-Fi separado para visitantes","key":"rede-visitantes","unit":"por roteador","scope":"Um roteador compatível, com rede separada para visitantes.","starts":false,"cents":5500},"rede-mesh":{"label":"Configuração de rede mesh","key":"rede-mesh","unit":"por kit","scope":"Até dois pontos que já estejam instalados e ligados.","starts":false,"cents":11000},"pc-novo":{"label":"Configuração de computador novo","key":"pc-novo","unit":"por PC","scope":"Atualizações e até dois programas gratuitos. Não inclui formatação ou migração.","starts":false,"cents":9000},"pc-migracao":{"label":"Migração de arquivos para outro PC","key":"pc-migracao","unit":"até 100 GB","scope":"Os dois computadores precisam estar funcionando.","starts":false,"cents":11000},"nuvem-backup":{"label":"Configuração de backup automático","key":"nuvem-backup","unit":"por PC e conta","scope":"Um computador e uma conta. Inclui restauração de uma amostra.","starts":false,"cents":9500},"contas-email":{"label":"Configuração de e-mail e calendário","key":"contas-email","unit":"por conta e dispositivo","scope":"Uma conta em um dispositivo.","starts":false,"cents":5000},"contas-seguranca":{"label":"Proteção de contas e autenticação em dois fatores","key":"contas-seguranca","unit":"até duas contas","scope":"O titular digita senhas e códigos no serviço oficial; não envie pelo WhatsApp.","starts":false,"cents":6500},"scanner-pdf":{"label":"Configuração de scanner e digitalização em PDF","key":"scanner-pdf","unit":"por scanner e PC","scope":"Um scanner em um computador, com teste de digitalização em PDF.","starts":false,"cents":6000},"caixa-perifericos":{"label":"Configuração de periféricos de caixa","key":"caixa-perifericos","unit":"por caixa","scope":"Até dois periféricos em um caixa: leitor e/ou etiquetadora. Não inclui sistema de PDV ou fiscal.","starts":false,"cents":8500},"camera-app":{"label":"Configuração de acesso a câmeras existentes","key":"camera-app","unit":"por aplicativo","scope":"Aplicativo oficial do titular para até quatro câmeras já instaladas. Sem instalação física nem abertura de portas.","starts":false,"cents":7500},"obs":{"label":"Configuração de OBS Studio e estação de live","key":"live","unit":"por estação","scope":"Uma cena, em uma estação, com teste local e sem transmissão.","starts":false,"cents":9000},"comercio-mensal":{"label":"Pacote mensal de suporte para comércios","key":"comercio-mensal","unit":"por mês","scope":"Até dois atendimentos remotos de 45 minutos e até dois PCs. Não inclui monitoramento nem acordo de nível de serviço (SLA).","starts":true,"cents":18000},"equipamentos-avaliacao":{"label":"Avaliação tecnológica do comércio","key":"equipamentos-avaliacao","unit":"por unidade","scope":"Até três estações em uma unidade, com relatório e sem alterar os equipamentos.","starts":false,"cents":12000}};
+for (const [code, config] of Object.entries(scopedOffers)) serviceOptions[code] = {label: config.label, topics: []};
+serviceOptions.especial=serviceOptions["software-profissional"];
+serviceOptions.live=serviceOptions.obs;
 const serviceKey = params.get('servico');
 const selectedTopic = params.get('interesse');
 if (serviceKey === 'formatacao') {
@@ -41,6 +45,7 @@ function resetPreview() {
   whatsapp.href = whatsappBase;
   status.textContent = '';
 }
+const currentScopedOffer = () => Object.values(scopedOffers).find(offer => offer.label === service.value);
 const deviceField = byId('equipamento-campo');
 const syncDevice = () => {
   const scoped = service.selectedOptions[0]?.parentElement?.tagName === 'OPTGROUP';
@@ -48,7 +53,7 @@ const syncDevice = () => {
   const notNeeded = scoped || productOnly;
   deviceField.hidden = notNeeded;
   device.disabled = notNeeded;
-  device.required = !notNeeded && service.value !== serviceOptions.lojas.label;
+  device.required = !notNeeded && service.value !== serviceOptions.lojas.label && !currentScopedOffer();
   if (modality) { byId('modalidade-campo').hidden=notNeeded; modality.disabled=notNeeded; }
   if (packField && pack) {
     const isFormat = service.value === formatService;
@@ -69,12 +74,16 @@ document.querySelectorAll('[data-servico]').forEach(link => {
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (!form.reportValidity()) return;
+  const selectedOffer = currentScopedOffer();
+  const offerAmount = selectedOffer ? (window.AOPrecos?.format(window.AOPrecos.get(selectedOffer.key, selectedOffer.cents),true) ?? (selectedOffer.cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})) : '';
   message.value = [
     'Olá! Gostaria de informações sobre um serviço da Alfa e Ômega Tecnologia.',
     'Área: ' + (['Sites e catálogos','Sistemas para lojas','Aplicativos e automações','Planilhas e dados'].includes(service.value)
       ? 'Desenvolvimento sob medida'
       : service.selectedOptions[0]?.parentElement?.tagName === 'OPTGROUP' ? 'Formação' : 'Suporte de informática'),
     'Serviço: ' + service.value,
+    selectedOffer ? 'Valor de referência: ' + (selectedOffer.starts ? 'a partir de ' : '') + offerAmount + ' ' + selectedOffer.unit : '',
+    selectedOffer ? 'Escopo: ' + selectedOffer.scope : '',
     Object.hasOwn(rates,service.value) ? rates[service.value].replace(/R\$ \d+/,m=>{const k={'R$ 25':'download','R$ 55':'driver','R$ 70':'especial'}[m];return window.AOPrecos?.format(window.AOPrecos.get(k),true)??m;}) : '',
     Object.hasOwn(mediaRates,service.value) ? 'Valor de referência: '+(window.AOPrecos?.format(window.AOPrecos.get(priceKeyByLabel[service.value]),true)??mediaRates[service.value]) : '',
     modality && !modality.disabled && Object.hasOwn(modalityLabels,modality.value) ? 'Modalidade: '+modalityLabels[modality.value] : '',
