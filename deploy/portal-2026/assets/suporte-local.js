@@ -27,6 +27,8 @@ const scopedOffers = {"software-profissional":{"label":"Programas profissionais 
 for (const [code, config] of Object.entries(scopedOffers)) serviceOptions[code] = {label: config.label, topics: []};
 serviceOptions.especial=serviceOptions["software-profissional"];
 serviceOptions.live=serviceOptions.obs;
+const remoteService = 'Suporte remoto';
+serviceOptions.remoto = {label:remoteService,topics:[]};
 const serviceKey = params.get('servico');
 const selectedTopic = params.get('interesse');
 if (serviceKey === 'formatacao') {
@@ -53,8 +55,9 @@ const syncDevice = () => {
   const notNeeded = scoped || productOnly;
   deviceField.hidden = notNeeded;
   device.disabled = notNeeded;
-  device.required = !notNeeded && service.value !== serviceOptions.lojas.label && !currentScopedOffer();
-  if (modality) { byId('modalidade-campo').hidden=notNeeded; modality.disabled=notNeeded; }
+  const isRemote = service.value === remoteService;
+  device.required = !notNeeded && !isRemote && service.value !== serviceOptions.lojas.label && !currentScopedOffer();
+  if (modality) { byId('modalidade-campo').hidden=notNeeded || isRemote; modality.disabled=notNeeded || isRemote; }
   if (packField && pack) {
     const isFormat = service.value === formatService;
     packField.hidden = !isFormat;
@@ -82,6 +85,7 @@ form.addEventListener('submit', event => {
       ? 'Desenvolvimento sob medida'
       : service.selectedOptions[0]?.parentElement?.tagName === 'OPTGROUP' ? 'Formação' : 'Suporte de informática'),
     'Serviço: ' + service.value,
+    service.value === remoteService ? 'Modalidade: sessão remota avulsa, agendada e autorizada · sob orçamento.' : '',
     selectedOffer ? 'Valor de referência: ' + (selectedOffer.starts ? 'a partir de ' : '') + offerAmount + ' ' + selectedOffer.unit : '',
     selectedOffer ? 'Escopo: ' + selectedOffer.scope : '',
     Object.hasOwn(rates,service.value) ? rates[service.value].replace(/R\$ \d+/,m=>{const k={'R$ 25':'download','R$ 55':'driver','R$ 70':'especial'}[m];return window.AOPrecos?.format(window.AOPrecos.get(k),true)??m;}) : '',
