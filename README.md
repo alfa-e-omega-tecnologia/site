@@ -2,9 +2,9 @@
 
 Projeto cristão de evangelização, formação e participação solidária.
 
-- [Plataforma atual](https://plataforma-de-evangelizacao.github.io/site/)
-- [Revisão visual V49](https://plataforma-de-evangelizacao.github.io/site/v49/)
-- [Histórico de versões](https://github.com/plataforma-de-evangelizacao/site/commits/main/)
+- [Plataforma atual](https://alfa-e-omega-tecnologia.github.io/site/)
+- [Revisão visual V49](https://alfa-e-omega-tecnologia.github.io/site/v49/)
+- [Histórico de versões](https://github.com/alfa-e-omega-tecnologia/site/commits/main/)
 
 A V49 reúne Início, Biblioteca, Projetos, Atlas Solidário, Participar e Área do Aluno. A versão operacional anterior permanece disponível enquanto as integrações são validadas.
 
