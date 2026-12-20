@@ -148,3 +148,5 @@ html[data-home-theme="light"] body.stellar-home #solucoes .ao-card h3,
 html[data-home-theme="light"] body.stellar-home #iniciativas .ao-part-card h3 {
  color:#152631;
 }
+/* O texto do botão precisa contrastar com o seu preenchimento em ambos os temas. */
+.ao-marketing .ao-button:not(.ao-secondary){color:var(--ao-action-text)}

@@ -1,4 +1,5 @@
 """Build the Pages artifact without running the retired discovery pipeline."""
+from html import escape
 import hashlib
 import json
 import re
@@ -170,6 +171,46 @@ for name in json.loads(manifest.read_text(encoding="utf-8")):
         raise RuntimeError("Fonte de publicação inválida: " + name)
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source, target)
+
+# Keep the reported public addresses usable on the current /site/ host.
+# Use only existing, published destinations; no link routes to private tools.
+public_aliases = {
+    "quem-somos.html": ("sobre-alfa-omega.html", "Quem somos"),
+    "como-participar.html": ("participar.html#caminhos", "Como participar"),
+    "transparencia.html": ("participar.html#transparencia", "Transparência"),
+    "produtos-servicos.html": ("negocios.html#servicos", "Produtos e serviços"),
+    "ferramentas.html": ("negocios.html#portfolio", "Ferramentas e demonstrações"),
+    "loja.html": ("loja-digital.html", "Loja Digital"),
+    "downloads.html": ("suporte-informatica.html#downloads", "Central de Downloads"),
+    "guias-equipamentos.html": ("suporte-informatica.html#equipamentos", "Guias de equipamentos"),
+    "cursos-oficina.html": ("suporte-informatica.html#cursos", "Cursos de informática"),
+    "estudo-biblico.html": ("plataforma.html#estudo-diario", "Estudo bíblico diário"),
+}
+for name, (destination, label) in public_aliases.items():
+    target = output / name
+    page = destination.split("#", 1)[0]
+    if target.exists() or page in public_aliases or not (output / page).is_file():
+        raise RuntimeError("Destino público ausente, ambíguo ou duplicado: " + name)
+    safe_url, safe_label = escape(destination), escape(label)
+    refresh = '<meta http-equiv="refresh" content="0;url=' + safe_url + '">'
+    extra_link = ""
+    if name == "produtos-servicos.html":
+        # A ação de orçamento antiga agora abre o briefing do catálogo.
+        refresh = (
+            "<script>location.replace(/^#(?:or(?:c|ç|%C3%A7)amento|solicitar)$/i.test(location.hash)"
+            "?'negocios.html#solicitar':'negocios.html#servicos');</script>"
+            "<noscript>" + refresh + "</noscript>"
+        )
+        extra_link = '<p><a href="negocios.html#solicitar">Preparar pedido de orçamento</a></p>'
+    target.write_text(
+        '<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>' + safe_label + ' | Alfa e Ômega</title>'
+        '<link rel="canonical" href="' + safe_url + '">' + refresh
+        + '</head><body><main><h1>' + safe_label + '</h1><p><a href="' + safe_url
+        + '">Abrir ' + safe_label + '</a></p>' + extra_link + '</main></body></html>\n',
+        encoding="utf-8",
+    )
 
 # Fail closed if an internal corporate artifact would enter the public Pages build.
 private_names = {"central-comercial.html", "central-local.html", "radar-autonomo.html",
