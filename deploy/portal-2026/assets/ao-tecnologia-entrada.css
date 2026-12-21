@@ -209,7 +209,7 @@ body{
  .top-inner{width:calc(100% - 1.18rem)}
 }
 .drawing .contact-pads{transition:fill .24s ease}
-.drawing:hover .contact-pads{fill:var(--warm)}
+
 @media(prefers-reduced-motion:reduce){.drawing .contact-pads{transition:none}}
 
 /* Campo de circuito desenhado até o rodapé. Só os nós fixos respondem. */
@@ -457,3 +457,42 @@ body:has(.showcase :focus-visible) .node-tools{opacity:.20}
 }
 .route .route-cta:hover,.route .route-cta:focus-visible{color:var(--cyan);border-color:var(--cyan);text-decoration:underline}
 @media(max-width:940px){.route-rows{grid-template-columns:1fr}.route h3{min-height:0}.route .route-cta,.route:not(.route-lead) .route-cta{width:100%}}
+
+/* Um pulso de cobre passa pelos caminhos reais da placa. Nenhum loop em repouso. */
+.board-pulses{pointer-events:none}
+.board-pulses path{opacity:0;stroke-dasharray:17 83;stroke-dashoffset:100}
+@keyframes bancada-pulso{
+ 0%{opacity:0;stroke-dashoffset:100}
+ 14%,65%{opacity:.96}
+ 78%{opacity:0;stroke-dashoffset:0}
+ 100%{opacity:0;stroke-dashoffset:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-copy:has(:focus-visible) + .drawing .board-pulses path{animation:bancada-pulso 2.2s linear 2}
+ .hero-copy:has(:focus-visible) + .drawing .board-pulses path:nth-child(2){animation-delay:.18s}
+ .hero-copy:has(:focus-visible) + .drawing .board-pulses path:nth-child(3){animation-delay:.38s}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .drawing:hover .board-pulses path{animation:bancada-pulso 2.2s linear infinite}
+ .drawing:hover .board-pulses path:nth-child(2){animation-delay:.18s}
+ .drawing:hover .board-pulses path:nth-child(3){animation-delay:.38s}
+ .drawing:hover .contact-pads{fill:var(--warm)}
+}
+
+/* Metal neutro: cor nos controles, não nas superfícies inteiras. */
+:root{
+ --floor:#181b1e;--frame:#202429;--panel:#282d32;--raised:#323940;--line:#657582;
+ --ink:#f6f7f8;--muted:#cbd2d8;--cyan:#a0d2fc;--on:#102946;--warm:#edb987;
+ --plate-hi:#425664;--plate-lo:#293943;--plate-side:#202b33;
+ --draw-bright:#a7d1ec;--draw-dim:#748c9d;--dot:#657e8d;
+ --etch:#c4d8ed0d;--field:#48637335;
+}
+:root[data-tech-theme=light]{
+ --floor:#e7e7e2;--frame:#eeeee9;--panel:#f2f2ed;--raised:#e0e6eb;--line:#84939f;
+ --ink:#202a32;--muted:#404e58;--cyan:#194e82;--on:#f7f8fb;--warm:#7d4828;
+ --plate-hi:#c8d8e3;--plate-lo:#e7eef1;--plate-side:#b1c4d0;
+ --draw-bright:#2c6392;--draw-dim:#738a9e;--dot:#899eab;--etch:#47687c15;--field:#9eb5c262;
+}
+.hero-copy h1 em{color:var(--ink)}
+.route,.route+.route,.route+.route+.route{border-top-color:var(--line)}
+.route .route-cta,.route:not(.route-lead) .route-cta{color:var(--cyan)}
