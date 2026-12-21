@@ -203,3 +203,35 @@ body.ao-identidade.land-home main .land-intro h1{
 .land-applied-grid p{color:var(--ao-secondary);margin:.65rem 0 0}
 .land-applied-links{display:flex;flex-wrap:wrap;gap:.65rem}
 @media(max-width:690px){.land-applied-grid{grid-template-columns:1fr}.land-applied-links .land-action{max-width:100%;white-space:normal}}
+
+/* Institutional home: all destination cards visible, and an editorial development feature. */
+.land-home .land-paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.land-home .land-paths .land-panel{display:flex;flex-direction:column;align-items:stretch;min-width:0;height:100%}
+.land-home .land-paths .land-route-visual{min-height:4.75rem;justify-content:start;padding-inline:1rem;overflow:hidden}
+.land-home .land-paths .land-big-icon{width:2.2rem;height:2.2rem}
+.land-home .land-paths .land-panel-copy{padding:1rem;display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+.land-home .land-paths .land-panel-copy h3{font-size:clamp(1.02rem,1.5vw,1.22rem)}
+.land-home .land-paths .land-panel-copy p{font-size:.94rem;flex:1}
+.land-home .land-paths .land-action{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.land-home .land-field{--field-bg:#11222c;--field-inner:#182d37;--field-text:#f1f5f5;--field-sub:#c1d2d5;--field-line:#3f5960;--field-accent:#a4e4d8;background:var(--field-bg);color:var(--field-text);padding:clamp(1.1rem,4vw,3rem);border:1px solid var(--field-line);border-radius:1.3rem}
+html[data-home-theme="light"] .land-home .land-field{--field-bg:#e6efed;--field-inner:#f3f7f6;--field-text:#15323a;--field-sub:#35515b;--field-line:#8eaaa9;--field-accent:#195f5b}
+.land-field-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(1.5rem,5vw,4.6rem);align-items:center}
+.land-field-copy h2{font-size:clamp(2.25rem,4.6vw,4.65rem);line-height:1.01;letter-spacing:-.064em;margin:.6rem 0 1rem;max-width:12ch;text-wrap:balance}
+.land-field .land-overline,.land-field-index .land-field-label{color:var(--field-accent);font:700 .77rem/1.4 ui-monospace,monospace;letter-spacing:.09em}
+.land-field-copy>p:not(.land-overline),.land-field-steps p{color:var(--field-sub);margin:0 0 1rem}
+.land-field-copy .land-action{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.land-field-index{background:var(--field-inner);padding:clamp(.85rem,2.75vw,1.7rem);border-radius:1rem;min-width:0;border:1px solid var(--field-line)}
+.land-field-index .land-field-label{margin:0 0 .5rem}
+.land-field-steps{list-style:none;margin:0;padding:0}
+.land-field-steps li{padding:.82rem 0;display:grid;grid-template-columns:2.35rem minmax(0,1fr);gap:.5rem;border-bottom:1px solid var(--field-line)}
+.land-field-steps li:last-child{border-bottom:0;padding-bottom:0}
+.land-field-num{color:var(--field-accent);font:700 .81rem/1.6 ui-monospace,monospace;align-self:start}
+.land-field-steps h3{font-size:1.06rem;margin:0 0 .2rem;line-height:1.25}
+.land-field-steps a,.land-field-links a{color:inherit;text-decoration-thickness:.08em;text-underline-offset:.22em;overflow-wrap:anywhere}
+.land-field-steps h3 a{display:flex;justify-content:space-between;gap:.5rem}.land-field-steps h3 a span:last-child{color:var(--field-accent)}
+.land-field-steps p{font-size:.94rem;margin:0}
+.land-field-links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;border-top:1px solid var(--field-line);margin-top:clamp(1rem,3vw,1.8rem);padding-top:.55rem}
+.land-field-links a{display:inline-flex;min-height:44px;align-items:center;gap:.5rem}
+@media(max-width:1050px){.land-home .land-paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:735px){.land-field-frame{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:515px){.land-home .land-paths{grid-template-columns:minmax(0,1fr)}}
