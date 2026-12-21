@@ -498,7 +498,7 @@
     ]
   ],
   [
-    "suporte-informatica.html#downloads",
+    "central-downloads.html",
     [
       "Central de Downloads",
       "Programas, drivers e sistemas",

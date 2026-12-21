@@ -184,7 +184,7 @@ public_aliases = {
     "produtos-servicos.html": ("negocios.html#servicos", "Produtos e serviços"),
     "ferramentas.html": ("loja-digital.html#ferramentas", "Ferramentas e demonstrações"),
     "loja.html": ("loja-digital.html", "Loja Digital"),
-    "downloads.html": ("suporte-informatica.html#downloads", "Central de Downloads"),
+    "downloads.html": ("central-downloads.html", "Central de Downloads"),
     "guias-equipamentos.html": ("suporte-informatica.html#equipamentos", "Guias de equipamentos"),
     "cursos-oficina.html": ("suporte-informatica.html#cursos", "Cursos de informática"),
     "estudo-biblico.html": ("plataforma.html#estudo-diario", "Estudo bíblico diário"),
