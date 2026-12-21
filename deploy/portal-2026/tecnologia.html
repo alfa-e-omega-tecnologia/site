@@ -8,8 +8,8 @@
 <title data-i18n="docTitle">Alfa e Ômega Tecnologia | Suporte, Software e Marketing</title>
 <link rel="canonical" href="https://alfa-e-omega-tecnologia.github.io/site/tecnologia.html">
 <link rel="icon" href="assets/alfa-omega-transparente-32.png" type="image/png">
-<link rel="stylesheet" href="assets/ao-tecnologia-entrada.css?v=7">
-<script defer src="assets/ao-tecnologia-entrada.js?v=7"></script>
+<link rel="stylesheet" href="assets/ao-tecnologia-entrada.css?v=9">
+<script defer src="assets/ao-tecnologia-entrada.js?v=9"></script>
 </head>
 <body>
 <div class="workshop-field" aria-hidden="true">
@@ -33,6 +33,7 @@
   <button type="button" class="icon-link menu-button" aria-expanded="false" aria-controls="ao-primary-menu" hidden><svg aria-hidden="true" width="20" height="20"><use href="#icon-menu"/></svg><span data-i18n="menu">Menu</span></button>
   <nav id="ao-primary-menu" aria-label="Menu da Tecnologia" data-i18n-aria="primary">
    <a href="#resolver" data-i18n="support">Suporte</a><a href="#criar" data-i18n="develop">Desenvolvimento</a><a href="#marketing">Marketing</a><a href="suporte-informatica.html#downloads" data-i18n="downloads">Downloads</a>
+   <a class="institution-return" href="index.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span data-i18n="institutionBack">Voltar ao site da Alfa e Ômega</span></a>
   </nav>
   <div class="top-controls">
    <select class="language-select" aria-label="Idioma da página" data-i18n-aria="language" hidden><option value="pt" lang="pt-BR">PT</option><option value="en" lang="en">EN</option><option value="es" lang="es">ES</option></select>
@@ -60,7 +61,6 @@
 <main id="principal" tabindex="-1">
  <section class="hero shell" aria-labelledby="titulo">
   <div class="hero-copy">
-   <a class="institution-return" href="index.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span data-i18n="institutionBack">Voltar ao site da Alfa e Ômega</span></a>
    <p class="eyebrow"><span></span> Alfa e Ômega Tecnologia <i></i> Nova Bandeirantes · MT</p>
    <h1 id="titulo"><span data-i18n="heroOne">Seu computador.</span><br><span data-i18n="heroTwo">Seu negócio.</span><br><em><span data-i18n="heroThree">Tecnologia que ajuda.</span></em></h1>
    <p class="lead" data-i18n="lead">Resolva um problema de informática, encomende um software para sua rotina ou mostre melhor o seu negócio nas redes.</p>
@@ -98,7 +98,12 @@
  </section>
  <section class="shell direction" aria-labelledby="direcao">
   <div class="section-head"><p class="eyebrow"><span></span> <b data-i18n="start">01 / Comece aqui</b></p><h2 id="direcao" data-i18n="need">O que você precisa fazer?</h2></div>
-  <div class="route-rows">
+  <nav class="route-picker" aria-label="Escolha o que você precisa fazer" data-i18n-aria="needPicker">
+   <a href="#resolver" data-route="resolver"><span class="route-choice-num" aria-hidden="true">01</span><span><strong data-i18n="needFix">Resolver um problema</strong><small data-i18n="needFixNote">Computador, impressora ou internet</small></span><svg aria-hidden="true" width="18" height="18"><use href="#icon-arrow"/></svg></a>
+   <a href="#criar" data-route="criar"><span class="route-choice-num" aria-hidden="true">02</span><span><strong data-i18n="needBuild">Criar um sistema</strong><small data-i18n="needBuildNote">Sites, software e automação</small></span><svg aria-hidden="true" width="18" height="18"><use href="#icon-arrow"/></svg></a>
+   <a href="#marketing" data-route="marketing"><span class="route-choice-num" aria-hidden="true">03</span><span><strong data-i18n="needGrow">Divulgar meu negócio</strong><small data-i18n="needGrowNote">Conteúdo, vídeo e presença digital</small></span><svg aria-hidden="true" width="18" height="18"><use href="#icon-arrow"/></svg></a>
+  </nav>
+  <div class="route-rows" id="route-results">
    <article id="resolver" class="route route-lead" aria-labelledby="resolver-titulo">
     <div class="route-index"><svg aria-hidden="true" width="28" height="28"><use href="#icon-monitor"/></svg><span>01</span></div>
     <div class="route-body"><p class="route-kicker" data-i18n="localLead">Atendimento local e remoto</p><h3 id="resolver-titulo" data-i18n="supportTitle">Suporte de informática</h3><p data-i18n="supportDesc">Computador travando, Windows, backup, Wi‑Fi ou impressora. Atendimento em Nova Bandeirantes e suporte remoto com autorização.</p><div class="route-meta"><a href="servico-formatacao.html#pacotes" data-i18n="format">Pacotes de formatação</a><a href="suporte-informatica.html?servico=remoto#orcamento" data-i18n="remote">Suporte remoto</a></div></div>

@@ -380,3 +380,51 @@ body:has(.showcase :focus-visible) .node-tools{opacity:.20}
  .route+.route{border-top:1px solid var(--line)}
 }
 @media(max-width:420px){.live-sample .sample-grid{grid-template-columns:1fr}.live-sample .sample-grid>div+div{border-inline-start:0;border-block-start:1px solid var(--line)}.live-sample pre{min-height:0}}
+
+/* Volta ao portal institucional: navegação, não chamada da abertura. */
+#ao-primary-menu .institution-return{
+ gap:.32rem;padding-inline:.72rem .34rem;margin-inline-start:.25rem;border-inline-start:1px solid var(--line);
+ border-radius:0;color:var(--cyan);font-size:.8rem;white-space:nowrap
+}
+@media(max-width:1140px){
+ .top-inner{grid-template-columns:minmax(0,1fr) auto auto}
+ .menu-button{grid-row:1;grid-column:2}
+ #ao-primary-menu{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;justify-content:flex-start;border-top:1px solid var(--line);padding-top:.25rem}
+ .top-controls{grid-row:1;grid-column:3}
+ #ao-primary-menu .institution-return{margin:0;border-inline-start:0;border-top:1px solid var(--line);flex-basis:100%;justify-content:flex-start;padding-inline:.56rem}
+}
+
+/* Escolha por intenção: três portas, uma resposta à vista. */
+.route-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.53rem;margin:0 0 .64rem}
+.route-picker a{
+ display:grid;grid-template-columns:1.55rem minmax(0,1fr) 1.12rem;gap:.43rem;align-items:center;
+ padding:.65rem .7rem;min-height:70px;border:1px solid var(--line);border-radius:.55rem;
+ color:var(--ink);background:var(--frame);text-decoration:none;line-height:1.27
+}
+.route-picker a[aria-current=true]{border-color:var(--cyan);background:var(--raised)}
+.route-picker a:hover strong,.route-picker a:focus-visible strong{text-decoration:underline;text-underline-offset:.2em}
+.route-choice-num{font:700 .72rem var(--mono);color:var(--warm)}
+.route-picker strong{display:block;font-size:.96rem}
+.route-picker small{display:block;margin-top:.2rem;color:var(--muted);font-size:.77rem}
+.route-picker svg{fill:none;stroke:var(--cyan);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.enhanced-routes{display:block;padding:0;border:0;margin:0}
+.enhanced-routes .route,.enhanced-routes .route.route-lead{
+ display:grid;grid-row:auto;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(.7rem,2vw,1.85rem);
+ padding:clamp(1rem,3vw,2.5rem);border:1px solid var(--line);border-inline-start:3px solid var(--cyan);
+ border-radius:.35rem 1rem .35rem 1rem;background:linear-gradient(135deg,var(--panel),var(--frame))
+}
+.enhanced-routes .route h3{font-size:clamp(1.43rem,3vw,2.78rem);max-width:none}
+.enhanced-routes .route .route-cta{grid-column:3;margin:0;justify-self:end}
+.enhanced-routes .route:not(.route-lead) .route-cta{
+ padding-inline:.84rem;border:1px solid var(--line);text-decoration:none;background:var(--raised)
+}
+.enhanced-routes .route:not(.route-lead) .route-cta:hover{text-decoration:underline}
+@media(max-width:840px){
+ .enhanced-routes .route,.enhanced-routes .route.route-lead{grid-template-columns:auto minmax(0,1fr);align-items:start}
+ .enhanced-routes .route .route-cta{grid-column:2;justify-self:start}
+ .enhanced-routes .route.route-lead .route-index{display:grid}
+}
+@media(max-width:600px){
+ .route-picker{grid-template-columns:1fr;gap:.35rem}
+ .route-picker a{min-height:56px;padding-block:.52rem}
+}
