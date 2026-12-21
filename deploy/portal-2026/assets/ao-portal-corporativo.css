@@ -199,3 +199,6 @@ html[data-ao-portal] body.stellar-home .cin-controls #cin-theme{
 @media(min-width:731px) {
  html[data-ao-portal][data-home-theme] body.stellar-home .cin-hero .institute-emblem{width:min(26vw,268px);}
 }
+
+html[data-ao-portal="mapa-do-site.html"] body.support.dossier {--blue:var(--ao-accent);--gold:var(--ao-warmth);}
+html[data-ao-portal="mapa-do-site.html"] body.support .map-grid a {color:var(--ao-accent);}
