@@ -1,6 +1,7 @@
 'use strict';
 (() => {
  const translations = {
+  "academyDesc": ["Conheça as amostras de informática da Alfa Academy.", "Explore Alfa Academy’s computing course samples.", "Explora las muestras de informática de Alfa Academy."],
   "footServices": ["Serviços", "Services", "Servicios"],
   "footExplore": ["Explore", "Explore", "Explora"],
   "footTop": ["Voltar ao topo", "Back to top", "Volver arriba"],
