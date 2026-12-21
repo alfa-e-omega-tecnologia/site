@@ -273,3 +273,70 @@ for name in portal_pages:
     for asset, version in portal_versions.items():
         html = html.replace('assets/' + asset + '?v=1"', 'assets/' + asset + '?v=' + version + '"')
     target.write_text(html, encoding="utf-8")
+
+# Company-only navigation polish. Source opt-in list comes from the public
+# corporate manifest, not the filesystem; PGE routes/assets and aliases stay intact.
+portal_header_asset = "ao-portal-headers.css"
+portal_header_version = hashlib.sha256((output / "assets" / portal_header_asset).read_bytes()).hexdigest()[:12]
+portal_samples = {"curso-informatica-do-zero.html", "curso-tecnologia-para-alunos.html",
+                  "curso-tecnologia-para-comercio.html", "curso-tecnologia-para-professores.html"}
+portal_market = {"apis-integracoes.html", "marketing-digital.html", "paineis-sob-medida.html",
+                 "presenca-digital.html", "solucao-apps.html", "solucao-dados.html",
+                 "solucao-sistemas.html", "solucao-sites.html"}
+for name in portal_pages:
+    if name in pge_public_pages or name.startswith(("v49/", "admin/", "aluno/", "jogos/", "assets/")):
+        continue
+    target = output / name
+    html = target.read_text(encoding="utf-8")
+    # A redirect is not a page with a navigable masthead.
+    found = re.search(r"<header\b[^>]*>.*?</header>", html, re.IGNORECASE | re.DOTALL)
+    if found is None:
+        continue
+    header = found.group(0)
+    if name in portal_samples:
+        # These four samples are part of Academy, not a support conversion funnel.
+        header = (
+          '<header class="portal-academy-sample"><div class="portal-academy-bar">'
+          '<a class="portal-academy-brand" href="alpha-academy.html"><img src="assets/alfa-omega-transparente-64.png" width="32" height="32" alt="">Alfa Academy</a>'
+          '<nav aria-label="Navegação da Alfa Academy"><a href="alpha-academy.html#informatica">Amostras de informática</a>'
+          '<a href="aluno-academy.html">Área do aluno</a><a href="index.html">Alfa e Ômega</a></nav></div></header>'
+        )
+    if name in portal_market:
+        header = header.replace('href="tecnologia.html#criar"', 'href="negocios.html"')
+        header = header.replace('href="tecnologia.html#busca-direta"', 'href="tecnologia.html?buscar=1"')
+    if name == "mapa-do-site.html":
+        header = re.sub(r'(<a\b[^>]*\bclass="ao-shop-wordmark"[^>]*\bhref=")suporte-informatica.html', r'\1tecnologia.html', header, count=1)
+        header = header.replace('href="tecnologia.html#criar"', 'href="negocios.html"')
+    if name in {"business-en.html", "business-es.html", "portfolio/index.html"}:
+        header = re.sub(r'(<a\b[^>]*\bclass="brand"[^>]*\bhref=")((?:\.\./)?)negocios.html',
+                        r'\1\2tecnologia.html', header, count=1)
+    if name == "alpha-academy.html":
+        header = re.sub(r'(<a\b[^>]*\bclass="aa-brand"[^>]*\bhref=")#catalogo',
+                        r'\1alpha-academy.html', header, count=1)
+    # A marca institucional leva à home, nunca à frente Tecnologia.
+    if name != "index.html":
+        first_link = re.search(r'<a\b([^>]*)>(.*?)</a>', header, re.I | re.S)
+        if first_link and re.search(r"al(?:f|ph)a\s+e\s+ômega", re.sub(r"<[^>]+>", "", first_link[2]), re.I):
+            depth = "../" * (len(Path(name).parts) - 1)
+            attrs = re.sub(r'\bhref="[^"]*"', 'href="' + depth + 'index.html"', first_link[1], count=1)
+            attrs = re.sub(r'\s+(?:aria-label|data-i18n-aria)="[^"]*"', '', attrs)
+            mark = (
+                '<a' + attrs + ' data-portal-wordmark aria-label="Alfa e Ômega, Tecnologia para servir">'
+                '<img src="' + depth + 'assets/alfa-omega-transparente-64.png" alt="" width="34" height="34">'
+                '<span>Alfa e Ômega<small>Tecnologia para servir</small></span></a>'
+            )
+            header = header[:first_link.start()] + mark + header[first_link.end():]
+    header = re.sub(r"<header\b", "<header data-portal-masthead", header, count=1, flags=re.I)
+    html = html[:found.start()] + header + html[found.end():]
+    def drop_institution_return(match):
+        item = match[0]
+        label = " ".join(re.sub(r"<[^>]+>", "", item).split()).casefold()
+        return "" if "institution-return" in item or label == "voltar ao site da alfa e ômega" else item
+    html = re.sub(r"<a\b[^>]*>.*?</a>", drop_institution_return, html, flags=re.I | re.S)
+
+    href = "../" * (len(Path(name).parts) - 1) + "assets/" + portal_header_asset
+    html, heads = re.subn(r"</head>", '<link rel="stylesheet" href="' + href + '?v=' +
+                          portal_header_version + '"></head>', html, count=1, flags=re.I)
+    if heads != 1:
+        raise RuntimeError("Cabeçalho corporativo sem head: " + name)
+    target.write_text(html, encoding="utf-8")
