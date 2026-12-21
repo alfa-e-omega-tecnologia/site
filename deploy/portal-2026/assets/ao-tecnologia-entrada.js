@@ -1,6 +1,13 @@
 'use strict';
 (() => {
  const translations = {
+  "localLead": ["Atendimento local e remoto", "Local and remote support", "Atención local y remota"],
+  "miniLab": ["CONVERSÃO RÁPIDA", "QUICK CONVERSION", "CONVERSIÓN RÁPIDA"],
+  "labHint": ["Experimente com dois itens de exemplo.", "Try it with two sample items.", "Prueba con dos elementos de ejemplo."],
+  "labFormat": ["Formato de saída", "Output format", "Formato de salida"],
+  "labOutput": ["SAÍDA", "OUTPUT", "SALIDA"],
+  "labStatus": ["2 linhas · sem envio de dados", "2 rows · no data sent", "2 filas · sin envío de datos"],
+
   "academyDesc": ["Conheça as amostras de informática da Alfa Academy.", "Explore Alfa Academy’s computing course samples.", "Explora las muestras de informática de Alfa Academy."],
   "footServices": ["Serviços", "Services", "Servicios"],
   "footExplore": ["Explore", "Explore", "Explora"],
@@ -706,7 +713,26 @@
   status.textContent=words.length?(matches.length?`${matches.length} ${tr(matches.length===1?'one':'many')}`:tr('noResults')):tr('suggestions');
  }
  function open(){if(dialog.open)return;hideMenu();paint();dialog.showModal();input.focus();}
- translate();select.hidden=false;sync();setTheme(root.dataset.techTheme==='dark');
+ const labControls=document.querySelector('.lab-switch');
+ const exampleRows=[['produto','quantidade'],['caderno','5'],['lápis','12']];
+ let labFormat='json';
+ function renderLab(){
+  const [keys,...rows]=exampleRows;
+  const output=labFormat==='tsv'
+   ? exampleRows.map(row=>row.join('\t')).join('\n')
+   : '[\n'+rows.map(row=>'  '+JSON.stringify(Object.fromEntries(keys.map((key,i)=>[key,row[i]])))).join(',\n')+'\n]';
+  document.getElementById('lab-input').textContent=exampleRows.map(row=>row.join(',')).join('\n');
+  document.getElementById('lab-output').textContent=output;
+  document.getElementById('lab-output-format').textContent=labFormat.toUpperCase();
+  document.getElementById('lab-status').textContent=labFormat.toUpperCase()+' · '+tr('labStatus');
+  labControls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.output===labFormat)));
+ }
+ labControls.addEventListener('click',e=>{
+  const which=e.target.closest('button')?.dataset.output;
+  if(which==='json'||which==='tsv'){labFormat=which;renderLab();}
+ });
+ labControls.hidden=false;
+ translate();renderLab();select.hidden=false;sync();setTheme(root.dataset.techTheme==='dark');
  select.addEventListener('change',()=>{
   locale=validLocale(select.value)||'pt';
   try{localStorage.setItem('ao-tech-language',locale);}catch{}
@@ -714,7 +740,7 @@
    const next=new URL(location.href);next.searchParams.set('lang',locale);
    history.replaceState(null,'',next);
   }
-  translate();sync();setTheme(root.dataset.techTheme==='dark');if(dialog.open)paint();
+  translate();renderLab();sync();setTheme(root.dataset.techTheme==='dark');if(dialog.open)paint();
  });
  if(typeof dialog.showModal==='function'){
   trigger.addEventListener('click',e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();open();});
