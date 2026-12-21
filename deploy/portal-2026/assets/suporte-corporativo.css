@@ -398,3 +398,25 @@ html[data-home-theme="light"] body.sd-corporate.support > header.sd-unified-head
  .sd-corporate[data-sd-compact] .sd-unified-header .nav #ao-primary-menu :is(a,button) svg{display:inline-block}
  .sd-corporate:not([data-sd-ready]) .sd-unified-header .nav #ao-primary-menu{overflow:visible;flex-wrap:wrap}
 }
+
+/* Menu: no backing color or blur, including while sticky. */
+html body.sd-corporate.support > header.sd-unified-header,
+html body.sd-corporate.support > header.sd-unified-header[data-sd-scrolled],
+html[data-home-theme="light"] body.sd-corporate.support > header.sd-unified-header,
+html[data-home-theme="light"] body.sd-corporate.support > header.sd-unified-header[data-sd-scrolled]{
+  background:transparent;border-bottom-color:transparent;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.sd-corporate .sd-unified-header .nav #ao-primary-menu{
+  background:transparent;box-shadow:none;
+}
+.sd-corporate .sd-unified-header .nav #ao-primary-menu :is(a,button):is(:hover,:focus-visible):not(.ao-mobile-quote){
+  background:transparent;
+}
+/* A narrow halo on letters only, not a layer over the page. */
+.sd-corporate .sd-unified-header[data-sd-scrolled] :is(.brand,#ao-primary-menu :is(a,button):not(.ao-mobile-quote)){
+  text-shadow:0 0 .16em #0b161b, 0 1px 2px #0b161b, 0 -1px 2px #0b161b;
+}
+html[data-home-theme="light"] .sd-corporate .sd-unified-header[data-sd-scrolled] :is(.brand,#ao-primary-menu :is(a,button):not(.ao-mobile-quote)){
+  text-shadow:0 0 .16em #eef3f1, 0 1px 2px #eef3f1, 0 -1px 2px #eef3f1;
+}
