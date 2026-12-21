@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://alfa-e-omega-tecnologia.github.io/site/aluno-academy.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241e18">
+<meta name="description" content="Área demonstrativa da Alfa Academy, com trilha de aprendizagem e certificado de exemplo.">
+<title>Área do Aluno · Alfa Academy</title>
+<link rel="stylesheet" href="assets/aluno-academy.css?v=1">
+<script defer src="assets/aluno-academy.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-head">
+  <div class="wrap head-row"><a class="brand" href="alpha-academy.html"><span aria-hidden="true">ΑΩ</span> Alfa Academy</a><a href="alpha-academy.html#catalogo">Catálogo da Academy</a></div>
+</header>
+<main class="wrap" id="conteudo">
+  <section class="hero" aria-labelledby="titulo">
+    <p class="eyebrow">Área do Aluno · Demonstração</p>
+    <h1 id="titulo">Aprenda. Pratique.<br>Veja seu progresso.</h1>
+    <p>Experimente como funciona estudar na Alfa Academy, a frente de cursos da Alfa e Ômega. Esta demonstração não abre matrículas, não cobra e não pede dados pessoais.</p>
+    <nav class="actions" aria-label="Nesta página"><a class="primary" href="#trilha">Começar trilha</a><a href="#certificado">Ver certificado de exemplo</a></nav>
+  </section>
+
+  <section id="trilha" aria-labelledby="trilha-titulo">
+    <p class="eyebrow">Trilha de exemplo</p>
+    <h2 id="trilha-titulo">Do problema à primeira solução</h2>
+    <p class="intro">Três exercícios para transformar um problema repetitivo do comércio em uma tarefa que dá para organizar e testar. Use só exemplos inventados.</p>
+    <noscript><p class="notice">As aulas estão disponíveis abaixo. Para marcar progresso e gerar um certificado fictício, ative JavaScript.</p></noscript>
+    <div id="progresso" class="progress-card" hidden>
+      <label for="andamento">Seu progresso nesta trilha</label>
+      <progress id="andamento" max="3" value="0"></progress>
+      <p id="andamento-texto" role="status">0 de 3 aulas concluídas.</p>
+      <label class="check"><input type="checkbox" id="guardar"> Guardar progresso só neste navegador</label>
+      <p id="estado-local">Sem guardar: o progresso é descartado ao sair ou recarregar.</p>
+    </div>
+    <ol class="lessons">
+      <li class="card">
+        <h3>01 · Descreva um problema de cada vez</h3>
+        <p>Comece pelo que se repete. Em vez de “a loja está desorganizada”, escreva “a equipe precisa copiar os pedidos da manhã para uma planilha”. Defina um resultado que outra pessoa consiga conferir.</p>
+        <p class="practice"><strong>Pratique:</strong> escreva quem faz a tarefa, o que ela recebe e o que precisa entregar. Exemplo: “O atendente recebe pedidos fictícios e registra os três itens de cada um”.</p>
+        <label class="check lesson-check" hidden><input type="checkbox" data-aula="problema"> Concluí a aula 1: descrever o problema</label>
+      </li>
+      <li class="card">
+        <h3>02 · Organize os dados antes de automatizar</h3>
+        <p>Para uma planilha de pedidos, comece com campos simples: número do pedido, item, quantidade e situação. Defina situações como “novo” e “conferido”. Não inclua nomes de clientes, senhas ou outras informações pessoais neste exercício.</p>
+        <p class="practice"><strong>Pratique:</strong> crie três linhas inventadas e simule um pedido com a quantidade vazia. Decida quem deve corrigir o campo antes que o pedido avance.</p>
+        <label class="check lesson-check" hidden><input type="checkbox" data-aula="dados"> Concluí a aula 2: organizar os dados</label>
+      </li>
+      <li class="card">
+        <h3>03 · Verifique antes de colocar em uso</h3>
+        <p>Compare o resultado com o esperado em três casos: um pedido normal, um incompleto e um duplicado. Um processo bem testado não precisa fingir que todos os casos deram certo: deve avisar quando algo precisa de revisão.</p>
+        <p class="practice"><strong>Pratique:</strong> anote o que deveria acontecer em cada caso e o que realmente aconteceu. Só considere o teste aprovado se os resultados baterem.</p>
+        <label class="check lesson-check" hidden><input type="checkbox" data-aula="teste"> Concluí a aula 3: verificar o resultado</label>
+      </li>
+    </ol>
+  </section>
+
+  <section id="certificado" aria-labelledby="certificado-titulo">
+    <p class="eyebrow">Sem valor oficial</p>
+    <h2 id="certificado-titulo">Certificado de demonstração</h2>
+    <p>Este certificado mostra como uma conclusão poderia ser apresentada. Usa um nome fictício e não comprova matrícula, domínio do conteúdo nem formação oficial.</p>
+    <p id="certificado-estado">Marque todas as aulas como concluídas para liberar o exemplo.</p>
+    <div id="certificado-acoes" class="actions" hidden>
+      <button type="button" id="imprimir">Imprimir ou salvar em PDF</button>
+      <button type="button" id="baixar">Baixar imagem SVG</button>
+    </div>
+    <article id="certificado-ficha" class="certificate" aria-label="Exemplo fictício de certificado" hidden>
+      <p class="watermark">Demonstração · Sem validação oficial</p>
+      <p>Alfa Academy</p><h3>Certificado de exemplo</h3>
+      <p>Para <strong>Alex Exemplo</strong>, estudante fictício da trilha</p>
+      <p><strong>Do problema à primeira solução</strong></p>
+      <p id="certificado-data"></p>
+      <p>Gerado nesta demonstração. Não é um certificado oficial e não possui código de validação.</p>
+    </article>
+  </section>
+
+  <section class="notice" aria-labelledby="conta-titulo">
+    <h2 id="conta-titulo">O que está e não está habilitado</h2>
+    <p>Nesta versão não existe conta, histórico oficial, matrícula nem pagamento. Quando você escolhe guardar, apenas as marcações das três aulas ficam armazenadas neste navegador.</p>
+    <p>Uma área oficial dependerá de login próprio da Academy, matrícula confirmada e registro de conclusão no sistema. Certificados oficiais deverão ser emitidos e verificados por esse sistema. Nada disso está habilitado aqui.</p>
+  </section>
+</main>
+<footer><div class="wrap">Alfa Academy · Ambiente demonstrativo</div></footer>
+</body>
+</html>
