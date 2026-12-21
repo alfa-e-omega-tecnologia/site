@@ -19,6 +19,8 @@
   "assets/ao-mobile-nav.js",
   "assets/ao-mobile-polish.css",
   "assets/ao-navegacao.css",
+  "assets/ao-portal-corporativo.css",
+  "assets/ao-portal-corporativo.js",
   "assets/ao-shop-icons.svg",
   "assets/ao-shop-theme.css",
   "assets/ceu-diurno.css",
@@ -45,6 +47,8 @@
   "assets/ceu-profundo-estatico.svg",
   "assets/ceu-profundo-simbolos.svg",
   "assets/emblema-alfa-omega.webp",
+  "assets/home-leve.css",
+  "assets/home-theme-leve.js",
   "assets/home-theme-v5.js",
   "assets/negocios.css",
   "assets/oficina-comparacao.css",
@@ -146,7 +150,5 @@
   "solucao-sites.html",
   "suporte-informatica.html",
   "tecnologia.html",
-  "valores-informatica.html",
-  "assets/home-leve.css",
-  "assets/home-theme-leve.js"
+  "valores-informatica.html"
 ]
