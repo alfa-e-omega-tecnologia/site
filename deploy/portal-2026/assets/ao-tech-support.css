@@ -256,3 +256,16 @@ body.sd-support-entry .sd-attendance-group{border-block-start:1px solid var(--ao
 @media(max-width:45.99rem){
   #comparar-formatacao :is(.sd-cmp-grid,.sd-cmp-help-content){grid-template-columns:minmax(0,1fr)}
 }
+
+/* Resumo de preços: mesma linguagem do comparador, sem alterar o comparador. */
+.sd-support-entry .sd-price-preview{scroll-margin-top:9rem;margin:0;padding:clamp(.95rem,2.2vw,1.45rem);border:1px solid var(--ao-edge,var(--line));border-radius:1rem;background:var(--ao-surface,var(--panel));color:var(--ao-text,var(--text))}
+.sd-support-entry .sd-price-preview-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1rem;margin-bottom:.85rem}
+.sd-support-entry .sd-price-preview-head h2{margin:.2rem 0 0}
+.sd-support-entry .sd-price-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.9rem;margin:0}
+.sd-support-entry .sd-price-preview-grid>div{padding:.8rem 1rem;border:1px solid var(--ao-edge,var(--line));border-top:3px solid var(--ao-accent,var(--blue));border-radius:.8rem;background:linear-gradient(155deg,color-mix(in srgb,var(--ao-accent,var(--blue)) 10%,transparent),transparent 55%)}
+.sd-support-entry .sd-price-preview-grid>div+div{border-top-color:var(--ao-warmth,var(--ao-accent,var(--blue)))}
+.sd-support-entry .sd-price-preview-grid dt{font-weight:700}
+.sd-support-entry .sd-price-preview-grid dd{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .55rem;margin:.35rem 0 0}
+.sd-support-entry .sd-price-preview-grid strong{font-size:clamp(1.4rem,2.7vw,1.85rem);white-space:nowrap;line-height:1.2}
+.sd-support-entry :is(.sd-price-preview-grid span,.sd-price-preview-note){color:var(--ao-secondary,var(--muted));font-size:.88rem}
+.sd-support-entry .sd-price-preview-note{margin:.75rem 0 0}

@@ -186,7 +186,7 @@ public_aliases = {
     "loja.html": ("loja-digital.html", "Loja Digital"),
     "downloads.html": ("central-downloads.html", "Central de Downloads"),
     "guias-equipamentos.html": ("suporte-informatica.html#equipamentos", "Guias de equipamentos"),
-    "cursos-oficina.html": ("suporte-informatica.html#cursos", "Cursos de informática"),
+    "cursos-oficina.html": ("alpha-academy.html#informatica", "Cursos de informática"),
     "estudo-biblico.html": ("plataforma.html#estudo-diario", "Estudo bíblico diário"),
 }
 for name, (destination, label) in public_aliases.items():
