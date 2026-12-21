@@ -247,7 +247,10 @@ for name in pge_public_pages:
         html = html.replace(
             'if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark";',
             'if(t==="light")document.documentElement.dataset.theme="light";', 1)
-    sheet = '<link rel="stylesheet" href="' + href + '?v=' + pge_style_version + '">'
+    # The PGE entry uses its original blue-globe theme from v49.
+    # Keep the palette for every other route; do not alter their assets or markup.
+    sheet = ("" if name == "plataforma.html" else
+             '<link rel="stylesheet" href="' + href + '?v=' + pge_style_version + '">')
     html, heads = re.subn(r"</head>", sheet + "</head>", html, count=1, flags=re.IGNORECASE)
     if roots != 1 or heads != 1:
         raise RuntimeError("Estrutura da página pública PGE inválida: " + name)

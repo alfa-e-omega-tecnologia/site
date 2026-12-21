@@ -162,3 +162,16 @@ body.ao-identidade.land-home main .land-intro h1{
  font-family:"AO Titulo Sans",system-ui,sans-serif;
  font-weight:700;letter-spacing:-.042em;line-height:1.015;
 }
+
+/* Colours only for the home directory cards, matching the destination portals. */
+.ao-identidade.land-home #frentes .land-front-card[data-front="tech"]{--front-ink:#a6dce5;--front-glass:#172c38}
+.ao-identidade.land-home #frentes .land-front-card[data-front="academy"]{--front-ink:#f0ca8e;--front-glass:#352c23}
+.ao-identidade.land-home #frentes .land-front-card[data-front="studio"]{--front-ink:#f6b38d;--front-glass:#332222}
+.ao-identidade.land-home #frentes .land-front-card[data-front="verso"]{--front-ink:#e3b3fa;--front-glass:#30223c}
+.ao-identidade.land-home #frentes .land-front-card:is([data-front="tech"],[data-front="academy"],[data-front="studio"],[data-front="verso"]){
+ border-color:color-mix(in srgb,var(--front-ink) 50%,#172125);
+}
+.ao-identidade.land-home #frentes .land-front-card:is([data-front="tech"],[data-front="academy"],[data-front="studio"],[data-front="verso"])::before{
+ background:linear-gradient(0deg,var(--front-glass) 0%,color-mix(in srgb,var(--front-glass) 84%,transparent) 44%,color-mix(in srgb,var(--front-glass) 12%,transparent) 100%);
+}
+.ao-identidade.land-home #frentes .land-front-card:is([data-front="tech"],[data-front="academy"],[data-front="studio"],[data-front="verso"]) :is(.icon,.front-arrow){color:var(--front-ink)}

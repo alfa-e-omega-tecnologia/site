@@ -1,0 +1,53 @@
+/* Three entry portals: page-scoped, no shared portal/PGE changes. */
+html[data-ao-portal]:has(body.ao-id-front-page[data-ao-portal-front="academy"]) {
+ --ao-canvas:#201c17;--ao-chrome:#2c251e;--ao-surface:#352c23;--ao-elevated:#42362a;--ao-text:#f8eedc;
+ --ao-secondary:#e1cdb2;--ao-edge:#8c7359;--ao-accent:#f0ca8e;--ao-on-accent:#2c2012;--ao-warmth:#edb979;
+}
+html[data-ao-portal][data-home-theme="light"]:has(body.ao-id-front-page[data-ao-portal-front="academy"]) {
+ --ao-canvas:#ece1cf;--ao-chrome:#e6d7bf;--ao-surface:#f7eedc;--ao-elevated:#ddd0b8;--ao-text:#30251b;
+ --ao-secondary:#5d4837;--ao-edge:#8a6e54;--ao-accent:#573c25;--ao-on-accent:#fbf2e3;--ao-warmth:#734d31;
+}
+html[data-ao-portal]:has(body.ao-id-front-page[data-ao-portal-front="studio"]) {
+ --ao-canvas:#1b1415;--ao-chrome:#261a1b;--ao-surface:#332222;--ao-elevated:#432d2c;--ao-text:#f6e8df;
+ --ao-secondary:#dfc5b9;--ao-edge:#946b5e;--ao-accent:#f6b38d;--ao-on-accent:#291919;--ao-warmth:#fabb93;
+}
+html[data-ao-portal][data-home-theme="light"]:has(body.ao-id-front-page[data-ao-portal-front="studio"]) {
+ --ao-canvas:#f0e1d8;--ao-chrome:#ecd5c8;--ao-surface:#f9eee8;--ao-elevated:#e4cec4;--ao-text:#38211f;
+ --ao-secondary:#61413e;--ao-edge:#987065;--ao-accent:#742e23;--ao-on-accent:#fbf1ea;--ao-warmth:#8a4032;
+}
+html[data-ao-portal]:has(body.ao-id-front-page[data-ao-portal-front="verso"]) {
+ --ao-canvas:#1a1321;--ao-chrome:#24192e;--ao-surface:#30223c;--ao-elevated:#3b2b4b;--ao-text:#f3e7fa;
+ --ao-secondary:#dec7ed;--ao-edge:#8f6ca3;--ao-accent:#e3b3fa;--ao-on-accent:#2d173c;--ao-warmth:#ffc986;
+}
+html[data-ao-portal][data-home-theme="light"]:has(body.ao-id-front-page[data-ao-portal-front="verso"]) {
+ --ao-canvas:#eae1ed;--ao-chrome:#e6d7eb;--ao-surface:#f6eef9;--ao-elevated:#e1d1eb;--ao-text:#35243f;
+ --ao-secondary:#5e426b;--ao-edge:#8e719c;--ao-accent:#653885;--ao-on-accent:#fff5fe;--ao-warmth:#794827;
+}
+html body.ao-id-front-page[data-ao-portal-front] {
+ --accent:var(--ao-accent);--azure:var(--ao-accent);--focus:var(--ao-warmth);
+ --ink:var(--ao-text);--text:var(--ao-text);--dim:var(--ao-secondary);--muted:var(--ao-secondary);
+ --base:var(--ao-canvas);--page:var(--ao-canvas);--card:var(--ao-surface);--edge:var(--ao-edge);
+}
+.ao-id-front-page[data-ao-portal-front] .ao-id-front[hidden]{display:none!important}
+.ao-id-front-page[data-ao-portal-front] .aof-orient {
+ display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.86fr);isolation:isolate;align-items:stretch;
+ min-width:0;overflow:hidden;max-width:100%;margin:clamp(1.3rem,3vw,2.4rem) 0;font-family:system-ui,sans-serif;
+ border:1px solid var(--ao-edge);border-radius:1.1rem;background:var(--ao-surface);color:var(--ao-text);
+}
+.aof-orient-copy{min-width:0;padding:clamp(1.05rem,3.5vw,2.85rem)}
+.ao-id-front-page .aof-orient .aof-kicker{font:700 .75rem/1.4 ui-monospace,monospace;color:var(--ao-accent);letter-spacing:.13em;text-transform:uppercase;margin:0 0 .55rem}
+.ao-id-front-page .aof-orient h2{color:var(--ao-text);font:750 clamp(1.65rem,4vw,2.64rem)/1.1 system-ui,sans-serif;letter-spacing:-.04em;margin:0 0 .7rem}
+.ao-id-front-page .aof-orient .aof-notice{max-width:52ch;line-height:1.5;color:var(--ao-secondary);margin:0 0 1.1rem}
+.aof-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0}
+.ao-id-front-page .aof-orient .aof-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.42rem .7rem;color:var(--ao-accent);font-weight:700;text-decoration:none;border:1px solid var(--ao-edge);border-radius:.45rem}
+.ao-id-front-page .aof-orient .aof-nav a:where(:hover,:focus-visible){text-decoration:underline}
+.ao-id-front-page .aof-orient .aof-nav .aof-primary{background:var(--ao-accent);border-color:var(--ao-accent);color:var(--ao-on-accent)}
+.aof-art{display:block;width:100%;height:100%;min-width:0;align-self:stretch;min-height:12rem;background:#362a21}
+[data-ao-portal-front="studio"] .aof-art{background:#23191b}
+[data-ao-portal-front="verso"] .aof-art{background:#221934}
+html body[data-ao-portal-front="studio"] main section.hero{grid-template-columns:1fr}
+html body[data-ao-portal-front="academy"] #trilhas-academy{scroll-margin-top:5rem}
+@media(max-width:620px){
+ .ao-id-front-page[data-ao-portal-front] .aof-orient {grid-template-columns:1fr}
+ .ao-id-front-page .aof-orient .aof-art {max-height:12rem;min-height:0;aspect-ratio:1.65}
+}
