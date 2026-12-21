@@ -123,7 +123,7 @@ if (aurora / "index.html").is_file():
         path.write_text(
             '<!doctype html><html lang="pt-BR"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<script defer src="' + ('../' if path.parent == aurora else '') + 'assets/canonical-redirect.js"></script>'
+            '<script defer src="' + ('../' if path.parent != output else '') + 'assets/canonical-redirect.js"></script>'
             '<title>Plataforma Global de Evangelização</title>'
             '<p><a id="canonical-destination" href="' + target + '">Acessar a plataforma</a></p></html>',
             encoding="utf-8")
@@ -131,6 +131,9 @@ if (aurora / "index.html").is_file():
         redirect(aurora / name, "../plataforma.html" if name == "index.html" else "../" + name)
     redirect(aurora / "administracao.html", "../admin/")
     redirect(output / "administracao.html", "admin/")
+    # Compatibility for the old duplicate copied out of v49/assets.
+    if (output / "assets" / "atlas-solidario.html").is_file():
+        redirect(output / "assets" / "atlas-solidario.html", "../atlas-solidario.html")
     shutil.copy2(ROOT / "deploy" / "legacy-links.js", output / "assets" / "legacy-links.js")
     shutil.copy2(ROOT / "deploy" / "canonical-redirect.js", output / "assets" / "canonical-redirect.js")
 
@@ -179,7 +182,7 @@ public_aliases = {
     "como-participar.html": ("participar.html#caminhos", "Como participar"),
     "transparencia.html": ("participar.html#transparencia", "Transparência"),
     "produtos-servicos.html": ("negocios.html#servicos", "Produtos e serviços"),
-    "ferramentas.html": ("negocios.html#portfolio", "Ferramentas e demonstrações"),
+    "ferramentas.html": ("loja-digital.html#ferramentas", "Ferramentas e demonstrações"),
     "loja.html": ("loja-digital.html", "Loja Digital"),
     "downloads.html": ("suporte-informatica.html#downloads", "Central de Downloads"),
     "guias-equipamentos.html": ("suporte-informatica.html#equipamentos", "Guias de equipamentos"),

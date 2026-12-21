@@ -7,7 +7,7 @@
       "titulo": "Caminhos de cuidado",
       "descricao": "Atividade educativa sobre atitudes de amor ao próximo.",
       "categoria": "Fé e convivência",
-      "link": "https://plataforma-de-evangelizacao.github.io/site/jogos/amor-ao-proximo/index.html",
+      "link": "./jogos/amor-ao-proximo/index.html",
       "status": "publicado"
     }
   ]

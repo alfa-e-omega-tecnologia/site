@@ -1,13 +1,13 @@
 export const groups={todos:"Todas",tecnologia:"Tecnologia",pge:"Evangelização",academy:"Academy",estudio:"Estúdio",alfaverso:"Alfaverso",institucional:"Institucional"};
 export const index=[
 ["marketing","Marketing Digital","tecnologia","Serviço","Identidade visual, redes sociais e conteúdo.","../marketing-digital.html","instagram escola marketing orçamento"],
-["oficina","Oficina Digital","tecnologia","Serviço","Suporte de informática, Wi-Fi e formatação.","../suporte-informatica.html","computador windows linux notebook"],
+["oficina","Suporte de informática","tecnologia","Serviço","Suporte de informática, Wi-Fi e formatação.","../suporte-informatica.html","computador windows linux notebook"],
 ["backup","Backup de arquivos","tecnologia","Serviço","Entenda como a Oficina copia e confere seus dados.","../servico-backup.html","restauração salvar documentos"],
 ["formata","Formatação de computadores","tecnologia","Serviço","Veja o que entra em cada tipo de formatação.","../servico-formatacao.html","windows reinstalar"],
 ["sites","Sites e Catálogos","tecnologia","Serviço","Vitrines digitais para serviços e produtos.","../solucao-sites.html","loja desenvolvimento"],
 ["sistemas","Sistemas para lojas","tecnologia","Serviço","Projetos de gestão, pedidos e estoque.","../solucao-sistemas.html","PDV comércio"],
 ["apps","Aplicativos e Automações","tecnologia","Serviço","Projetos sob medida para rotinas repetitivas.","../solucao-apps.html","PWA tecnologia"],
-["bridge","Data Bridge","tecnologia","Demonstração","Valide e converta arquivos de até 1 MB e veja os planos.","../loja-digital.html#ferramentas","dados planilha migração básica"],
+["bridge","Data Bridge","tecnologia","Demonstração","Valide e converta arquivos de até 1 MB na demonstração.","../data-bridge.html","dados planilha migração básica"],
 ["tools","Central de Ferramentas","tecnologia","Catálogo","Ferramentas, guias e demonstrações da Alfa e Ômega.","../loja-digital.html#ferramentas","portfólio"],
 ["downloads","Downloads de programas","tecnologia","Guia","Links oficiais separados por categoria.","../downloads-programas.html","navegador sistemas aplicativos"],
 ["inventario","Inventário de programas","tecnologia","Guia","Filtre programas por categoria e sistema.","../inventario-programas.html","windows linux mac"],
