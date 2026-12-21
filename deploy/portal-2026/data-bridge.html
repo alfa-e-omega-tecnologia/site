@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR" data-ao-portal="data-bridge.html" data-home-theme="dark" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d3a"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Data Bridge | Alfa e Ômega</title><meta name="description" content="Valide e converta CSV e JSON no seu navegador. Uma ferramenta da Alfa e Ômega.">
+<link rel="stylesheet" href="assets/data-bridge-demo.css"><link rel="stylesheet" href="assets/ao-portal-corporativo.css?v=1"><script defer src="assets/ao-portal-corporativo.js?v=1"></script></head>
+<body><header><strong>ALFA E ÔMEGA</strong><a href="loja-digital.html#ferramentas">Voltar à Loja Digital</a></header>
+<main><section class="hero"><span class="stamp">Demonstração · até 1 MB por arquivo</span><h1>Data Bridge</h1><p>Descubra por que um CSV não importa, normalize as colunas e baixe um arquivo limpo. Funciona também com JSON tabular. Seus dados ficam neste navegador.</p></section>
+<section class="workspace" aria-label="Ferramenta de conversão"><div class="panel"><h2>1. Carregue seus dados</h2><label for="file">Arquivo CSV, TSV ou JSON · até 1 MB (1.000.000 bytes)</label><input id="file" type="file" accept=".csv,.tsv,.json">
+<div class="row"><label>Formato <select id="kind"><option value="auto">Automático</option><option value="csv">CSV / TSV</option><option value="json">JSON</option></select></label><label>Separador CSV <select id="sep"><option value="auto">Automático</option><option value=",">Vírgula</option><option value=";">Ponto e vírgula</option><option value="tab">Tabulação</option></select></label></div>
+<label for="source">Ou cole os dados aqui</label><textarea id="source" spellcheck="false" autocomplete="off" placeholder="Nome;Cidade&#10;Ana;Curitiba"></textarea>
+<div class="row"><button id="example">Carregar exemplo</button><button id="run" class="primary">Validar e converter</button><button id="clear">Limpar</button></div></div>
+<div class="panel"><h2>2. Confira e baixe</h2><p id="status" class="notice" role="status" aria-live="polite">O resultado aparece aqui.</p><p id="detail" class="hint"></p><ul id="issues"></ul><div id="preview" class="preview" aria-label="Prévia das linhas válidas"></div>
+<div class="row"><button id="csv" disabled>Baixar CSV</button><button id="json" disabled>Baixar JSON</button></div>
+<p class="hint">O CSV sai em UTF-8, separado por vírgulas. Os valores saem como texto nos dois formatos. A ferramenta padroniza cabeçalhos, remove duplicatas exatas após limpeza e marca linhas inválidas em vez de adivinhar valores.</p></div></section>
+<section class="sales"><span class="stamp">Para empresas e equipes</span><h2>Seu arquivo passa de 1 MB?</h2><p>O plano para arquivos maiores está em preparação. Não há cobrança nesta demonstração.</p><a href="loja-digital.html#data-bridge-pro">Ver plano</a></section></main>
+<footer>Alfa e Ômega · Inteligência aplicada a problemas reais.</footer>
+<script type="module" src="assets/data-bridge-demo-ui.js"></script></body></html>
