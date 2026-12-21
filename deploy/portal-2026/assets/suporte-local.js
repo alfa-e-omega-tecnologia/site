@@ -30,6 +30,19 @@ serviceOptions.live=serviceOptions.obs;
 const remoteService = 'Suporte remoto';
 serviceOptions.remoto = {label:remoteService,topics:[]};
 const serviceKey = params.get('servico');
+// Links antigos de desenvolvimento continuam funcionando, mas não dentro do Suporte.
+const oldDevelopment = new Set(['sites','sistemas','aplicativos','dados']);
+if (oldDevelopment.has(serviceKey) || location.hash==='#solucoes') {
+  const target=new URL('negocios.html',location.href);
+  if (oldDevelopment.has(serviceKey)) {
+    target.searchParams.set('servico',serviceKey);
+    const topic=params.get('interesse');
+    if (/^(?:presenca|[123])$/.test(topic??'')) target.searchParams.set('interesse',topic);
+  }
+  target.hash=oldDevelopment.has(serviceKey)?'solicitar':'software-sob-medida';
+  location.replace(target);
+}
+
 const selectedTopic = params.get('interesse');
 if (serviceKey === 'formatacao') {
   service.value = formatService;
@@ -81,9 +94,7 @@ form.addEventListener('submit', event => {
   const offerAmount = selectedOffer ? (window.AOPrecos?.format(window.AOPrecos.get(selectedOffer.key, selectedOffer.cents),true) ?? (selectedOffer.cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})) : '';
   message.value = [
     'Olá! Gostaria de informações sobre um serviço da Alfa e Ômega Tecnologia.',
-    'Área: ' + (['Sites e catálogos','Sistemas para lojas','Aplicativos e automações','Planilhas e dados'].includes(service.value)
-      ? 'Desenvolvimento sob medida'
-      : service.selectedOptions[0]?.parentElement?.tagName === 'OPTGROUP' ? 'Formação' : 'Suporte de informática'),
+    'Área: Suporte de informática',
     'Serviço: ' + service.value,
     service.value === remoteService ? 'Modalidade: sessão remota avulsa, agendada e autorizada · sob orçamento.' : '',
     selectedOffer ? 'Valor de referência: ' + (selectedOffer.starts ? 'a partir de ' : '') + offerAmount + ' ' + selectedOffer.unit : '',
