@@ -8,7 +8,7 @@ export const index=[
 ["sistemas","Sistemas para lojas","tecnologia","Serviço","Projetos de gestão, pedidos e estoque.","../solucao-sistemas.html","PDV comércio"],
 ["apps","Aplicativos e Automações","tecnologia","Serviço","Projetos sob medida para rotinas repetitivas.","../solucao-apps.html","PWA tecnologia"],
 ["bridge","Data Bridge","tecnologia","Demonstração","Valide e converta arquivos de até 1 MB e veja os planos.","../loja-digital.html#ferramentas","dados planilha migração básica"],
-["tools","Central de Ferramentas","tecnologia","Catálogo","Ferramentas, guias e demonstrações da Alfa e Ômega.","../mapa-do-site.html","portfólio"],
+["tools","Central de Ferramentas","tecnologia","Catálogo","Ferramentas, guias e demonstrações da Alfa e Ômega.","../loja-digital.html#ferramentas","portfólio"],
 ["downloads","Downloads de programas","tecnologia","Guia","Links oficiais separados por categoria.","../downloads-programas.html","navegador sistemas aplicativos"],
 ["inventario","Inventário de programas","tecnologia","Guia","Filtre programas por categoria e sistema.","../inventario-programas.html","windows linux mac"],
 ["pge","Plataforma Global de Evangelização","pge","Projeto","Fé, formação gratuita e ação solidária.","../plataforma.html","bíblia igreja evangelho"],
