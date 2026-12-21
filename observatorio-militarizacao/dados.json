@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-20T15:44:21.324909+00:00",
-  "status": "ok",
+  "checked_at": "2026-12-21T19:52:43.717593+00:00",
+  "status": "parcial",
   "metrics": [
     {
       "id": "poverty",
@@ -1456,5 +1456,26 @@
       "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=1W"
     }
   ],
-  "errors": []
+  "errors": [
+    {
+      "id": "water",
+      "reason": "TimeoutError"
+    },
+    {
+      "id": "slums",
+      "reason": "TimeoutError"
+    },
+    {
+      "id": "sanitation",
+      "reason": "TimeoutError"
+    },
+    {
+      "id": "nutrition",
+      "reason": "TimeoutError"
+    },
+    {
+      "id": "aid",
+      "reason": "TimeoutError"
+    }
+  ]
 }
