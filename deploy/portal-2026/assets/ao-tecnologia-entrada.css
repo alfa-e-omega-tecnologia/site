@@ -508,3 +508,23 @@ html[data-tech-theme=dark] :is(.brand small,.hero-copy h1 em,.eyebrow,.route .ro
 @media(forced-colors:active){
  html[data-tech-theme=dark] :is(.brand small,.hero-copy h1 em,.eyebrow,.route .route-kicker,.drawing figcaption b,.quick-label strong,.foot nav h2){text-shadow:none}
 }
+
+/* A Academy ganha uma entrada editorial; estilos restritos ao próprio convite. */
+.academy-panel.academy-feature{
+ display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;
+ gap:clamp(1rem,3.4vw,3rem);padding:clamp(1.2rem,3.75vw,3.4rem);
+ border-inline-start:2px solid var(--warm);border-radius:.55rem 1.2rem .55rem 1.2rem;
+ background:linear-gradient(132deg,var(--panel),var(--frame))
+}
+.academy-feature .eyebrow{color:var(--warm);margin:0 0 .65rem}
+.academy-feature h2{font-size:clamp(1.75rem,4vw,3.8rem);line-height:1.09;letter-spacing:-.044em;text-wrap:balance;max-width:19ch}
+.academy-intro>p:not(.eyebrow){margin:.8rem 0 .95rem;max-width:43ch}
+.academy-feature .academy-intro a{min-height:49px;background:var(--cyan);color:var(--on);border-color:var(--cyan)}
+.academy-feature .academy-intro a svg{stroke:currentColor}
+.academy-program{min-width:0;border:1px solid var(--line);border-radius:.65rem;padding:clamp(.73rem,2vw,1.35rem);background:var(--floor)}
+.academy-program .academy-status{display:flex;align-items:center;gap:.5rem;color:var(--ink);font-weight:710;margin:0 0 .63rem}
+.academy-program ul{display:grid;grid-template-columns:1fr;gap:0;padding:0;margin:0;list-style:none}
+.academy-program li{display:flex;align-items:center;gap:.55rem;border-top:1px solid var(--line);padding:.48rem 0;color:var(--ink);font-size:.91rem;line-height:1.3}
+.academy-program li:before{content:"";width:.35rem;height:.35rem;background:var(--warm);transform:rotate(45deg);flex:none}
+.academy-program .academy-note{margin:.6rem 0 0;color:var(--muted);font-size:.77rem;line-height:1.4}
+@media(max-width:660px){.academy-panel.academy-feature{grid-template-columns:1fr}}

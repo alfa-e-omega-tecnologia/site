@@ -1,6 +1,16 @@
 'use strict';
 (() => {
  const translations = {
+  "academyTitle": ["Aprenda informática, use IA e crie suas ferramentas", "Learn computing, use AI and build your own tools", "Aprende informática, usa IA y crea tus herramientas"],
+  "academyPitch": ["Explore as amostras de informática. Inteligência artificial aplicada e criação de ferramentas também fazem parte das próximas formações da Academy.", "Explore the computing samples now. Applied artificial intelligence and tool building are part of the Academy’s upcoming courses.", "Explora las muestras de informática. La inteligencia artificial aplicada y la creación de herramientas también forman parte de las próximas formaciones de la Academy."],
+  "academyExplore": ["Explorar amostras de cursos", "Explore course samples", "Explorar muestras de cursos"],
+  "academyFour": ["Quatro amostras abertas", "Four open samples", "Cuatro muestras abiertas"],
+  "academyZero": ["Informática do zero", "Computing from scratch", "Informática desde cero"],
+  "academyStudents": ["Tecnologia para alunos", "Technology for students", "Tecnología para estudiantes"],
+  "academyTeachers": ["Tecnologia para professores", "Technology for teachers", "Tecnología para docentes"],
+  "academyBusiness": ["Informática para comércios", "Computing for small shops", "Informática para comercios"],
+  "academyEnrollment": ["Matrículas para cursos completos ainda não abertas.", "Enrollment for full courses is not open yet.", "Las inscripciones para los cursos completos aún no están abiertas."],
+
   "quickDownload": ["Encontre programas, utilitários e instaladores.", "Find programs, utilities and installers.", "Encuentra programas, utilidades e instaladores."],
   "quickPrices": ["Consulte valores e o que cada serviço inclui.", "See prices and what each service includes.", "Consulta precios y lo que incluye cada servicio."],
   "quickShops": ["Veja como atendemos computadores, caixas e redes da sua loja.", "See how we support your shop’s computers, checkouts and network.", "Conoce el soporte para computadoras, cajas y redes de tu comercio."],
