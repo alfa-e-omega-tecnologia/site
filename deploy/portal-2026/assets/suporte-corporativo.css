@@ -420,3 +420,29 @@ html[data-home-theme="light"] body.sd-corporate.support > header.sd-unified-head
 html[data-home-theme="light"] .sd-corporate .sd-unified-header[data-sd-scrolled] :is(.brand,#ao-primary-menu :is(a,button):not(.ao-mobile-quote)){
   text-shadow:0 0 .16em #eef3f1, 0 1px 2px #eef3f1, 0 -1px 2px #eef3f1;
 }
+
+/* The toolbar has no backing layer. The scrolling viewport begins below it. */
+html:has(body.sd-corporate .sd-scroll-frame){scroll-padding:0}
+html body.sd-corporate.support:has(.sd-scroll-frame){
+  display:grid;grid-template-rows:auto minmax(0,1fr);
+  block-size:100vh;block-size:100dvh;min-block-size:0;
+  overflow:hidden;
+}
+html body.sd-corporate.support > header.sd-unified-header{
+  grid-row:1;position:relative;inset-block-start:auto;
+}
+.sd-corporate .sd-scroll-frame{
+  grid-row:2;min-block-size:0;min-inline-size:0;overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior-y:contain;scroll-padding-block-start:.9rem;
+}
+.sd-corporate .sd-scroll-frame:focus-visible{outline:2px solid var(--ao-accent);outline-offset:-2px}
+.sd-corporate .sd-scroll-frame :is(#topo,[id]){scroll-margin-block-start:0}
+.sd-corporate .sd-unified-header .nav .ao-menu-toggle:not([hidden]) ~ #ao-primary-menu:not([hidden]){
+  max-block-size:53vh;max-block-size:53dvh;
+}
+@media(max-height:28rem), print{
+  html body.sd-corporate.support:has(.sd-scroll-frame){
+    display:block;block-size:auto;min-block-size:100vh;overflow:visible;
+  }
+  .sd-corporate .sd-scroll-frame{overflow:visible;}
+}
