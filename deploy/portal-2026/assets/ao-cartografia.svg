@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 740" fill="none">
+ <defs><pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9ab38a" opacity=".35"/></pattern></defs>
+ <rect width="1040" height="740" fill="url(#grain)"/>
+ <g stroke="#9ab38a" stroke-width="1" opacity=".55" stroke-linejoin="round">
+  <path d="M0 142h72l38-38h126l45 45h80M0 172h103l49 49h176l33-33h117M0 609h100l60 60h75l45-45h98m-66 0 89-89h128l48 48h84l35-35h157l55 55h132"/>
+  <path d="M1040 81H930l-34 34H767l-66-66H543M1040 154h-98l-40 40h-69l-45 45H680l-32-32H551M1040 349h-83l-46 46H806l-57-57H590M1040 492h-52l-40-40H839l-26 26H696"/>
+  <path d="M222 388l114-76 115 76-115 77zM222 388v75l114 77 115-77v-75M336 465v75M279 350l115 77m0 0v75M725 393h137v106H725zM746 414h95v64H746zM778 387v-34m28 34v-15m-58 130v32m84-32v25"/>
+  <path d="M28 50h71v44m869 597h42v-49M250 694h62m-31-31v62M716 274h70m-35-35v70" stroke-dasharray="3 7"/>
+ </g>
+ <g stroke="#edb67f" stroke-width="1.35" opacity=".58">
+  <circle cx="110" cy="104" r="5"/><circle cx="281" cy="149" r="5"/><circle cx="401" cy="535" r="5"/><circle cx="901" cy="194" r="5"/><circle cx="806" cy="395" r="5"/><circle cx="813" cy="478" r="5"/>
+  <path d="m79 350 22-39 22 39m-34-14h25M928 246h18m-9-8v16m-19 26a19 19 0 1 1 32 13l12 2v11h-19m-25-26c0 5 3 10 8 13l-12 2v11h19"/>
+ </g>
+</svg>

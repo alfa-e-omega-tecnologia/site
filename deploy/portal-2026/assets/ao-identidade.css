@@ -139,3 +139,40 @@ html[data-home-theme=light] .ao-identidade .land-brand img{filter:brightness(0) 
  }
 }
 @keyframes ao-signal-travel{to{stroke-dashoffset:-500}}
+
+/* Cartografia: a continuous backdrop behind content, not an overlay on the cards. */
+.ao-identidade.land-home .land-intro h1{
+ font-family:"Aptos Display","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+ font-weight:650;letter-spacing:-.048em;line-height:1.005;
+ font-size:clamp(2.55rem,5.8vw,6.55rem);
+}
+@media(max-width:760px){.ao-identidade.land-home .land-intro h1{font-size:clamp(2.24rem,9.6vw,4.25rem)}}
+html body.ao-identidade:not([data-ao-identity="support"]){isolation:isolate}
+body.ao-identidade:not([data-ao-identity="support"])::before{
+ content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:url("ao-cartografia.svg") center center / clamp(520px,76vw,1180px) auto repeat;
+ opacity:.35;
+}
+html[data-home-theme=light] body.ao-identidade:not([data-ao-identity="support"])::before{opacity:.26}
+.ao-identidade.land-home main::before{
+ background:linear-gradient(104deg,var(--ao-canvas),transparent 52%),url("ao-traco.svg") right top / min(100%,1450px) auto no-repeat;
+ opacity:.67;
+}
+html[data-home-theme=light] .ao-identidade.land-home main::before{
+ background:linear-gradient(104deg,var(--ao-canvas),transparent 52%),url("ao-traco.svg") right top / min(100%,1450px) auto no-repeat;
+ opacity:.42;
+}
+.ao-identidade .ao-map-glow{
+ pointer-events:none;position:fixed;inset:0 auto auto 0;z-index:-1;
+ width:144px;height:144px;opacity:0;border-radius:50%;
+ background:radial-gradient(circle,color-mix(in srgb,var(--ao-accent) 21%,transparent),transparent 70%);
+ contain:strict;transition:opacity .18s linear;
+}
+.ao-identidade .ao-map-glow[data-lit]{opacity:.9}
+html[data-home-theme=light] .ao-identidade .ao-map-glow[data-lit]{opacity:.65}
+@media(max-width:600px){
+ body.ao-identidade:not([data-ao-identity="support"])::before{opacity:.29;background-position:center top}
+}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){
+ .ao-identidade .ao-map-glow{display:none}
+}
