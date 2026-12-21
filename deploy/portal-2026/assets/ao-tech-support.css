@@ -165,3 +165,9 @@ body.sd-support-entry .sd-footer-end{display:flex;justify-content:flex-end;borde
  body.sd-support-entry .sd-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  body.sd-support-entry .sd-footer-brand{grid-column:1/-1}
 }
+
+/* Cursos ficam na Academy; no Suporte sobra apenas o caminho de entrada. */
+body.sd-support-entry .sd-academy-pointer{margin-block:.8rem 1.3rem}
+body.sd-support-entry .sd-academy-pointer p{margin:0;padding:.6rem .1rem;border-top:1px solid var(--ao-support-edge);color:var(--ao-support-muted);font-size:.92rem}
+body.sd-support-entry .sd-academy-pointer strong{color:var(--ao-support-ink)}
+body.sd-support-entry .sd-academy-pointer a{display:inline-flex;min-block-size:44px;align-items:center;gap:.4rem;text-underline-offset:.23em}
