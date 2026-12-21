@@ -155,7 +155,7 @@ html[data-ao-portal="index.html"]{scroll-padding-top:6rem}
 
 /* A distinct typeface for the single editorial headline; no body/menu changes. */
 @font-face{
- font-family:"AO Titulo Sans";src:url("ao-titulo-sans.woff2") format("woff2");
+ font-family:"AO Titulo Sans";src:url("ao-titulo-sans.woff2?v=2") format("woff2");
  font-style:normal;font-weight:700;font-display:swap;
 }
 body.ao-identidade.land-home main .land-intro h1{
