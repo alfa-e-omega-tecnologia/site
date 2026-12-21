@@ -1,6 +1,10 @@
 'use strict';
 (() => {
  const translations = {
+  "quickDownload": ["Encontre programas, utilitários e instaladores.", "Find programs, utilities and installers.", "Encuentra programas, utilidades e instaladores."],
+  "quickPrices": ["Consulte valores e o que cada serviço inclui.", "See prices and what each service includes.", "Consulta precios y lo que incluye cada servicio."],
+  "quickShops": ["Veja como atendemos computadores, caixas e redes da sua loja.", "See how we support your shop’s computers, checkouts and network.", "Conoce el soporte para computadoras, cajas y redes de tu comercio."],
+
   "needPicker": ["Escolha o que você precisa fazer", "Choose what you need to do", "Elige qué necesitas hacer"],
   "needFix": ["Resolver um problema", "Fix a problem", "Resolver un problema"],
   "needFixNote": ["Computador, impressora ou internet", "Computer, printer or internet", "Computadora, impresora o internet"],

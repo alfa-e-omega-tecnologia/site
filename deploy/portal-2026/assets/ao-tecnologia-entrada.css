@@ -428,3 +428,29 @@ body:has(.showcase :focus-visible) .node-tools{opacity:.20}
  .route-picker{grid-template-columns:1fr;gap:.35rem}
  .route-picker a{min-height:56px;padding-block:.52rem}
 }
+
+/* Acesso direto: destinos grandes e previsíveis, não botões minúsculos. */
+.secondary-guide{
+ display:grid;grid-template-columns:minmax(0,.67fr) minmax(0,1.33fr);
+ align-items:start;gap:clamp(.6rem,3.2vw,3rem);padding-block:clamp(1.25rem,4vw,3.1rem)
+}
+.secondary-guide .section-head h2{max-width:13ch}
+.secondary-guide nav.quick-grid{
+ display:grid;grid-template-columns:1fr;gap:0;padding:0 .65rem;
+ background:var(--frame);border:1px solid var(--line);border-radius:.48rem 1rem .48rem 1rem
+}
+.secondary-guide .quick-grid a{
+ min-height:82px;grid-template-columns:2.3rem minmax(0,1fr) 1.2rem;
+ gap:clamp(.52rem,1.6vw,1rem);padding:.73rem .44rem;background:transparent;border:0;border-radius:.3rem
+}
+.secondary-guide .quick-grid a+a{border-top:1px solid var(--line);border-top-left-radius:0;border-top-right-radius:0}
+.secondary-guide .quick-grid a>svg:first-child{border:1px solid var(--line);border-radius:.45rem;background:var(--panel);min-width:2.14rem;min-height:2.14rem;padding:.32rem}
+.quick-label strong{display:block;font-size:clamp(1.03rem,1.8vw,1.34rem);line-height:1.18}
+.quick-label small{display:block;margin-top:.3rem;color:var(--muted);font-size:.85rem;line-height:1.35;font-weight:500}
+.secondary-guide .quick-grid a:hover,.secondary-guide .quick-grid a:focus-visible{text-decoration:none;background:var(--panel)}
+.secondary-guide .quick-grid a:hover strong,.secondary-guide .quick-grid a:focus-visible strong{text-decoration:underline}
+@media(max-width:720px){
+ .secondary-guide{grid-template-columns:1fr}
+ .secondary-guide .section-head{margin-bottom:.36rem}
+ .secondary-guide .section-head h2{max-width:none}
+}
