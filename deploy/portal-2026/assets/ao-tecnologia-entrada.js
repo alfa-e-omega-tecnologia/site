@@ -5,15 +5,10 @@
   "quickPrices": ["Consulte valores e o que cada serviço inclui.", "See prices and what each service includes.", "Consulta precios y lo que incluye cada servicio."],
   "quickShops": ["Veja como atendemos computadores, caixas e redes da sua loja.", "See how we support your shop’s computers, checkouts and network.", "Conoce el soporte para computadoras, cajas y redes de tu comercio."],
 
-  "needPicker": ["Escolha o que você precisa fazer", "Choose what you need to do", "Elige qué necesitas hacer"],
   "needFix": ["Resolver um problema", "Fix a problem", "Resolver un problema"],
-  "needFixNote": ["Computador, impressora ou internet", "Computer, printer or internet", "Computadora, impresora o internet"],
   "needBuild": ["Criar um sistema", "Build a system", "Crear un sistema"],
-  "needBuildNote": ["Sites, software e automação", "Websites, software and automation", "Sitios, software y automatización"],
   "needGrow": ["Divulgar meu negócio", "Promote my business", "Promocionar mi negocio"],
-  "needGrowNote": ["Conteúdo, vídeo e presença digital", "Content, video and digital presence", "Contenido, video y presencia digital"],
 
-  "localLead": ["Atendimento local e remoto", "Local and remote support", "Atención local y remota"],
   "miniLab": ["CONVERSÃO RÁPIDA", "QUICK CONVERSION", "CONVERSIÓN RÁPIDA"],
   "labHint": ["Experimente com dois itens de exemplo.", "Try it with two sample items.", "Prueba con dos elementos de ejemplo."],
   "labFormat": ["Formato de saída", "Output format", "Formato de salida"],
@@ -744,29 +739,6 @@
   if(which==='json'||which==='tsv'){labFormat=which;renderLab();}
  });
  labControls.hidden=false;
- const picker=document.querySelector('.route-picker');
- const routeLinks=[...picker.querySelectorAll('a[data-route]')];
- const routePanels=new Map(routeLinks.map(a=>[a.dataset.route,document.getElementById(a.dataset.route)]));
- function revealRoute(id){
-  if(!routePanels.has(id))return;
-  for(const [key,panel] of routePanels)panel.hidden=(key!==id);
-  for(const a of routeLinks){
-   if(a.dataset.route===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
-  }
- }
- picker.addEventListener('click',e=>{
-  const a=e.target.closest('a[data-route]');
-  if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();revealRoute(a.dataset.route);history.replaceState(history.state,'','#'+a.dataset.route);
- });
- nav.addEventListener('click',e=>{
-  const href=e.target.closest('a')?.getAttribute('href');
-  if(href?.startsWith('#'))revealRoute(href.slice(1));
- });
- window.addEventListener('hashchange',()=>revealRoute(location.hash.slice(1)));
- const requestedRoute=location.hash.slice(1);
- revealRoute(routePanels.has(requestedRoute)?requestedRoute:'resolver');
- document.getElementById('route-results').classList.add('enhanced-routes');
  translate();renderLab();select.hidden=false;sync();setTheme(root.dataset.techTheme==='dark');
  select.addEventListener('change',()=>{
   locale=validLocale(select.value)||'pt';
