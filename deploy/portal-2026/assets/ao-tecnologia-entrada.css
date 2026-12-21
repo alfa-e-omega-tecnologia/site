@@ -496,3 +496,15 @@ body:has(.showcase :focus-visible) .node-tools{opacity:.20}
 .hero-copy h1 em{color:var(--ink)}
 .route,.route+.route,.route+.route+.route{border-top-color:var(--line)}
 .route .route-cta,.route:not(.route-lead) .route-cta{color:var(--cyan)}
+
+/* Nitidez pontual: compare com a paleta anterior, nenhum token muda aqui. */
+#ao-primary-menu a,.brand small,.foot nav h2{font-weight:720}
+.eyebrow,.route .route-kicker,.drawing-top,.drawing figcaption,.sample-head,.lab-status{font-weight:690}
+.route-meta a,.product-foot a,.foot nav a,.foot-base a{font-weight:610;text-decoration-thickness:1px}
+.quick-label small,.lab-tools>span{font-weight:550}
+html[data-tech-theme=dark] :is(.brand small,.hero-copy h1 em,.eyebrow,.route .route-kicker,.drawing figcaption b,.quick-label strong,.foot nav h2){
+ text-shadow:0 0 .28rem color-mix(in srgb,currentColor 17%,transparent)
+}
+@media(forced-colors:active){
+ html[data-tech-theme=dark] :is(.brand small,.hero-copy h1 em,.eyebrow,.route .route-kicker,.drawing figcaption b,.quick-label strong,.foot nav h2){text-shadow:none}
+}
