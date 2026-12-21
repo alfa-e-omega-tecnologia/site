@@ -146,5 +146,7 @@
   "solucao-sites.html",
   "suporte-informatica.html",
   "tecnologia.html",
-  "valores-informatica.html"
+  "valores-informatica.html",
+  "assets/home-leve.css",
+  "assets/home-theme-leve.js"
 ]

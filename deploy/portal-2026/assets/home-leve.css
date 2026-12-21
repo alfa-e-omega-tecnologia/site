@@ -1,0 +1,58 @@
+/* A lighter first impression, scoped to the institutional front page. */
+body.stellar-home {
+ --home-line:#ccdce2;
+ --home-accent:#195d64;
+ --home-radius:1.25rem;
+}
+html[data-home-theme="light"] body.stellar-home {
+ --day-ink:#183343; --day-muted:#365462; --day-paper:#f5f8f9; --day-panel:#ffffff;
+ --day-line:#c0d2d9; --day-teal:#195d64;
+ --ao-bg:#f5f8f9; --ao-card:#fff; --ao-border:#c0d2d9; --ao-fg:#183343; --ao-muted:#365462;
+ background:#f5f8f9;
+}
+html[data-home-theme="light"] body.stellar-home .panel-header {background:#f8fbfb;}
+html[data-home-theme="light"] body.stellar-home .cin-hero::after {
+ background:radial-gradient(ellipse at 74% 50%,#cfe8ed 0%,transparent 62%),linear-gradient(120deg,#fbfdfd,#e6f0f3);
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .institute-emblem {
+ background:none;
+}
+html[data-home-theme="light"] body.stellar-home .cin-hero .institute-emblem img {
+ visibility:visible;filter:none;object-fit:contain;
+}
+html[data-home-theme="light"] body.stellar-home .stellar-field {background:#f5f8f9;}
+body.stellar-home .cin-hero .hero-actions {
+ display:flex;flex-wrap:wrap;gap:.65rem;
+}
+body.stellar-home .cin-hero .hero-actions a {width:auto;min-height:44px;padding:.65rem 1rem;}
+body.stellar-home #solucoes .ao-features {margin:1rem 0 0;}
+body.stellar-home #solucoes .ao-eyebrow:first-child {letter-spacing:.09em;}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes .ao-card,#frentes .cin-card,#iniciativas .ao-part-card) {
+ color:var(--day-ink);background:#fff;border:1px solid var(--home-line);
+ border-radius:var(--home-radius);box-shadow:0 5px 16px #2550630d;
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes .ao-service-scene,#frentes .cin-card-art) {
+ background:#e4eff2;border:0;border-radius:.9rem;
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes .ao-service-scene,#frentes .cin-card-art) img {
+ filter:saturate(.58) brightness(1.16);
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes .ao-service-scene,#frentes .cin-card-art)::after {
+ background:#d4edf229;
+}
+html[data-home-theme="light"] body.stellar-home #frentes .cin-card .deck-module {
+ background:#f4fafb;color:#285764;border:1px solid var(--home-line);box-shadow:none;text-shadow:none;
+}
+html[data-home-theme="light"] body.stellar-home :is(#solucoes,#frentes,#iniciativas) :is(h2,h3,p,.ao-case) {text-shadow:none;}
+html[data-home-theme="light"] body.stellar-home .ao-explore .ao-explore-frame {
+ --ao-e-bg:#f7fbfc;--ao-e-panel:#fff;--ao-e-ink:#183343;--ao-e-sub:#365462;--ao-e-line:#c0d2d9;
+ background:#edf5f7;border:1px solid var(--home-line);box-shadow:none;
+}
+html[data-home-theme="light"] body.stellar-home .deck-footer {background:#e8f1f3;}
+html[data-home-theme="light"] body.stellar-home :is(a,button,input,select):focus-visible {
+ outline:3px solid #14666d;outline-offset:3px;
+}
+@media(max-width:540px) {
+ body.stellar-home .cin-hero .hero-actions {display:grid;grid-template-columns:1fr;max-width:27rem;}
+ body.stellar-home .cin-hero .institute-emblem {width:min(44vw,170px);}
+}
