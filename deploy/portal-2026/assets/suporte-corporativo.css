@@ -1,24 +1,28 @@
 /* Página de suporte: identidade editorial, sem afetar o restante do portal. */
 html:has(body.sd-corporate){
   color-scheme:dark;
-  --ao-canvas:#101b2a;--ao-chrome:#152335;--ao-surface:#192b3e;--ao-elevated:#22364b;
-  --ao-text:#eef4fa;--ao-secondary:#b9c9da;--ao-edge:#425970;
-  --ao-accent:#a2d4ff;--ao-warmth:#b8cfe6;--ao-on-accent:#11253a;
-  --sd-glass:rgb(16 27 42 / 87%);--sd-desk:#1b344e;
+  --ao-canvas:#101a20;--ao-chrome:#17262b;--ao-surface:#192a2e;--ao-elevated:#25363d;
+  --ao-text:#edf5f3;--ao-secondary:#b9cecd;--ao-edge:#456168;
+  --ao-accent:#a3ded1;--ao-warmth:#abd3ea;--ao-on-accent:#102a27;
+  --sd-glass:rgb(16 26 32 / 86%);--sd-desk:#1c3841;
+  --sd-green:#143c34;--sd-blue:#1c344d;--sd-horizon:#152833;--sd-headline:#a9d9f3;
   background-color:var(--ao-canvas);
 }
 html[data-home-theme="light"]:has(body.sd-corporate){
   color-scheme:light;
-  --ao-canvas:#e3e9ee;--ao-chrome:#d8e2eb;--ao-surface:#edf1f4;--ao-elevated:#dce6ee;
-  --ao-text:#172a3d;--ao-secondary:#3c5368;--ao-edge:#899eaf;
-  --ao-accent:#245891;--ao-warmth:#405d75;--ao-on-accent:#f0f5fa;
-  --sd-glass:rgb(227 233 238 / 88%);--sd-desk:#cedce9;
+  --ao-canvas:#e4ebe8;--ao-chrome:#d7e5e0;--ao-surface:#eef3f1;--ao-elevated:#dce9e6;
+  --ao-text:#183132;--ao-secondary:#3b5558;--ao-edge:#8ca5a4;
+  --ao-accent:#20594f;--ao-warmth:#355773;--ao-on-accent:#eff7f4;
+  --sd-glass:rgb(228 235 232 / 88%);--sd-desk:#cfdfdd;
+  --sd-green:#cfe6db;--sd-blue:#d3e2ef;--sd-horizon:#d8e5e4;--sd-headline:#2b5772;
 }
-html body.sd-corporate.support{
+html body.sd-corporate.support,html[data-ao-portal][data-home-theme] body.sd-corporate.ao-shop-theme{
   --sd-bg:var(--ao-canvas);--sd-card:var(--ao-surface);--sd-text:var(--ao-text);
   --bg:var(--ao-canvas);--panel:var(--ao-surface);--text:var(--ao-text);--muted:var(--ao-secondary);
   --line:var(--ao-edge);--blue:var(--ao-accent);--gold:var(--ao-warmth);
-  color:var(--ao-text);background:var(--ao-canvas);
+  color:var(--ao-text);background-color:var(--ao-canvas);
+  background-image:radial-gradient(ellipse farthest-side at 4% 1%,var(--sd-green),transparent 100%),radial-gradient(ellipse farthest-side at 96% 6%,var(--sd-blue),transparent 100%),linear-gradient(125deg,var(--ao-canvas),var(--sd-horizon) 48%,var(--ao-canvas));
+  background-size:100% clamp(58rem,104vw,80rem);background-repeat:no-repeat;
   font-family:Inter,"Aptos","Segoe UI",system-ui,sans-serif;
   font-size:1rem;line-height:1.62;
 }
@@ -51,7 +55,7 @@ html body.sd-corporate.support > header.sd-unified-header{
 .sd-corporate .sd-unified-header .nav #ao-primary-menu :is(a,button):is(:hover,:focus-visible){
   color:var(--ao-text);background:var(--ao-elevated);text-decoration:underline;text-underline-offset:.2em;
 }
-.sd-corporate .sd-unified-header .nav #ao-primary-menu :is(a,button) svg{width:1rem;height:1rem;flex:none;color:var(--ao-accent)}
+.sd-corporate .sd-unified-header .nav #ao-primary-menu :is(a,button) svg{width:1rem;height:1rem;flex:none;color:var(--sd-headline)}
 .sd-corporate .sd-unified-header .nav .nav-cta{
   grid-row:1;grid-column:2;min-height:44px;border-radius:.55rem;background:var(--ao-accent);color:var(--ao-on-accent);
   border:1px solid var(--ao-accent);font-weight:680;padding:.45rem .85rem;
@@ -64,7 +68,7 @@ html body.sd-corporate.support > header.sd-unified-header{
 .sd-corporate .sd-hero{padding-block:clamp(2rem,5vw,4.6rem);gap:clamp(1.55rem,3.4vw,3.55rem)}
 .sd-corporate .sd-hero::before,.sd-corporate .sd-shutter{display:none}
 .sd-corporate .sd-hero h1{font-size:clamp(2.1rem,4.8vw,4.3rem);font-weight:740;letter-spacing:-.052em;line-height:1.04;text-wrap:balance}
-.sd-corporate .sd-hero h1 em{color:var(--ao-accent);font-weight:inherit}
+.sd-corporate .sd-hero h1 em,html[data-ao-portal] body.sd-corporate .sd-hero h1 em{color:var(--sd-headline);font-weight:inherit}
 .sd-corporate :is(.eyebrow,.tag,.sd-route a span){font-family:inherit;font-weight:650;letter-spacing:.085em}
 .sd-corporate .sd-wordmark,.sd-corporate .sd-wordmark span{color:var(--ao-secondary);border-color:var(--ao-edge)}
 .sd-corporate .sd-hero .lead{color:var(--ao-secondary);max-width:45ch}
@@ -80,7 +84,7 @@ html body.sd-corporate.support > header.sd-unified-header{
 .sd-corporate .sd-route a{background:var(--ao-surface);color:var(--ao-text);border-radius:0;min-height:84px}
 .sd-corporate .sd-route a:hover{background:var(--ao-elevated)}
 .sd-corporate .sd-route a:focus-visible{outline-offset:-3px}
-.sd-corporate .sd-route a span{color:var(--ao-accent)}
+.sd-corporate .sd-route a span{color:var(--sd-headline)}
 .sd-corporate .sd-route small{color:var(--ao-secondary)}
 html body.sd-corporate.support :is(.service-grid .service,.sd-rates,.sd-library,.sd-media-card,.sd-attendimento-grid>div,.catalog details,.steps li,.offer-comparison .offer-card){
   background:var(--ao-surface);border-color:var(--ao-edge);color:var(--ao-text);box-shadow:none;
@@ -127,4 +131,12 @@ html body.sd-corporate.support footer{background:var(--ao-chrome);color:var(--ao
   .sd-corporate .sd-hero h1{max-width:none;font-size:clamp(2.75rem,3.8vw,3.75rem);text-wrap:wrap}
   .sd-corporate .sd-menu-group+.sd-menu-group{flex-basis:100%;border-inline-start:0;padding-inline-start:0}
   .sd-corporate .sd-hero .sd-wordmark{display:none}
+}
+
+/* Verde como sinal de ação; azul reservado aos detalhes e ao lado oposto do fundo. */
+html body.sd-corporate.support .sd-library{
+  background:linear-gradient(135deg,var(--ao-surface),var(--sd-horizon));
+}
+html body.sd-corporate.support .sd-bench{
+  background:linear-gradient(140deg,var(--sd-green),var(--sd-desk) 55%,var(--sd-blue));
 }
