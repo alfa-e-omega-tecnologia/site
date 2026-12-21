@@ -313,6 +313,9 @@ for name in portal_pages:
     if name == "alpha-academy.html":
         header = re.sub(r'(<a\b[^>]*\bclass="aa-brand"[^>]*\bhref=")#catalogo',
                         r'\1alpha-academy.html', header, count=1)
+    if name.startswith("servico-"):
+        header = header.replace('href="suporte-informatica.html#servicos">Serviços</a>',
+                                'href="suporte-servicos.html">Serviços</a>')
     # A marca institucional leva à home, nunca à frente Tecnologia.
     if name != "index.html":
         first_link = re.search(r'<a\b([^>]*)>(.*?)</a>', header, re.I | re.S)
