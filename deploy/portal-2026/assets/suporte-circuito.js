@@ -7,7 +7,7 @@
   const heading=panel.querySelector('#sd-circuit-heading'), desc=panel.querySelector('#sd-circuit-desc');
   const learn=panel.querySelector('#sd-circuit-learn'), quote=panel.querySelector('#sd-circuit-quote');
   const cfg={
-    diag:['Diagnóstico','PC lento ou travando? Comece pelo diagnóstico antes de decidir se precisa formatar.','#servicos','diagnostico'],
+    diag:['Diagnóstico','PC lento ou travando? Comece pelo diagnóstico antes de decidir se precisa formatar.','#diagnostico-guiado','diagnostico'],
     backup:['Backup','Vai trocar de computador ou formatar? Veja como funciona a cópia e a conferência dos seus arquivos.','#apoio-backup','backup'],
     rede:['Rede e impressoras','Wi-Fi falhando ou impressora sem conexão? Veja as opções de configuração e diagnóstico.','#apoio-rede','wifi'],
   };
@@ -16,7 +16,7 @@
   const modeAt={
     servicos:'diag', 'apoio-backup':'backup', 'apoio-rede':'rede', 'suporte-para-comercios':'rede', 'suporte-remoto':'rede',
     solucoes:'diag', cursos:'backup', downloads:'backup', equipamentos:'rede',
-    processo:'diag', atendimento:'rede', orcamento:'diag', duvidas:'diag'
+    processo:'diag', atendimento:'rede', orcamento:'diag', duvidas:'diag', 'diagnostico-guiado':'diag', 'comparar-formatacao':'backup', 'guia-atendimento':'rede'
   };
   const sections=Object.keys(modeAt).map(id=>document.getElementById(id)).filter(Boolean)
     .sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
