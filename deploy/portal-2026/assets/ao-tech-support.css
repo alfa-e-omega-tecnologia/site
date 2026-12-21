@@ -76,3 +76,54 @@ body.ao-tech-support .ao-tech-support-top{display:inline-flex;align-items:center
 @media (prefers-reduced-motion:reduce) {
   body.ao-tech-support .ao-tech-support-top{scroll-behavior:auto}
 }
+
+/* Ajustes locais da abertura: não herdam nas fichas de suporte. */
+body.sd-support-entry .sd-unified-header .nav #ao-primary-menu a:not(.ao-mobile-quote){
+ font-size:.92rem;font-weight:700;letter-spacing:.005em
+}
+body.sd-support-entry .sd-unified-header .nav .sd-theme{
+ position:relative;padding:0;border:0;background:none;box-shadow:none;color:var(--ao-support-ink)
+}
+body.sd-support-entry .sd-unified-header .nav .sd-theme-icon{
+ position:absolute;z-index:1;inset-inline-start:.58rem;inset-block-start:50%;transform:translateY(-50%);
+ pointer-events:none;color:var(--ao-support-cyan)
+}
+body.sd-support-entry .sd-unified-header .nav #cin-theme{
+ min-block-size:44px;padding:.31rem .4rem .31rem 1.82rem;
+ border:1px solid var(--ao-support-edge);border-radius:.62rem;background:var(--ao-support-panel);
+ color:var(--ao-support-ink);font-weight:690;font-size:.85rem;line-height:1.1
+}
+body.sd-support-entry .sd-unified-header .nav :is(.nav-cta,#ao-primary-menu .ao-mobile-quote){
+ min-block-size:44px;border:1px solid var(--ao-support-cyan);border-radius:.62rem;padding:.35rem .75rem;
+ background:var(--ao-support-cyan);color:var(--ao-support-bg);font-weight:720;text-decoration:none;
+ box-shadow:none;text-shadow:none
+}
+body.sd-support-entry .sd-unified-header .nav :is(.nav-cta,#ao-primary-menu .ao-mobile-quote):is(:hover,:focus-visible){
+ text-decoration:underline;text-underline-offset:.25em
+}
+body.sd-support-entry .sd-unified-header .nav .nav-cta .s-icon{inline-size:1.1rem;block-size:1.1rem}
+body.ao-tech-support.sd-support-entry .sd-hero h1{
+ max-inline-size:100%;font-size:clamp(1.95rem,3.65vw,4.02rem);line-height:1.1;
+ word-break:normal;overflow-wrap:normal;hyphens:none;
+}
+body.sd-support-entry .sd-hero .sd-title-word{white-space:nowrap}
+@media(min-width:1281px){
+ body.sd-support-entry:not([data-sd-compact]) .sd-unified-header .nav #ao-primary-menu{justify-content:center}
+}
+@media(max-width:360px){
+ body.sd-support-entry .sd-unified-header .nav #cin-theme{padding-inline-start:.35rem}
+ body.sd-support-entry .sd-unified-header .nav .sd-theme-icon{display:none}
+}
+
+/* Chamada para o guia, em vez de replicar a biblioteca na abertura. */
+body.sd-support-entry .sd-circuit-panel a.sd-open-guide{
+ display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;
+ align-self:start;text-decoration:none
+}
+body.sd-support-entry .sd-circuit-panel a.sd-open-guide:hover{text-decoration:underline;text-underline-offset:.24em}
+body.sd-support-entry .sd-guide-invite{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:1rem clamp(1rem,4vw,3rem)}
+body.sd-support-entry .sd-guide-invite>div>p:not(.sd-extra-kicker){max-width:58ch;margin:.6rem 0 .92rem}
+body.sd-support-entry .sd-guide-invite ul{margin:0;padding:.45rem .9rem .45rem 1.8rem;border-inline-start:1px solid var(--ao-support-edge);color:var(--ao-support-muted);line-height:1.5}
+body.sd-support-entry .sd-guide-invite li+li{margin-top:.42rem}
+body.sd-support-entry .sd-guide-invite li::marker{color:var(--ao-support-copper)}
+@media(max-width:680px){body.sd-support-entry .sd-guide-invite{grid-template-columns:1fr}}

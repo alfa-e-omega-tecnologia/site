@@ -7,7 +7,7 @@
   const heading=panel.querySelector('#sd-circuit-heading'), desc=panel.querySelector('#sd-circuit-desc');
   const learn=panel.querySelector('#sd-circuit-learn'), quote=panel.querySelector('#sd-circuit-quote');
   const cfg={
-    diag:['Diagnóstico','PC lento ou travando? Comece pelo diagnóstico antes de decidir se precisa formatar.','#diagnostico-guiado','diagnostico'],
+    diag:['Diagnóstico','PC lento ou travando? Comece pelo diagnóstico antes de decidir se precisa formatar.','suporte-guiado.html#computador-lento','diagnostico'],
     backup:['Backup','Vai trocar de computador ou formatar? Veja como funciona a cópia e a conferência dos seus arquivos.','#apoio-backup','backup'],
     rede:['Rede e impressoras','Wi-Fi falhando ou impressora sem conexão? Veja as opções de configuração e diagnóstico.','#apoio-rede','wifi'],
   };
@@ -70,7 +70,7 @@
     picked=key;
     for(const [id,control] of options)control.setAttribute('aria-pressed',String(id===key));
     const [title,text,path,service]=cfg[key];
-    heading.textContent=title;desc.textContent=text;learn.href=path;
+    heading.textContent=title;desc.textContent=text;learn.href=path;learn.textContent=key==='diag'?'Ver diagnóstico guiado':'Ver opções';
     const q=new URL(location.href);q.searchParams.set('servico',service);q.searchParams.delete('interesse');q.searchParams.delete('pacote');q.hash='orcamento';
     quote.href=q.href;
     draw('inicio',true);

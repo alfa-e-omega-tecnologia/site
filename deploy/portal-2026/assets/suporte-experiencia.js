@@ -105,62 +105,6 @@
 
 'use strict';
 (() => {
-  const dialog=document.querySelector('#sd-explore'), original=document.querySelector('.sd-circuit-bg svg');
-  if(!dialog?.showModal||!original)return;
-  const box=dialog.querySelector('.sd-explore-board');
-  const art=original.cloneNode(true);
-  // Local copy of the same vector board; the SVG paint server IDs must stay unique.
-  for(const el of art.querySelectorAll('[id]'))el.id+='-explore';
-  for(const el of art.querySelectorAll('[fill],[stroke],[filter]'))for(const key of ['fill','stroke','filter']){
-    const attr=el.getAttribute(key);
-    if(attr?.startsWith('url(#'))el.setAttribute(key,attr.slice(0,-1)+'-explore)');
-  }
-  dialog.querySelector('[data-explore-illustration]').append(art);
-  const paths={
-    diag:['Diagnóstico','Se o computador travou ou ficou lento, descubra qual é o próximo passo antes de pensar em formatação.','#diagnostico-guiado','Ver diagnóstico guiado','#comparar-formatacao','Comparar formatação'],
-    backup:['Backup','Antes de formatar ou trocar de computador, vale combinar o que precisa ser copiado e conferir se o plano inclui esse trabalho.','#apoio-backup','Entender o backup','#comparar-formatacao','Ver pacotes de formatação'],
-    rede:['Rede e impressoras','Se o Wi-Fi cai ou a impressora não conecta, descubra o que checar primeiro e escolha a modalidade de atendimento.','#apoio-rede','Ver opções de rede','#guia-atendimento','Escolher atendimento'],
-  };
-  const buttons=[...dialog.querySelectorAll('[data-explore-pin]')];
-  const learn=dialog.querySelector('#sd-explore-learn'), other=dialog.querySelector('#sd-explore-secondary');
-  const close=dialog.querySelector('[data-explore-close]');
-  const launchers=[...document.querySelectorAll('[data-explore-open]')];
-  let trigger=null;
-  function activate(key){
-    if(!Object.hasOwn(paths,key))return;
-    const [title,description,a,label,b,labelB]=paths[key];
-    box.dataset.exploreMode=key;
-    for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.explorePin===key));
-    dialog.querySelector('#sd-explore-part').textContent=title;
-    dialog.querySelector('#sd-explore-desc').textContent=description;
-    learn.href=a;learn.textContent=label;
-    other.href=b;other.textContent=labelB;
-  }
-  for(const button of buttons)button.addEventListener('click',()=>activate(button.dataset.explorePin));
-  for(const button of launchers){
-    button.hidden=false;
-    button.addEventListener('click',()=>{
-      trigger=button;
-      activate(document.body.dataset.circuit==='backup'?'backup':document.body.dataset.circuit==='rede'?'rede':'diag');
-      dialog.showModal();
-      close.focus();
-    });
-  }
-  close.addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{trigger?.focus({preventScroll:true});trigger=null;});
-  for(const link of dialog.querySelectorAll('[data-explore-jump]'))link.addEventListener('click',event=>{
-    if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
-    const section=document.getElementById(link.hash.slice(1));
-    if(!section)return;
-    event.preventDefault();
-    // Don't restore the opener when the visitor deliberately follows a navigation link.
-    trigger=null;dialog.close();
-    if(!section.hasAttribute('tabindex'))section.tabIndex=-1;
-    history.pushState(null,'',link.hash);
-    section.scrollIntoView({block:'start',behavior:'instant'});
-    section.focus({preventScroll:true});
-    window.dispatchEvent(new Event('scroll'));
-  });
   // Preselect the chosen modality only when this link explicitly asks for one.
   const value=new URLSearchParams(location.search).get('modalidade');
   const field=document.getElementById('modalidade');
