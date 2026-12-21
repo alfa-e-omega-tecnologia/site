@@ -269,3 +269,24 @@ body.sd-support-entry .sd-attendance-group{border-block-start:1px solid var(--ao
 .sd-support-entry .sd-price-preview-grid strong{font-size:clamp(1.4rem,2.7vw,1.85rem);white-space:nowrap;line-height:1.2}
 .sd-support-entry :is(.sd-price-preview-grid span,.sd-price-preview-note){color:var(--ao-secondary,var(--muted));font-size:.88rem}
 .sd-support-entry .sd-price-preview-note{margin:.75rem 0 0}
+
+/* Caminhos curtos, com atendimento na própria página do Suporte. */
+.sd-support-entry .sd-unified-header .brand .sd-brand-mark{display:inline-grid;place-items:center;flex:0 0 34px;inline-size:34px;block-size:34px;border:1px solid var(--ao-support-edge);border-radius:9px;color:var(--ao-support-ink);font-size:.87rem;font-weight:800;letter-spacing:-.055em;line-height:1;background:var(--ao-surface,var(--panel));box-shadow:inset 0 -2px 0 var(--ao-support-copper)}
+.sd-support-entry :is(.sd-service-assistance,.sd-download-categories){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.65rem;margin-top:1rem}
+.sd-support-entry :is(.sd-service-assistance article,.sd-download-categories a){min-width:0;padding:.8rem .95rem;color:var(--ao-support-ink);background:var(--ao-surface,var(--panel));border:1px solid var(--ao-support-edge);border-radius:.78rem}
+.sd-support-entry .sd-service-assistance article{display:flex;flex-direction:column;align-items:flex-start;gap:.34rem;scroll-margin-top:9rem}
+.sd-support-entry .sd-service-assistance :is(h3,p){margin:0}
+.sd-support-entry .sd-service-assistance article>a{display:inline-flex;min-height:44px;align-items:center;gap:.4rem;margin-top:auto;font-weight:700;text-underline-offset:.18em}
+.sd-support-entry .sd-download-categories a{display:grid;grid-template-columns:1fr auto;gap:.12rem .55rem;align-content:center;text-decoration:none}
+.sd-support-entry .sd-download-categories a::after{content:"→";grid-column:2;grid-row:1 / span 2;align-self:center}
+.sd-support-entry .sd-download-categories a:hover strong,.sd-support-entry .sd-download-categories a:focus-visible strong{text-decoration:underline;text-underline-offset:.18em}
+.sd-support-entry .sd-download-categories span{grid-column:1;color:var(--ao-support-muted);font-size:.86rem}
+.sd-support-entry .sd-booking{border-block-start:1px solid var(--ao-support-edge);scroll-margin-top:7rem}
+.sd-support-entry .sd-booking .quote-layout{gap:clamp(1rem,4vw,3rem);align-items:start;scroll-margin-top:7rem}
+.sd-support-entry .sd-booking-hours{display:grid;gap:.5rem;margin:.9rem 0}
+.sd-support-entry .sd-booking-hours>div{padding:.6rem .85rem;border-inline-start:2px solid var(--ao-support-copper);background:var(--ao-surface,var(--panel));border-radius:.3rem .65rem .65rem .3rem}
+.sd-support-entry .sd-booking-hours dt{font-weight:700}
+.sd-support-entry .sd-booking-hours dd{margin:.15rem 0 0;color:var(--ao-support-muted)}
+.sd-support-entry .sd-booking #guia-atendimento{margin:1.25rem 0 0;scroll-margin-top:7rem}
+#comparar-formatacao .sd-cmp-expanded h3{margin:.9rem 1rem 0;font-size:1.07rem}
+#comparar-formatacao .sd-price-preview{margin-top:1rem}
