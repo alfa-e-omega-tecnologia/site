@@ -65,11 +65,7 @@
     "IT support",
     "Soporte"
   ],
-  "develop": [
-    "Desenvolvimento",
-    "Development",
-    "Desarrollo"
-  ],
+  "develop": ["Produtos e Projetos", "Products & Projects", "Productos y Proyectos"],
   "downloads": [
     "Downloads",
     "Downloads",
@@ -624,7 +620,7 @@
     ]
   ],
   [
-    "loja-digital.html#ferramentas",
+    "negocios.html#portfolio",
     [
       "Vitrine de software",
       "Demonstrações, amostras e produtos em preparação",
