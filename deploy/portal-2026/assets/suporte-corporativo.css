@@ -709,3 +709,16 @@ html[data-home-theme="light"] body.sd-corporate.support footer {background:#dde7
 @media(max-width:630px){
  html[data-home-theme="light"] .sd-circuito .sd-circuit-bg svg {opacity:.32}
 }
+/* Night-only accent colors must not carry over to the light cards. */
+html[data-home-theme="light"] body.sd-corporate.support main .service-grid .service :is(.tag,a){
+ color:var(--ao-accent);
+}
+html[data-home-theme="light"] .sd-corporate .sd-os span {
+ color:var(--ao-text);border-color:#82968b;background:var(--ao-elevated);
+}
+html[data-home-theme="light"] .sd-corporate .sd-os small,
+html[data-home-theme="light"] .sd-corporate .sd-equip-example {color:var(--ao-secondary)}
+html[data-home-theme="light"] .sd-circuito .sd-extra {background:var(--ao-surface)}
+html[data-home-theme="light"] .sd-corporate .sd-cover-pair {background:var(--ao-elevated)}
+html[data-home-theme="light"] .sd-corporate .sd-cover {background:var(--ao-surface);color:var(--ao-text);border-color:var(--ao-edge)}
+html[data-home-theme="light"] .sd-corporate .sd-art-credit {color:var(--ao-secondary)}
