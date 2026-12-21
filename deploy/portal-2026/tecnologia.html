@@ -8,10 +8,22 @@
 <title data-i18n="docTitle">Alfa e Ômega Tecnologia | Suporte, Software e Marketing</title>
 <link rel="canonical" href="https://alfa-e-omega-tecnologia.github.io/site/tecnologia.html">
 <link rel="icon" href="assets/alfa-omega-transparente-32.png" type="image/png">
-<link rel="stylesheet" href="assets/ao-tecnologia-entrada.css?v=3">
-<script defer src="assets/ao-tecnologia-entrada.js?v=3"></script>
+<link rel="stylesheet" href="assets/ao-tecnologia-entrada.css?v=5">
+<script defer src="assets/ao-tecnologia-entrada.js?v=5"></script>
 </head>
 <body>
+<div class="workshop-field" aria-hidden="true">
+ <svg class="workshop-board" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><pattern id="workshop-grid" width="480" height="350" patternUnits="userSpaceOnUse">
+   <path d="M0 70h78l43-43h81m121 323v-61l32-32h125M0 199h109l38 38h92l38-38h81l54-54h68M88 350v-42l-32-32H0M480 72h-84l-48 48h-77l-46-46H162" fill="none" stroke="var(--draw-dim)" />
+   <g stroke="var(--cyan)" fill="none"><circle cx="202" cy="27" r="4"/><circle cx="161" cy="74" r="4"/><circle cx="147" cy="237" r="4"/><circle cx="358" cy="199" r="4"/><circle cx="271" cy="120" r="4"/></g>
+   <use href="#tech-signature" x="274" y="314" width="108" height="24" class="field-signature"/>
+   <g stroke="var(--warm)" fill="none"><path d="M17 25h18m-9-9v18m296 215h18m-9-9v18m107-192h18m-9-9v18"/><circle cx="258" cy="298" r="18"/><circle cx="258" cy="298" r="5"/></g>
+  </pattern></defs>
+  <rect width="100%" height="100%" fill="url(#workshop-grid)"/>
+ </svg>
+ <span class="workshop-node node-hero"></span><span class="workshop-node node-routes"></span><span class="workshop-node node-tools"></span>
+</div>
 <a class="skip" href="#principal" data-i18n="skip">Pular para o conteúdo</a>
 <header class="top">
  <div class="shell top-inner">
@@ -30,6 +42,13 @@
  </div>
 </header>
 <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+ <symbol id="tech-signature" viewBox="0 0 180 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m8 27 15-15h48l8-7h31l9 7h45l8 8-8 8h-46l-8 7H76l-8-7H32l-9 8H8z" stroke-opacity=".42"/>
+  <path d="M24 22h32l10-8h16m0 8h16l7 7h28l10-9h14M53 22v6l8 6"/>
+  <rect x="80" y="11" width="8" height="6" rx="1"/>
+  <rect x="95" y="19" width="8" height="6" rx="1"/>
+  <rect x="156" y="17" width="9" height="6" rx="1"/>
+ </symbol>
  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15.2 15.2 4.2 4.2"/></symbol>
  <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
  <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
@@ -41,7 +60,7 @@
 <main id="principal" tabindex="-1">
  <section class="hero shell" aria-labelledby="titulo">
   <div class="hero-copy">
-   <a class="institution-return" href="index.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span data-i18n="institutionBack">Voltar à Alfa e Ômega</span></a>
+   <a class="institution-return" href="index.html"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span data-i18n="institutionBack">Voltar ao site da Alfa e Ômega</span></a>
    <p class="eyebrow"><span></span> Alfa e Ômega Tecnologia <i></i> Nova Bandeirantes · MT</p>
    <h1 id="titulo"><span data-i18n="heroOne">Seu computador.</span><br><span data-i18n="heroTwo">Seu negócio.</span><br><em><span data-i18n="heroThree">Tecnologia que ajuda.</span></em></h1>
    <p class="lead" data-i18n="lead">Resolva um problema de informática, encomende um software para sua rotina ou mostre melhor o seu negócio nas redes.</p>
@@ -74,7 +93,7 @@
     <g class="contact-pads" fill="var(--plate-lo)" stroke="var(--warm)" stroke-width="2"><circle cx="48" cy="284" r="4.5"/><circle cx="43" cy="160" r="4.5"/><circle cx="580" cy="179" r="4.5"/><circle cx="559" cy="102" r="4.5"/></g>
     <g fill="var(--draw-bright)" font-size="10" font-family="ui-monospace,monospace" letter-spacing="2"><text x="34" y="112" data-i18n="drawingSupport">01 / SUPORTE</text><text x="444" y="330">02 / SOFTWARE</text><text x="35" y="336">03 / MARKETING</text></g>
    </svg>
-   <figcaption><span><i></i> <b data-i18n="drawingCaption">Da bancada ao negócio</b></span><span data-i18n="original">DESENHO ORIGINAL</span></figcaption>
+   <figcaption><span class="drawing-signature"><svg aria-hidden="true" viewBox="0 0 180 40" width="88" height="20"><use href="#tech-signature"/></svg> <b data-i18n="drawingCaption">Da bancada ao negócio</b></span><span data-i18n="original">DESENHO ORIGINAL</span></figcaption>
   </figure>
  </section>
  <section class="shell direction" aria-labelledby="direcao">
@@ -118,9 +137,13 @@ lápis,12</pre></div><div><span data-i18n="output">SAÍDA · JSON</span><pre dat
  <section id="busca-direta" class="shell secondary-guide" aria-labelledby="atalhos-titulo"><div><p class="eyebrow"><span></span> <b data-i18n="shortcuts">03 / Atalhos</b></p><h2 id="atalhos-titulo" data-i18n="know">Já sabe o que procura?</h2></div><nav aria-label="Destinos úteis" data-i18n-aria="useful"><a href="suporte-informatica.html#downloads" data-i18n="downloadCenter">Central de Downloads</a><a href="valores-informatica.html" data-i18n="prices">Preços do Suporte</a><a href="servico-lojas.html" data-i18n="shops">Suporte para comércios</a></nav></section>
  <section id="aprender" class="shell cross-front" aria-labelledby="aprender-titulo"><h2 id="aprender-titulo" data-i18n="courses">Procurando cursos?</h2><a href="alpha-academy.html#informatica"><span data-i18n="academy">Ver amostras na Alfa Academy</span> <svg aria-hidden="true" width="16" height="16"><use href="#icon-arrow"/></svg></a></section>
 </main>
-<footer class="foot"><div class="shell foot-grid">
- <div><strong>Alfa e Ômega Tecnologia</strong><p>Nova Bandeirantes, Mato Grosso</p></div>
- <nav aria-label="Links de rodapé" data-i18n-aria="footer"><a href="index.html" data-i18n="institution">Instituição Alfa e Ômega</a><a href="mapa-do-site.html" data-i18n="sitemap">Mapa do site</a></nav>
+<footer class="foot"><div class="shell">
+ <div class="foot-grid">
+  <div class="foot-brand"><img src="assets/alfa-omega-transparente-64.png" alt="" width="42" height="42"><div><strong>Alfa e Ômega Tecnologia</strong><p>Nova Bandeirantes, Mato Grosso</p><svg class="foot-signature" aria-hidden="true" viewBox="0 0 180 40" width="113" height="26"><use href="#tech-signature"/></svg></div></div>
+  <nav aria-label="Serviços no rodapé" data-i18n-aria="footServices"><h2 data-i18n="footServices">Serviços</h2><a href="suporte-informatica.html" data-i18n="support">Suporte</a><a href="negocios.html#software-sob-medida" data-i18n="develop">Desenvolvimento</a><a href="marketing-digital.html">Marketing</a></nav>
+  <nav aria-label="Links de rodapé" data-i18n-aria="footer"><h2 data-i18n="footExplore">Explore</h2><a href="suporte-informatica.html#downloads" data-i18n="downloads">Downloads</a><a href="loja-digital.html#ferramentas" data-i18n="showcase">Ver vitrine</a><a href="mapa-do-site.html" data-i18n="sitemap">Mapa do site</a></nav>
+ </div>
+ <div class="foot-base"><a href="index.html" data-i18n="institutionBack">Voltar ao site da Alfa e Ômega</a><a href="#principal" data-i18n="footTop">Voltar ao topo</a></div>
 </div></footer>
 <dialog id="busca-tech" aria-labelledby="busca-tech-title">
  <div class="dialog-head"><h2 id="busca-tech-title" data-i18n="search">Buscar na Tecnologia</h2><button type="button" class="icon-link search-close" aria-label="Fechar busca" data-i18n-aria="closeSearch">×</button></div>

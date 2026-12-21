@@ -1,6 +1,10 @@
 'use strict';
 (() => {
  const translations = {
+  "footServices": ["Serviços", "Services", "Servicios"],
+  "footExplore": ["Explore", "Explore", "Explora"],
+  "footTop": ["Voltar ao topo", "Back to top", "Volver arriba"],
+
   "docTitle": [
     "Alfa e Ômega Tecnologia | Suporte, Software e Marketing",
     "Alfa e Ômega Tecnologia | IT Support, Software and Marketing",
@@ -302,9 +306,9 @@
     "Enlaces del pie de página"
   ],
   "institution": [
-    "Instituição Alfa e Ômega",
-    "Alfa e Ômega institution",
-    "Institución Alfa e Ômega"
+    "Alfa e Ômega",
+    "Alfa e Ômega",
+    "Alfa e Ômega"
   ],
   "sitemap": [
     "Mapa do site",
@@ -327,9 +331,9 @@
     "Ej.: impresora, sitio web, video"
   ],
   "institutionBack": [
-    "Voltar à Alfa e Ômega",
-    "Back to Alfa e Ômega",
-    "Volver a Alfa e Ômega"
+    "Voltar ao site da Alfa e Ômega",
+    "Back to the Alfa e Ômega site",
+    "Volver al sitio de Alfa e Ômega"
   ],
   "openMenu": [
     "Abrir menu",

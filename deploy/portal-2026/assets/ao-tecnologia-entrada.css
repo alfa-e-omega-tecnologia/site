@@ -211,3 +211,54 @@ body{
 .drawing .contact-pads{transition:fill .24s ease}
 .drawing:hover .contact-pads{fill:var(--warm)}
 @media(prefers-reduced-motion:reduce){.drawing .contact-pads{transition:none}}
+
+/* Campo de circuito desenhado até o rodapé. Só os nós fixos respondem. */
+body{position:relative;isolation:isolate}
+.workshop-field{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.workshop-board{display:block;width:100%;height:100%;opacity:.17}
+[data-tech-theme=light] .workshop-board{opacity:.22}
+.workshop-node{
+ position:absolute;inline-size:clamp(7rem,20vw,17rem);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,var(--warm),transparent 68%);
+ opacity:0;transition:opacity .24s ease
+}
+.node-hero{inset-block-start:8%;inset-inline-end:6%}
+.node-routes{inset-block-start:37%;inset-inline-start:-5%}
+.node-tools{inset-block-start:64%;inset-inline-end:-4%}
+@media(hover:hover) and (pointer:fine){
+ body:has(.hero:hover) .node-hero,
+ body:has(.direction:hover) .node-routes,
+ body:has(.showcase:hover) .node-tools{opacity:.20}
+}
+body:has(.hero :focus-visible) .node-hero,
+body:has(.direction :focus-visible) .node-routes,
+body:has(.showcase :focus-visible) .node-tools{opacity:.20}
+@media(prefers-reduced-motion:reduce){.workshop-node{transition:none}}
+.foot{padding:clamp(1.3rem,3.5vw,3rem) 0 0;border-top-color:var(--cyan)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));align-items:start;gap:1rem clamp(1.2rem,4vw,3.8rem)}
+.foot-brand{display:flex;align-items:center;gap:.65rem;min-width:0}
+.foot-brand img{object-fit:contain;flex:none}
+[data-tech-theme=light] .foot-brand img{filter:brightness(.55) saturate(.85)}
+.foot-brand strong{font-size:1.13rem;line-height:1.25;display:block}
+.foot-brand p{font-size:.89rem}
+.foot nav{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.foot nav h2{color:var(--warm);font:650 .77rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.foot a{width:max-content;max-width:100%;overflow-wrap:anywhere}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1.2rem;margin-top:1.1rem;border-top:1px solid var(--line);padding:.23rem 0}
+@media(max-width:590px){
+ .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .7rem}
+ .foot-brand{grid-column:1/-1}
+}
+
+/* Traço de bancada: Alfa → três pontos → Ômega. */
+.field-signature{color:var(--cyan)}
+.drawing figcaption .drawing-signature{display:flex;align-items:center;gap:.46rem; flex-wrap:wrap}
+.drawing figcaption .drawing-signature svg,.foot-signature{display:block;color:var(--warm)}
+.foot-signature{margin-top:.45rem}
+@media(max-width:370px){.drawing figcaption .drawing-signature svg{width:68px}}
+
+/* Os três encaixes são uma marca de oficina, independente do traço institucional. */
+.route-index svg{border-radius:.48rem;box-shadow:inset 0 -2px 0 var(--etch)}
+.route + .route .route-index svg{color:var(--warm)}
+.route + .route + .route .route-index svg{color:var(--cyan)}
+.drawing-top,.foot nav h2{letter-spacing:.12em}
