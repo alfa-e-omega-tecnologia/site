@@ -140,3 +140,15 @@ html[data-ao-portal="index.html"]{scroll-padding-top:6rem}
  .land-home .land-actions .land-action{flex:1 1 100%}
 }
 .land-home .land-core img{width:min(80%,180px);filter:saturate(.72);}
+
+/* The corporate line belongs only to the masthead, not navigation or the footer. */
+.land-home .land-head .land-brand-wordmark{display:grid;gap:.19rem;min-width:0;line-height:1.08}
+.land-home .land-head .land-brand-tagline{
+ color:var(--ao-warmth);font:680 clamp(.62rem,1.05vw,.73rem)/1.16 ui-monospace,monospace;
+ letter-spacing:.024em;max-inline-size:26ch;text-wrap:balance;
+}
+.land-home .land-head .land-brand{min-width:0}
+@media(max-width:390px){
+ .land-home .land-head .land-brand{gap:.4rem}
+ .land-home .land-head .land-brand img{width:33px;height:33px}
+}
