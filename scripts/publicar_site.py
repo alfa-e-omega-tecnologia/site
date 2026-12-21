@@ -219,3 +219,51 @@ private_names = {"central-comercial.html", "central-local.html", "radar-autonomo
 for path in output.rglob("*"):
     if path.is_file() and (path.name in private_names or "icg-feed" in path.relative_to(output).parts):
         raise RuntimeError("Artefato interno proibido na publicação: " + str(path.relative_to(output)))
+
+# Opt-in for the public PGE only. Do not style admin, aliases, SVG maps, or chart data.
+pge_palette = ROOT / "deploy" / "pge-petroleo.css"
+pge_style = output / "assets" / pge_palette.name
+shutil.copy2(pge_palette, pge_style)
+pge_style_version = hashlib.sha256(pge_palette.read_bytes()).hexdigest()[:12]
+pge_public_pages = (
+    "plataforma.html", "legacy.html", "biblioteca.html", "projetos.html",
+    "atlas-solidario.html", "participar.html", "aluno.html", "aluno-acesso.html",
+    "cuide-se.html", "guia-cuidado.html", "aluno/index.html",
+    "assets/simulador/index.html",
+    "jogos/amor-ao-proximo/index.html",
+)
+for name in pge_public_pages:
+    target = output / name
+    html = target.read_text(encoding="utf-8")
+    href = "../" * (len(Path(name).parts) - 1) + "assets/" + pge_palette.name
+    html, roots = re.subn(r"<html\b", '<html data-ao-pge="' + name + '"', html, count=1,
+                          flags=re.IGNORECASE)
+    # The archive has its own selector and preference, but a fresh visit starts dark.
+    if name == "legacy.html":
+        html = html.replace('<html data-ao-pge="legacy.html"', '<html data-ao-pge="legacy.html" data-theme="dark"', 1)
+        html = html.replace(
+            'if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark";',
+            'if(t==="light")document.documentElement.dataset.theme="light";', 1)
+    sheet = '<link rel="stylesheet" href="' + href + '?v=' + pge_style_version + '">'
+    html, heads = re.subn(r"</head>", sheet + "</head>", html, count=1, flags=re.IGNORECASE)
+    if roots != 1 or heads != 1:
+        raise RuntimeError("Estrutura da página pública PGE inválida: " + name)
+    target.write_text(html, encoding="utf-8")
+
+
+# Revalidate the browser cache only when a public portal theme asset changes.
+portal_theme_names = ("ao-portal-corporativo.css", "ao-portal-corporativo.js")
+portal_versions = {name: hashlib.sha256((output / "assets" / name).read_bytes()).hexdigest()[:12]
+                   for name in portal_theme_names}
+portal_pages = [name for name in json.loads(manifest.read_text(encoding="utf-8"))
+                if name.endswith(".html")]
+portal_pages += ["business-en.html", "business-es.html", "ofertas-corporativas.html", "portfolio/index.html"]
+for name in portal_pages:
+    target = output / name
+    html = target.read_text(encoding="utf-8")
+    if name == "index.html":
+        html = html.replace('<meta name="theme-color" content="#18232d">',
+                            '<meta name="theme-color" content="#102d3a">', 1)
+    for asset, version in portal_versions.items():
+        html = html.replace('assets/' + asset + '?v=1"', 'assets/' + asset + '?v=' + version + '"')
+    target.write_text(html, encoding="utf-8")

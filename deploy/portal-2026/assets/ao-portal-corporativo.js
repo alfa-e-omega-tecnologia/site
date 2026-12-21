@@ -5,7 +5,7 @@
  const apply=value=>{
    root.dataset.homeTheme=value;
    root.dataset.theme=value;
-   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',value==='light'?'#d8dfde':'#18232d');
+   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',value==='light'?'#d8dfde':'#102d3a');
  };
  // Per-page opt-in to light. A new page or a reload always opens dark.
  apply('dark');

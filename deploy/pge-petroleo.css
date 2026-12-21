@@ -1,0 +1,94 @@
+/* Public PGE palette. Load only on the explicitly listed public page outputs. */
+@media screen {
+ html[data-ao-pge] {
+  --pge-bg:#102d3a;--pge-chrome:#123441;--pge-card:#23323e;--pge-raised:#2a3c49;
+  --pge-ink:#e9eeef;--pge-sub:#bbcdd1;--pge-soft:#a3bbc3;--pge-line:#4c6670;
+  --pge-accent:#a1ded6;--pge-action:#99d9d0;--pge-on:#142f35;--pge-focus:#b3ece3;
+  --pge-gold:#dac8a4;--pge-shadow:0 8px 20px #0c1f2b26;color-scheme:dark;
+ }
+ html[data-ao-pge][data-theme="light"],html[data-ao-pge="assets/simulador/index.html"] {
+  --pge-bg:#d8e2e1;--pge-chrome:#ccdad9;--pge-card:#e1e9e8;--pge-raised:#c6dad9;
+  --pge-ink:#213a41;--pge-sub:#3e595e;--pge-soft:#486067;--pge-line:#8da6a9;
+  --pge-accent:#165b5a;--pge-action:#206a68;--pge-on:#edf4f0;--pge-focus:#215e60;
+  --pge-gold:#6c522c;--pge-shadow:0 8px 20px #15364212;color-scheme:light;
+ }
+ html[data-ao-pge],html[data-ao-pge] body {
+  --canvas:var(--pge-bg);--surface:var(--pge-card);--elevated:var(--pge-raised);
+  --text:var(--pge-ink);--muted:var(--pge-sub);--soft:var(--pge-soft);--blue:var(--pge-accent);
+  --cyan:var(--pge-accent);--focus:var(--pge-focus);--border:var(--pge-line);
+  --glass:var(--pge-card);--section-glass:var(--pge-bg);
+  --p-surface:var(--pge-card);--p-raised:var(--pge-raised);--p-line:var(--pge-line);
+  --p-accent:var(--pge-accent);--p-gold:var(--pge-gold);--p-shadow:var(--pge-shadow);
+ }
+ html[data-ao-pge] {background:var(--pge-bg);color:var(--pge-ink);}
+ html[data-ao-pge][data-theme] body,html[data-ao-pge] body{
+  background:var(--pge-bg);color:var(--pge-ink);
+ }
+ html[data-ao-pge][data-theme] .aurora-public.portfolio-page,html[data-ao-pge] .aurora-public.portfolio-page {
+  --p-surface:var(--pge-card);--p-raised:var(--pge-raised);--p-line:var(--pge-line);
+  --p-accent:var(--pge-accent);--p-gold:var(--pge-gold);--p-shadow:var(--pge-shadow);
+ }
+ html[data-ao-pge][data-theme] body :is(.site-header,.platform-header,.site-footer,.platform-footer,.pge-return-bar,.review-bar),
+ html[data-ao-pge] body > header {
+  background:var(--pge-chrome);color:var(--pge-ink);border-color:var(--pge-line);
+ }
+ html[data-ao-pge][data-theme] :is(.site-footer,.platform-footer) :is(a,p,small,span){color:var(--pge-sub)}
+ html[data-ao-pge][data-theme] body .pge-return-bar a {
+  color:var(--pge-ink);background:var(--pge-card);border-color:var(--pge-line);box-shadow:none;
+ }
+ html[data-ao-pge][data-theme] body .pge-return-bar a:hover {background:var(--pge-raised);}
+ html[data-ao-pge][data-theme] body :is(.portfolio-hero,.student-hero,.join-hero,.lib-hero,.atlas-intro,.portfolio-invite) {
+  background:linear-gradient(120deg,var(--pge-chrome),var(--pge-bg));border-color:var(--pge-line);
+ }
+ html[data-ao-pge][data-theme] body.pge-home #inicio{background-color:var(--pge-bg);}
+ html[data-ao-pge][data-theme] body.pge-home .hero-shade{background:linear-gradient(90deg,var(--pge-bg),color-mix(in srgb,var(--pge-bg) 76%,transparent));}
+ html[data-ao-pge][data-theme] body.pge-home :is(.page-aura,.page-globe){opacity:.32;}
+ html[data-ao-pge][data-theme] body.pge-home .pge-home-emblem::before{border-color:var(--pge-line);box-shadow:none;}
+ html[data-ao-pge][data-theme] body :is(.p-button.primary,.button-primary,.care-action.primary) {
+  background:var(--pge-action);color:var(--pge-on);border-color:var(--pge-action);box-shadow:none;
+ }
+ html[data-ao-pge][data-theme] body :is(.p-button.primary,.button-primary,.care-action.primary):hover {
+  background:color-mix(in srgb,var(--pge-action) 88%,var(--pge-canvas,var(--pge-bg)));color:var(--pge-on);
+ }
+ html[data-ao-pge][data-theme] body :is(.button-secondary,.p-button.secondary,.icon-button){
+  background:var(--pge-card);color:var(--pge-ink);border-color:var(--pge-line);
+ }
+ html[data-ao-pge] :is(a,button,select,input,summary):focus-visible{outline-color:var(--pge-focus);}
+ html[data-ao-pge="legacy.html"][data-theme][data-theme] {
+  --paper:var(--pge-bg);--surface:var(--pge-card);--soft:var(--pge-raised);--ink:var(--pge-ink);
+  --muted:var(--pge-sub);--line:var(--pge-line);--gold:var(--pge-gold);--accent:var(--pge-accent);
+  --deep:#0f303e;--on-deep:#ebf2f2;--on-deep-muted:#bbd1d3;--shadow:var(--pge-shadow);
+ }
+ html[data-ao-pge="legacy.html"] body {
+  --paper:var(--pge-bg);--surface:var(--pge-card);--soft:var(--pge-raised);--ink:var(--pge-ink);
+  --muted:var(--pge-sub);--line:var(--pge-line);--gold:var(--pge-gold);--accent:var(--pge-accent);
+ }
+ html[data-ao-pge="legacy.html"] body :is(.welcome,.home-purpose){background:var(--pge-chrome);color:var(--pge-ink)}
+ html[data-ao-pge="legacy.html"] body :is(.home-shelf,.paths-home,.welcome-care){border-color:var(--pge-line)}
+ html[data-ao-pge="guia-cuidado.html"] body .guide-section{background:var(--pge-card);border-color:var(--pge-line)}
+ html[data-ao-pge="aluno/index.html"] body :is(input,select,textarea,section,article,dialog){
+  background:var(--pge-card);color:var(--pge-ink);border-color:var(--pge-line);
+ }
+ html[data-ao-pge="jogos/amor-ao-proximo/index.html"] body :is(button,input,select){
+  background:var(--pge-raised);color:var(--pge-ink);border-color:var(--pge-line);
+ }
+ /* Simulator chart series retain their semantic colors. Only the frame and surfaces change. */
+ html[data-ao-pge="assets/simulador/index.html"] {
+  --ink:var(--pge-ink);--text:var(--pge-ink);--muted:var(--pge-sub);--accent:var(--pge-accent);
+  --darker:#164e54;--mint:var(--pge-raised);--bg:var(--pge-bg);--line:var(--pge-line);
+ }
+ html[data-ao-pge="assets/simulador/index.html"] body :is(.mast,.card,#options){background:var(--pge-card);border-color:var(--pge-line);}
+ html[data-ao-pge="assets/simulador/index.html"] body :is(.mast,.wrap>footer){background:var(--pge-chrome);}
+ html[data-ao-pge="assets/simulador/index.html"] body .solid{background:var(--pge-action);color:var(--pge-on);}
+}
+@media screen {
+ html[data-ao-pge="jogos/amor-ao-proximo/index.html"] body {padding-inline:clamp(1rem,4vw,1.5rem);box-sizing:border-box}
+ html[data-ao-pge="jogos/amor-ao-proximo/index.html"] :is(h1,#feedback){color:var(--pge-accent)}
+}
+@media screen and (max-width:720px) {
+ html[data-ao-pge="atlas-solidario.html"] :is(.atlas-needs-grid,.atlas-source-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-ao-pge="atlas-solidario.html"] :is(.atlas-need,.atlas-source){min-width:0;overflow-wrap:anywhere;}
+}
+@media screen and (max-width:450px) {
+ html[data-ao-pge="atlas-solidario.html"] :is(.atlas-needs-grid,.atlas-source-grid){grid-template-columns:minmax(0,1fr)}
+}

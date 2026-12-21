@@ -1,9 +1,9 @@
 /* Visual system for the public Alfa e Ômega portal only. PGE and admin do not load it. */
 html[data-ao-portal] {
  color-scheme:dark;
- --ao-canvas:#18232d;--ao-chrome:#1d2a35;--ao-surface:#23323e;--ao-elevated:#2a3c49;
+ --ao-canvas:#102d3a;--ao-chrome:#123441;--ao-surface:#23323e;--ao-elevated:#2a3c49;
  --ao-text:#e9eeef;--ao-secondary:#b9c8cb;--ao-edge:#465b66;
- --ao-accent:#9ad4ca;--ao-warmth:#d6c49e;--ao-on-accent:#142b2b;
+ --ao-accent:#a1ded6;--ao-warmth:#d6c49e;--ao-on-accent:#142b2b;
  --ao-depth:0 6px 20px #0c121628;--ao-round:1rem;
  background:var(--ao-canvas);color:var(--ao-text);
 }
