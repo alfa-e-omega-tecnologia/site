@@ -10,3 +10,18 @@ html[data-ao-portal] body :is(.notice,.preview th){background:var(--ao-elevated)
 html[data-ao-portal] body #status.error{border-inline-start:3px solid var(--ao-warmth);color:var(--ao-text)}
 html[data-ao-portal] body .primary{background:var(--ao-accent);color:var(--ao-on-accent);border-color:var(--ao-accent)}
 html[data-ao-portal] body .preview{overflow:auto;max-width:100%}
+
+/* Data Bridge keeps its conversion workspace; only the visual shell aligns to Tecnologia. */
+html[data-ao-portal="data-bridge.html"]:has(body.ao-identidade){
+ --ao-canvas:#0e1820;--ao-chrome:#13212a;--ao-surface:#182a34;--ao-elevated:#213a45;--ao-edge:#4a636e;
+ --ao-text:#f0f4f3;--ao-secondary:#bfd0d4;--ao-accent:#9cdee6;--ao-on-accent:#102b36;--ao-warmth:#e7ac77;
+}
+html[data-ao-portal="data-bridge.html"][data-home-theme="light"]:has(body.ao-identidade){
+ --ao-canvas:#e7eceb;--ao-chrome:#dae7e9;--ao-surface:#f2f5f1;--ao-elevated:#dce9e9;--ao-edge:#819ca2;
+ --ao-text:#172c37;--ao-secondary:#3e5661;--ao-accent:#1b576c;--ao-on-accent:#eff6f3;--ao-warmth:#7d451f;
+}
+html[data-ao-portal] body .db-portal-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .8rem;padding:.5rem 0;align-items:center}
+html[data-ao-portal] body .db-portal-brand,html[data-ao-portal] body .db-portal-header nav {display:flex;align-items:center;gap:.45rem}
+html[data-ao-portal] body .db-portal-brand{text-decoration:none;min-height:44px}
+html[data-ao-portal] body .db-portal-header nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+html[data-ao-portal] body .db-portal-header strong{font-size:.89rem;line-height:1.15}

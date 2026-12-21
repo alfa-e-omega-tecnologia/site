@@ -1,0 +1,78 @@
+/* Technology / support routes only. Existing form, theme and circuit code stay in place. */
+html body.ao-tech-support {
+  --ao-support-bg:#0e1820;
+  --ao-support-panel:#14232b;
+  --ao-support-panel-soft:#17282e;
+  --ao-support-ink:#f1f5f5;
+  --ao-support-muted:#c0ced1;
+  --ao-support-cyan:#9cdee6;
+  --ao-support-copper:#e7ac77;
+  --ao-support-edge:#3a5359;
+  color:var(--ao-support-ink);
+  background:radial-gradient(1000px 600px at 98% -18%,#233d3a,transparent 72%),var(--ao-support-bg);
+}
+html[data-home-theme="light"] body.ao-tech-support,
+html[data-theme="light"] body.ao-tech-support,
+body.ao-tech-support:is([data-theme="light"],.light) {
+  --ao-support-bg:#e9edeb;
+  --ao-support-panel:#f2f4f0;
+  --ao-support-panel-soft:#e1e9e5;
+  --ao-support-ink:#172832;
+  --ao-support-muted:#415961;
+  --ao-support-cyan:#075761;
+  --ao-support-copper:#824513;
+  --ao-support-edge:#a4b7b5;
+  background:radial-gradient(1000px 600px at 98% -18%,#d6e6df,transparent 72%),var(--ao-support-bg);
+  color:var(--ao-support-ink);
+}
+body.ao-tech-support :is(a,button,summary,select,input,textarea):focus-visible {
+  outline:2px solid var(--ao-support-cyan); outline-offset:3px;
+}
+body.ao-tech-support .ao-shop-header{border-color:var(--ao-support-edge);background:var(--ao-support-bg);box-shadow:none;backdrop-filter:none}
+body.ao-tech-support .ao-shop-header #ao-primary-menu {gap:.15rem}
+body.ao-tech-support :is(.ao-shop-wordmark,.sd-unified-header .brand){color:var(--ao-support-ink);text-decoration:none}
+body.ao-tech-support :is(#ao-primary-menu,.ao-tech-support-trail) a{color:var(--ao-support-ink)}
+body.ao-tech-support :is(#ao-primary-menu,.ao-tech-support-trail) a:hover{color:var(--ao-support-cyan)}
+body.ao-tech-support #ao-primary-menu a[aria-current="page"]{text-decoration:underline;text-underline-offset:.3em}
+body.ao-tech-support .ao-shop-action{color:var(--ao-support-bg);background:var(--ao-support-cyan);border:1px solid transparent}
+body.ao-tech-support .ao-tech-mobile-quote{display:none}
+body.ao-tech-support .ao-tech-support-trail{display:flex;align-items:center;gap:.58rem;flex-wrap:wrap;margin:1.2rem 0 1rem;font-size:.8rem;color:var(--ao-support-muted)}
+body.ao-tech-support .ao-tech-support-trail a{text-decoration-thickness:1px;text-underline-offset:.2em}
+body.ao-tech-support :is(.guide-opening,.price-hero){
+  padding:clamp(1.2rem,4vw,3.6rem);
+  background:linear-gradient(120deg,var(--ao-support-panel),var(--ao-support-panel-soft));
+  border:1px solid var(--ao-support-edge);
+  border-inline-start:2px solid var(--ao-support-cyan);
+  border-radius:clamp(.9rem,2vw,1.65rem);
+  box-shadow:none;
+}
+body.ao-tech-support :is(.guide-opening,.price-hero,.sd-hero) h1{
+  font-size:clamp(2rem,5.6vw,5.55rem);
+  line-height:1.02;letter-spacing:-.048em;
+  color:var(--ao-support-ink);
+  overflow-wrap:break-word;
+}
+body.ao-tech-support .sd-hero h1 {max-inline-size:15ch}
+body.ao-tech-support :is(.guide-opening,.price-hero,.sd-hero) :is(.eyebrow,.price-kicker) {
+  color:var(--ao-support-copper);font-weight:750;letter-spacing:.11em;
+}
+body.ao-tech-support :is(.guide-main,.price-wrap) :is(h2,h3){color:var(--ao-support-ink);letter-spacing:-.02em}
+body.ao-tech-support :is(.guide-main,.price-wrap) :is(.guide-ref,.story-panel,.dl-group) {
+  border-color:var(--ao-support-edge);border-radius:.95rem;box-shadow:none;
+}
+body.ao-tech-support :is(.guide-main,.price-wrap) :is(.guide-ref,.story-panel) {
+  color:var(--ao-support-ink);background:var(--ao-support-panel);
+}
+body.ao-tech-support .sd-scroll-frame main>section[id]:not(.sd-hero):not(.sd-circuit-panel){
+  border-block-start:1px solid var(--ao-support-edge);
+}
+body.ao-tech-support .sd-scroll-frame footer, body.ao-tech-support > footer{color:var(--ao-support-ink)}
+body.ao-tech-support .ao-tech-support-top{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:52rem) {
+  body.ao-tech-support .ao-menu-toggle:not([hidden]) ~ .ao-shop-action{display:none}
+  body.ao-tech-support .ao-menu-toggle:not([hidden]) ~ #ao-primary-menu .ao-tech-mobile-quote{display:flex}
+  body.ao-tech-support .ao-tech-support-trail{margin-block:.65rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  body.ao-tech-support .ao-tech-support-top{scroll-behavior:auto}
+}
