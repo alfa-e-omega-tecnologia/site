@@ -16,6 +16,13 @@ const packageLabels = Object.freeze({simples:'Simples',backup:'Com backup',perso
 const formatService = 'Formatação e sistemas';
 const serviceOptions = {"backup": {"label": "Backup e migração", "topics": ["Salvar arquivos antes da formatação", "Migrar pra outro computador", "Disco com falha"]}, "diagnostico": {"label": "Lentidão e vírus", "topics": ["PC lento ou travando", "Suspeita de vírus", "Sistema não inicia"]}, "programas": {"label": "Programas", "topics": ["Programas do dia a dia", "Programas pagos", "Jogos"]}, "lojas": {"label": "Suporte para lojas", "topics": ["Caixa e impressora", "Computador do balcão", "Rede da loja"]}, "upgrade": {"label": "Orientação de upgrade", "topics": ["SSD", "Memória RAM", "Ainda não sei o que trocar"]}, "wifi": {"label": "Wi-Fi e roteadores", "topics": ["Melhorar o sinal", "Configurar equipamento", "Ver se é a operadora"]}, "sites": {"label": "Sites e catálogos", "topics": ["Site de apresentação", "Catálogo de produtos", "Projeto sob medida"]}, "sistemas": {"label": "Sistemas para lojas", "topics": ["Pedidos e atendimento", "Estoque e reposição", "Ordens de serviço"]}, "aplicativos": {"label": "Aplicativos e automações", "topics": ["Aplicativo web", "Automação de rotina", "Integração"]}, "dados": {"label": "Planilhas e dados", "topics": ["Conferir uma planilha", "Organizar arquivos e dados", "Preparar uma migração"]}};
 serviceOptions.impressora={label:'Configuração de impressora',topics:['Instalar por USB','Conectar na rede local','Corrigir fila ou driver']};
+serviceOptions.download={label:'Ajuda com um download autorizado',topics:[]};
+serviceOptions.driver={label:'Instalação de um driver oficial',topics:[]};
+const specificTopics=Object.freeze({
+  backup: Object.freeze({pequeno:'Backup de até 50 GB.',grande:'Backup de 51 a 200 GB.'}),
+  programas: Object.freeze({um:'Instalação de um programa padrão.',tres:'Instalação de até três programas padrão.'}),
+  wifi: Object.freeze({roteador:'Configuração de um roteador.',repetidor:'Configuração de roteador e repetidor.'})
+});
 const rates = Object.freeze({"Ajuda com um download autorizado": "S09 · R$ 25 como referência para revisão. Até 20 min para um download gratuito de fonte autorizada. Não inclui cópia de filmes ou contorno de DRM. Se já está incluído na instalação S04, não cobre novamente.", "Instalação de um driver oficial": "S10 · R$ 55 como referência para revisão. Até 30 min para um driver de fonte oficial, com teste. Se já está incluído na formatação ou no serviço de impressão, não cobre novamente.", "Configuração de um programa especial": "S11 · R$ 70 como referência para revisão. Até 45 min para configurar um programa; a licença é do cliente. Fora do escopo ou do tempo, faça novo orçamento. Confirme a licença e peça novo aceite antes de qualquer tarefa extra."});
 Object.assign(serviceOptions,{"jogo": {"label": "Instalação de jogo", "topics": []}, "jogos3": {"label": "Instalação de três jogos", "topics": []}, "filme": {"label": "Download de filme", "topics": []}, "filmes5": {"label": "Pacote de cinco filmes", "topics": []}, "serie": {"label": "Download de série por temporada", "topics": []}, "musica": {"label": "Gravação de música por GB", "topics": []}});
 const mediaRates=Object.freeze({"Instalação de jogo": "R$ 40", "Instalação de três jogos": "R$ 100", "Download de filme": "R$ 5", "Pacote de cinco filmes": "R$ 20", "Download de série por temporada": "R$ 20", "Gravação de música por GB": "R$ 20"});
@@ -53,6 +60,7 @@ if (serviceKey === 'formatacao') {
   service.value = config.label;
   if (serviceKey==='sites'&&selectedTopic==='presenca') issue.value='Quero um orçamento para o pacote Presença Digital: site e organização inicial do Instagram.'+'\nPáginas desejadas: ';
   else if (/^[123]$/.test(selectedTopic ?? '')) issue.value = config.topics[Number(selectedTopic)-1] ?? '';
+  else if (Object.hasOwn(specificTopics,serviceKey) && Object.hasOwn(specificTopics[serviceKey],selectedTopic ?? '')) issue.value = specificTopics[serviceKey][selectedTopic];
 }
 function resetPreview() {
   panel.hidden = true;
