@@ -32,3 +32,24 @@
  .pge-home-copy .hero-actions .button{width:auto}
  .pge-home-copy .hero-intro br{display:none}
 }
+
+/* Somente o cabeçalho da entrada da Plataforma: retorno junto dos controles. */
+.pge-home .site-header .pge-home-return{
+  display:inline-flex;align-items:center;justify-content:center;gap:.34rem;padding:.26rem .46rem;
+  min-height:44px;white-space:nowrap;flex:none;border:1px solid var(--border);border-radius:.55rem;
+  color:var(--text);background:var(--surface);font-size:.78rem;font-weight:730;text-decoration:none
+}
+.pge-home .pge-home-return img{display:block;object-fit:contain;flex:none}
+.pge-home .pge-home-return:hover{text-decoration:underline;text-underline-offset:.18em}
+.pge-home .pge-home-return:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:1330px){
+ .pge-home .site-header .pge-home-return{width:44px;padding:.2rem}
+ .pge-home .site-header .pge-home-return>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width:1120px){
+ .pge-home .site-header .desktop-nav{display:none}
+ .pge-home .site-header .menu-button{display:grid}
+}
+@media(max-width:480px){
+ .pge-home .site-header .pge-home-return{display:none}
+}

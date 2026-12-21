@@ -175,3 +175,25 @@ body.ao-identidade.land-home main .land-intro h1{
  background:linear-gradient(0deg,var(--front-glass) 0%,color-mix(in srgb,var(--front-glass) 84%,transparent) 44%,color-mix(in srgb,var(--front-glass) 12%,transparent) 100%);
 }
 .ao-identidade.land-home #frentes .land-front-card:is([data-front="tech"],[data-front="academy"],[data-front="studio"],[data-front="verso"]) :is(.icon,.front-arrow){color:var(--front-ink)}
+
+/* O cabeçalho aponta aos cinco portais; os cartões explicam cada frente sem clique. */
+.land-home .land-nav [data-front-nav]{gap:.37rem;line-height:1.17;font-size:clamp(.73rem,1vw,.89rem);font-weight:700;padding-inline:.38rem}
+.land-home .land-nav [data-front-nav] .icon{width:.95rem;height:.95rem;flex:none;color:var(--ao-accent)}
+.land-home .land-nav [data-front-nav=pge]>span{max-width:15ch}
+.land-home .land-nav [data-front-nav=tech]>span{max-width:14ch}
+.land-home .land-front-intro{margin:-.45rem 0 1.05rem;color:var(--ao-secondary);max-width:60ch}
+.land-home .land-front-card{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto auto;row-gap:.4rem}
+.land-home .land-front-desc{grid-column:1/-1;line-height:1.48;color:#f0f4f5;font-size:clamp(.89rem,1.1vw,1rem);max-width:49ch}
+.land-home .land-front-visit{grid-row:4;grid-column:1;font-size:.79rem;font-weight:740;color:#eff9fa;margin-top:.15rem;text-decoration:underline;text-underline-offset:.22em}
+.land-home .front-arrow{grid-row:4;grid-column:2}
+.land-home #frentes .land-front-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#091519d9 0%,#091519a1 43%,transparent 84%)}
+.land-home .land-front-title .icon{flex:none}
+@media(min-width:1041px){
+ .land-home .land-head-row{gap:.48rem .78rem}
+ .land-home .land-nav{flex-wrap:nowrap;gap:clamp(.02rem,.62vw,.61rem);min-width:0}
+}
+@media(max-width:580px){
+ .land-home .land-front-grid{grid-template-columns:minmax(0,1fr)}
+ .land-home .land-front-card,.land-home .land-front-card:first-child,.land-home .land-front-card:nth-child(-n+2){grid-column:1;min-height:12rem}
+ .land-home .land-nav [data-front-nav=pge]>span,.land-home .land-nav [data-front-nav=tech]>span{max-width:none}
+}
