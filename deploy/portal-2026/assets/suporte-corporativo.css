@@ -448,7 +448,7 @@ html body.sd-corporate.support > header.sd-unified-header{
 }
 
 /* The single circuit background spans the content viewport. Never behind the transparent menu. */
-.sd-circuito{--circuit-ink:#8ce8d2;--circuit-x:76%;--circuit-y:45%}
+.sd-circuito{--circuit-ink:#8ce8d2}
 .sd-circuito[data-circuit="backup"]{--circuit-ink:#afd9ff}
 .sd-circuito[data-circuit="rede"]{--circuit-ink:#bdecbf}
 html[data-home-theme="light"] .sd-circuito{--circuit-ink:#22594f}
@@ -457,7 +457,7 @@ html[data-home-theme="light"] .sd-circuito[data-circuit="rede"]{--circuit-ink:#3
 .sd-circuito .sd-circuit-bg{
  grid-row:2;grid-column:1;position:relative;z-index:0;pointer-events:none;min-block-size:0;overflow:hidden;isolation:isolate;
  background:
-  radial-gradient(ellipse at var(--circuit-x) var(--circuit-y),color-mix(in srgb,var(--circuit-ink) 24%,transparent),transparent 52%),
+  radial-gradient(ellipse at 76% 45%,color-mix(in srgb,var(--circuit-ink) 24%,transparent),transparent 52%),
   linear-gradient(117deg,var(--ao-canvas) 4%,var(--sd-green) 49%,var(--sd-blue));
 }
 .sd-circuito .sd-circuit-bg::before{
@@ -528,13 +528,13 @@ html[data-home-theme="light"] .sd-circuito[data-circuit-section]:not([data-circu
 
 /* A small physical response, limited to the board, not the text or the header. */
 .sd-circuito .sd-circuit-bg svg{
- transform:translate(var(--circuit-shift-x,0px),calc(-50% + var(--circuit-shift-y,0px)));
+ transform:translate3d(0,-50%,0);
 }
 .sd-circuito .sd-circuit-bg[data-preview] .accent{opacity:.12}
 .sd-circuito .sd-circuit-bg[data-preview="diag"] .tr-diag,
 .sd-circuito .sd-circuit-bg[data-preview="backup"] .tr-backup,
-.sd-circuito .sd-circuit-bg[data-preview="rede"] .tr-rede{opacity:1;filter:drop-shadow(0 0 4px var(--circuit-ink))}
-.sd-circuito .sd-circuit-bg .node .sd-near{fill:var(--circuit-ink);stroke-width:2.8;filter:drop-shadow(0 0 6px var(--circuit-ink))}
+.sd-circuito .sd-circuit-bg[data-preview="rede"] .tr-rede{opacity:1;stroke-width:3.1}
+.sd-circuito .sd-circuit-bg .node .sd-near{fill:var(--circuit-ink);stroke-width:3.2}
 @media(prefers-reduced-motion:reduce){
  .sd-circuito .sd-circuit-bg svg{transform:translateY(-50%)}
 }
@@ -647,4 +647,10 @@ html[data-home-theme="light"] .sd-circuito[data-circuit-section]:not([data-circu
  .sd-circuito .sd-explore-pins [data-explore-pin="diag"]{inset-inline-start:3%;inset-block-start:9%}
  .sd-circuito .sd-explore-pins [data-explore-pin="backup"]{inset-inline-end:3%}
  .sd-circuito .sd-explore-pins [data-explore-pin="rede"]{inset-inline-start:4%;inset-block-end:6%}
+}
+
+/* Preserve the board and a clear menu without moving the full-page gradient. */
+.sd-circuito .sd-extra-jump{gap:.48rem}
+@media(max-width:34rem){
+ .sd-circuito .sd-extra-jump a{justify-content:flex-start}
 }
