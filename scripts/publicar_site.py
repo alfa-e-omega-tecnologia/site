@@ -334,7 +334,9 @@ for name in portal_pages:
     def drop_institution_return(match):
         item = match[0]
         label = " ".join(re.sub(r"<[^>]+>", "", item).split()).casefold()
-        return "" if "institution-return" in item or label == "voltar ao site da alfa e ômega" else item
+        duplicate_home = (name == "mapa-do-site.html" and label == "portal") or (
+                          name == "sobre-alfa-omega.html" and label == "voltar à home")
+        return "" if duplicate_home or "institution-return" in item or label == "voltar ao site da alfa e ômega" else item
     html = re.sub(r"<a\b[^>]*>.*?</a>", drop_institution_return, html, flags=re.I | re.S)
 
     href = "../" * (len(Path(name).parts) - 1) + "assets/" + portal_header_asset

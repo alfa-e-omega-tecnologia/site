@@ -451,3 +451,13 @@ body.sd-support-entry .sd-unified-header .nav :is(.nav-cta,.ao-menu-toggle,#cin-
  body.sd-support-entry .sd-unified-header .nav #cin-theme{padding-inline:.45rem}
  body.sd-support-entry .sd-unified-header .nav .sd-theme-icon{display:none}
 }
+
+/* A bancada reage só na abertura; no restante, o fundo estático não repinta por seção. */
+body.sd-support-entry[data-circuit-section=resto] .sd-circuit-bg svg{animation:none;transition:none}
+body.sd-support-entry .sd-scroll-frame{scroll-behavior:auto}
+html body.sd-support-entry .sd-unified-header [data-portal-wordmark] small{
+ color:var(--ao-support-ink);font-size:.72rem;font-weight:710;letter-spacing:.008em
+}
+@media(max-width:375px){
+ html body.sd-support-entry .sd-unified-header [data-portal-wordmark] small{font-size:.65rem}
+}
