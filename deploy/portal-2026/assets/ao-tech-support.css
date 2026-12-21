@@ -461,3 +461,7 @@ html body.sd-support-entry .sd-unified-header [data-portal-wordmark] small{
 @media(max-width:375px){
  html body.sd-support-entry .sd-unified-header [data-portal-wordmark] small{font-size:.65rem}
 }
+
+/* Indicação de contexto comum às fichas, preservando suas artes e temas. */
+body[data-service-layout] .sd-ficha-guide{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.15rem .85rem;border-bottom:1px solid var(--ao-edge,var(--line));margin:0 0 .2rem;color:var(--ao-secondary,var(--muted));font-size:.81rem}
+body[data-service-layout] .sd-ficha-guide a{display:inline-flex;align-items:center;min-height:44px;color:var(--ao-text,var(--text));font-weight:670;text-underline-offset:.2em}

@@ -74,3 +74,13 @@
 .sc-ledger-detail a{font-size:.84rem;display:inline-flex;align-items:center;min-height:40px}
 .sc-price-note{font-size:.86rem;color:var(--sc-muted);margin:.7rem 0 1rem}
 @media(max-width:640px){.sc-price-hero,.sc-packages{grid-template-columns:minmax(0,1fr)}.sc-price-hero aside{border-left:0;border-top:1px solid var(--sc-edge);padding:.55rem 0 0}.sc-ledger-row{padding:.5rem .62rem;gap:.15rem .45rem}.sc-ledger-amount{max-width:7.2rem}.sc-ledger-row dt{font-size:.9rem}}
+
+/* Navegação idêntica nas quatro páginas do Suporte. */
+.sc-header .sc-bar nav a{border:1px solid transparent}
+.sc-header .sc-bar nav a[aria-current=page]{border-color:var(--sc-edge)}
+.sc-header .sc-bar nav a:hover{color:var(--sc-accent);background:var(--sc-panel);border-radius:.5rem}
+@media(min-width:671px){.sc-header .sc-bar nav{justify-content:center;flex:1 1 auto}}
+@media(max-width:670px){
+ .sc-header .sc-bar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.15rem}
+ .sc-header .sc-bar nav a{justify-content:center;min-width:0;font-size:clamp(.72rem,2.65vw,.88rem);padding-inline:.14rem;text-align:center}
+}
