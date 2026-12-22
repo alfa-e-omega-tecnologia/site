@@ -1,4 +1,4 @@
-import copy from './ao-home-orbita-copy.js?v=corporativa2212';
+import copy from './ao-home-orbita-copy.js?v=ia-setores2212';
 const root=document.documentElement,language=document.querySelector('#cin-language');
 const names=['pt','en','es'], locales=['pt-BR','en','es'], titles=['Alfa e Ômega | Início','Alfa e Ômega | Home','Alfa e Ômega | Inicio'];
 let remembered;try{remembered=localStorage.getItem('alfa-home-language-v4')}catch{}
