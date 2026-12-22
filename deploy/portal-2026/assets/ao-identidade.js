@@ -4,7 +4,7 @@
   if(!body.classList.contains('ao-identidade'))return;
   const links=[...document.querySelectorAll('[data-ao-stage]')];
   const track=document.querySelector('.ao-signature');
-  if(!track||!links.length)return;
+  if(!track)return;
   const set=value=>{ if(track.dataset.stage!==value) track.dataset.stage=value; };
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
   const mouse=matchMedia('(hover:hover) and (pointer:fine)');

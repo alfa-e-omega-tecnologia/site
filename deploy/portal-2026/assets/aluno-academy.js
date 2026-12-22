@@ -18,7 +18,10 @@
   for (const item of inputs) item.closest('label').hidden = false;
 
   const isComplete = () => inputs.length === 3 && inputs.every((input) => input.checked);
-  const today = () => new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' }).format(new Date());
+  const certRoot=document.querySelector('[data-cert-root]');
+  const answer=()=>new FormData(certRoot.querySelector('form'));
+  const cert=window.AOCertificate.mount(certRoot,()=>{const data=answer();return {issuer:"Alfa Academy",student:'Alex Exemplo',course:"Informática aplicada — demonstração",trail:"Do problema à primeira solução",hours:'1 hora (fictícia)',date:new Intl.DateTimeFormat('pt-BR',{dateStyle:'long'}).format(new Date()),demo:true,complete:isComplete()&&['q1','q2','q3'].every(k=>data.has(k)),score:['q1','q2','q3'].filter(k=>data.get(k)==='1').length,total:3};});
+  certRoot.querySelector('form').addEventListener('change',()=>cert.sync());
   function render() {
     const marked = inputs.filter((item) => item.checked).map((item) => item.dataset.aula);
     const ready = isComplete();
@@ -33,24 +36,9 @@
     el('estado-local').textContent = privacy;
     el('andamento').value = marked.length;
     el('andamento-texto').textContent = `${marked.length} de 3 aulas concluídas.`;
-    el('certificado-estado').textContent = ready ? 'Certificado fictício desbloqueado. Nenhum dado pessoal foi pedido.' : 'Marque todas as aulas como concluídas para liberar o exemplo.';
-    el('certificado-acoes').hidden = !ready;
-    el('certificado-ficha').hidden = !ready;
-    el('certificado-data').textContent = ready ? 'Gerado em ' + today() : '';
+    cert.sync();
   }
   el('progresso').addEventListener('change', render);
   el('trilha').querySelector('.lessons').addEventListener('change', render);
-  el('imprimir').addEventListener('click', () => { if (isComplete()) window.print(); });
-  el('baixar').addEventListener('click', () => {
-    if (!isComplete()) return;
-    const date = today().replace(/[&<>]/g, '');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="760" viewBox="0 0 1080 760" role="img" aria-labelledby="titulo desc"><title id="titulo">Certificado demonstrativo da Alfa Academy</title><desc id="desc">Certificado de exemplo para Alex Exemplo, sem validação oficial.</desc><rect width="1080" height="760" fill="#f7ebd8"/><rect x="32" y="32" width="1016" height="696" rx="14" fill="none" stroke="#79583b" stroke-width="3"/><rect x="44" y="44" width="992" height="672" rx="12" fill="none" stroke="#79583b"/><g text-anchor="middle" font-family="sans-serif" fill="#37281c"><text x="540" y="133" font-size="24" fill="#783c25" font-weight="700">DEMONSTRAÇÃO · SEM VALIDAÇÃO OFICIAL</text><text x="540" y="217" font-size="28">Alfa Academy</text><text x="540" y="305" font-size="49" font-weight="700">Certificado de exemplo</text><text x="540" y="391" font-size="33">Alex Exemplo</text><text x="540" y="441" font-size="22">Estudante fictício · Trilha demonstrativa</text><text x="540" y="493" font-size="29" font-weight="700">Do problema à primeira solução</text><text x="540" y="565" font-size="21">Gerado em ${date}</text><text x="540" y="641" font-size="20">Não comprova formação e não possui código de validação.</text></g></svg>`;
-    const href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = href;
-    a.download = 'alfa-academy-certificado-demonstracao.svg';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(href), 2000);
-  });
   render();
 })();

@@ -9,7 +9,7 @@
 <meta name="description" content="Área demonstrativa da Alfa Academy, com trilha de aprendizagem e certificado de exemplo.">
 <title>Área do Aluno · Alfa Academy</title>
 <link rel="stylesheet" href="assets/aluno-academy.css?v=estudio-aprender">
-<script defer src="assets/aluno-academy.js?v=1"></script>
+<link rel="stylesheet" href="assets/ao-certificado.css?v=1"><script defer src="assets/ao-certificado.js?v=1"></script><script defer src="assets/aluno-academy.js?v=certificados2212"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -62,19 +62,7 @@
     <p class="eyebrow">Sem valor oficial</p>
     <h2 id="certificado-titulo">Certificado de demonstração</h2>
     <p>Este certificado mostra como uma conclusão poderia ser apresentada. Usa um nome fictício e não comprova matrícula, domínio do conteúdo nem formação oficial.</p>
-    <p id="certificado-estado">Marque todas as aulas como concluídas para liberar o exemplo.</p>
-    <div id="certificado-acoes" class="actions" hidden>
-      <button type="button" id="imprimir">Imprimir ou salvar em PDF</button>
-      <button type="button" id="baixar">Baixar imagem SVG</button>
-    </div>
-    <article id="certificado-ficha" class="certificate" aria-label="Exemplo fictício de certificado" hidden>
-      <p class="watermark">Demonstração · Sem validação oficial</p>
-      <p>Alfa Academy</p><h3>Certificado de exemplo</h3>
-      <p>Para <strong>Alex Exemplo</strong>, estudante fictício da trilha</p>
-      <p><strong>Do problema à primeira solução</strong></p>
-      <p id="certificado-data"></p>
-      <p>Gerado nesta demonstração. Não é um certificado oficial e não possui código de validação.</p>
-    </article>
+    <div class="ao-cert-tools" data-cert-root><p>Responda às três perguntas abaixo. Aprovação de exemplo: pelo menos duas respostas corretas.</p><form data-cert-quiz><fieldset><legend>1. Qual o primeiro passo antes de automatizar?</legend><label><input type="radio" name="q1" value="0"> Copiar qualquer processo sem entender.</label><label><input type="radio" name="q1" value="1"> Definir o problema e o resultado verificável.</label></fieldset><fieldset><legend>2. Quais dados devem ser usados neste exercício?</legend><label><input type="radio" name="q2" value="1"> Dados fictícios, sem dados pessoais.</label><label><input type="radio" name="q2" value="0"> Senhas e nomes reais de clientes.</label></fieldset><fieldset><legend>3. Como confirmar se a solução funciona?</legend><label><input type="radio" name="q3" value="0"> Aceitar qualquer saída da IA.</label><label><input type="radio" name="q3" value="1"> Comparar casos normais, incompletos e duplicados com o resultado esperado.</label></fieldset></form><p data-cert-status role="status">Conclua a atividade para gerar o exemplo.</p><button type="button" data-cert-generate disabled>Gerar certificado</button><button type="button" data-cert-print disabled>Imprimir / salvar PDF</button><button type="button" data-cert-download disabled>Baixar SVG</button><article tabindex="-1" data-cert-preview class="ao-certificate-sheet" hidden aria-label="Certificado demonstrativo"></article></div>
   </section>
 
   <section class="notice" aria-labelledby="conta-titulo">

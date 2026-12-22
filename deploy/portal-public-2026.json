@@ -193,5 +193,8 @@
   "solucao-sites.html",
   "suporte-informatica.html",
   "tecnologia.html",
-  "valores-informatica.html"
+  "valores-informatica.html",
+  "assets/ao-certificado.js",
+  "assets/ao-certificado.css",
+  "assets/pge-certificado-demo.js"
 ]
