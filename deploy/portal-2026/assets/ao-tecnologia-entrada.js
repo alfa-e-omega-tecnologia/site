@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- const translations = {
+ const translations = {"stationTitle":["Tecnologia feita para funcionar.","Technology built to work.","Tecnología hecha para funcionar."],"stationLead":["Da assistência ao computador ao desenvolvimento de sistemas, inteligência artificial e integrações: encontre o serviço, o produto ou o conhecimento que você precisa.","From computer support to software development, artificial intelligence and integrations: find the service, product or knowledge you need.","Desde el soporte informático hasta el desarrollo de sistemas, inteligencia artificial e integraciones: encuentra el servicio, producto o conocimiento que necesitas."],"stationLabel":["CENTRAL DE TECNOLOGIA","TECHNOLOGY HUB","CENTRO DE TECNOLOGÍA"],"stationLocal":["Suporte local e remoto autorizado","Local and authorized remote support","Soporte local y remoto autorizado"],"stationGlobal":["Projetos sob medida · avaliação de escopo","Custom projects · scope assessment","Proyectos a medida · evaluación de alcance"],"stationMap":["Quatro caminhos. Um só portal.","Four paths. One hub.","Cuatro caminos. Un portal."],"stationMapDesc":["Escolha o que precisa e siga direto ao conteúdo.","Choose what you need and go straight to it.","Elige lo que necesitas y accede directamente."],"wikiTitle":["Wiki de tecnologia","Technology wiki","Wiki de tecnología"],"wikiDesc":["Guias para computadores, rede e impressoras; programas gratuitos e pagos por sistema operacional.","Computer, network and printer guides; free and paid software by operating system.","Guías de computadoras, redes e impresoras; programas gratuitos y de pago por sistema operativo."],"wikiCTA":["Abrir Wiki","Open wiki","Abrir wiki"],"wikiMatrix":["62 programas · 17 categorias","62 programs · 17 categories","62 programas · 17 categorías"],"wikiTrouble":["10 guias de resolução e instalação","10 troubleshooting and installation guides","10 guías de resolución e instalación"],"stationSectors":["21 setores · 105 aplicações possíveis","21 industries · 105 potential applications","21 sectores · 105 aplicaciones posibles"],"stationMarketing":["Marketing e conteúdo","Marketing and content","Marketing y contenido"],"stationMarketDesc":["Sites, sistemas, APIs, IA e automações. Marketing e produção de conteúdo fazem parte de projetos sob medida.","Websites, systems, APIs, AI and automation. Marketing and content production are part of custom projects.","Sitios, sistemas, API, IA y automatización. Marketing y producción de contenido forman parte de proyectos a medida."],"stationDownloadDesc":["Programas, sistemas operacionais e drivers com fontes oficiais; instalação assistida conforme o serviço.","Programs, operating systems and drivers from official sources; installation assistance according to the service.","Programas, sistemas operativos y controladores de fuentes oficiales; instalación asistida según el servicio."],"stationQuote":["Ver serviços e preços","View services and prices","Ver servicios y precios"],"stationReference":["Explorar aplicações","Explore applications","Explorar aplicaciones"],"stationNotice":["Aplicações de referência não são produtos prontos nem contratos firmados.","Reference applications are not ready-made products or signed contracts.","Las aplicaciones de referencia no son productos terminados ni contratos firmados."],"stationProof":["EXPERIMENTE / DATA BRIDGE","TRY IT / DATA BRIDGE","PRUÉBALO / DATA BRIDGE"],
   "academyTitle": ["Aprenda informática, use IA e crie suas ferramentas", "Learn computing, use AI and build your own tools", "Aprende informática, usa IA y crea tus herramientas"],
   "academyPitch": ["Explore as amostras de informática. Inteligência artificial aplicada e criação de ferramentas também fazem parte das próximas formações da Academy.", "Explore the computing samples now. Applied artificial intelligence and tool building are part of the Academy’s upcoming courses.", "Explora las muestras de informática. La inteligencia artificial aplicada y la creación de herramientas también forman parte de las próximas formaciones de la Academy."],
   "academyExplore": ["Explorar amostras de cursos", "Explore course samples", "Explorar muestras de cursos"],
@@ -217,9 +217,9 @@
     "Ver opciones de marketing"
   ],
   "tools": [
-    "02 / Ferramentas",
-    "02 / Tools",
-    "02 / Herramientas"
+    "03 / Ferramentas",
+    "03 / Tools",
+    "03 / Herramientas"
   ],
   "test": [
     "Teste antes de decidir.",
@@ -282,9 +282,9 @@
     "Data Bridge Pro: en desarrollo, no disponible para compra"
   ],
   "shortcuts": [
-    "03 / Atalhos",
-    "03 / Shortcuts",
-    "03 / Accesos directos"
+    "04 / Atalhos",
+    "04 / Shortcuts",
+    "04 / Accesos directos"
   ],
   "know": [
     "Já sabe o que procura?",
@@ -439,6 +439,7 @@
  const status=document.getElementById('busca-status'), results=document.getElementById('busca-resultados');
  const trigger=document.querySelector('.search-trigger'), close=dialog.querySelector('.search-close');
  const entries=[
+["wiki-tecnologia.html",["Wiki de tecnologia","Guias e compatibilidade de 62 programas","wiki instalação computador impressora wifi linux mac windows jogos"],["Technology wiki","Guides and compatibility of 62 programs","wiki setup computer printer wifi linux mac windows games"],["Wiki de tecnología","Guías y compatibilidad de 62 programas","wiki instalación computadora impresora wifi linux mac windows juegos"]],
   [
     "suporte-informatica.html",
     [
@@ -476,7 +477,7 @@
     ]
   ],
   [
-    "marketing-digital.html",
+    "negocios.html#marketing",
     [
       "Marketing digital",
       "Conteúdo, captação e edição para comércios",

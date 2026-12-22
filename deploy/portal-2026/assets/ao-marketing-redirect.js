@@ -1,0 +1,1 @@
+'use strict';(()=>{const ids=["entregas","conteudo-mensal","conteudo-mensal-titulo","publicos","presenca-digital","pacote-loja","processo","limites","contato"];const id=location.hash.slice(1);location.replace('negocios.html#'+(ids.includes(id)?'marketing-'+id:'marketing'))})();

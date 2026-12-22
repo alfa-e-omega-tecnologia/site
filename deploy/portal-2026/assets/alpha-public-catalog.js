@@ -1,6 +1,6 @@
 export const groups={todos:"Todas",tecnologia:"Tecnologia",pge:"Evangelização",academy:"Academy",estudio:"Estúdio",alfaverso:"Alfaverso",institucional:"Institucional"};
 export const index=[
-["marketing","Marketing Digital","tecnologia","Serviço","Identidade visual, redes sociais e conteúdo.","../marketing-digital.html","instagram escola marketing orçamento"],
+["marketing","Marketing Digital","tecnologia","Serviço","Identidade visual, redes sociais e conteúdo.","../negocios.html#marketing","instagram escola marketing orçamento"],
 ["oficina","Suporte de informática","tecnologia","Serviço","Suporte de informática, Wi-Fi e formatação.","../suporte-informatica.html","computador windows linux notebook"],
 ["backup","Backup de arquivos","tecnologia","Serviço","Entenda como a Oficina copia e confere seus dados.","../servico-backup.html","restauração salvar documentos"],
 ["formata","Formatação de computadores","tecnologia","Serviço","Veja o que entra em cada tipo de formatação.","../servico-formatacao.html","windows reinstalar"],
