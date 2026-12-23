@@ -283,7 +283,7 @@ portal_market = {"apis-integracoes.html", "marketing-digital.html", "paineis-sob
                  "presenca-digital.html", "solucao-apps.html", "solucao-dados.html",
                  "solucao-sistemas.html", "solucao-sites.html"}
 for name in portal_pages:
-    if name in pge_public_pages or name.startswith(("v49/", "admin/", "aluno/", "jogos/", "assets/")):
+    if name == "index.html" or name in pge_public_pages or name.startswith(("v49/", "admin/", "aluno/", "jogos/", "assets/")):
         continue
     target = output / name
     html = target.read_text(encoding="utf-8")
