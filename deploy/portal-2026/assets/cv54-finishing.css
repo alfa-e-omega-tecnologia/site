@@ -1,0 +1,25 @@
+/* Integration refinements after inspecting the real rendered pages. */
+html[data-convergencia-page] .cv-redundant-brand,html[data-convergencia-page] .cv-rail-redundant{display:none!important}
+html[data-convergencia-page] .cv-context-extras{position:static!important;min-height:0!important;max-width:none!important;width:auto!important;border:0!important;background:transparent!important;padding:0!important;margin:0!important;flex:0 1 auto;box-shadow:none!important}
+html[data-convergencia-page] .cv-context-extras .ao-rail-inner{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:14px;padding:0!important;min-height:0!important;width:auto!important}
+html[data-convergencia-page] .cv-context-extras .ao-rail-location{display:none}
+html[data-convergencia-page] .cv-context-extras .ao-exp-button{min-height:36px;border:1px solid var(--cv-rail);border-radius:2px;background:var(--cv-surface);color:var(--cv-white);font-size:.86rem;padding:5px 10px}
+html[data-convergencia-page] .cv-mast .cv-toggle{background:transparent!important;border:0!important;color:#ff967d!important;padding:0 3px!important;min-height:44px!important}
+html[data-convergencia-page] .cv-mast .cv-link,html[data-convergencia-page] .cv-mast .cv-flyout a{font-weight:650!important;box-shadow:none!important;line-height:1.4}
+html[data-convergencia-page] .cv-context :is(.tp-nav-inner,.tp-menu>summary,.tc-languages a,.sc-bar nav>a){border-radius:2px!important;box-shadow:none!important}
+html[data-convergencia-page] .cv-context :is(.tc-languages,.tc-language,.tc-lang,.tc-lang-switch) a[aria-current=page]{background:var(--cv-signal)!important;color:var(--cv-on)!important}
+html[data-convergencia-page] .cv-context :is(.tp-menu[open] summary,.tp-nav-inner>a[aria-current=page]){border-color:var(--cv-signal)!important}
+html[data-convergencia-page][data-cv-family=support] .feature-ticket{background:var(--cv-surface)!important;color:var(--cv-white)!important;border:1px solid var(--cv-rail)!important;border-radius:2px!important;padding:14px!important}
+html[data-convergencia-page][data-cv-family=support] .feature-ticket .detail-plate{background:#17181e!important;color:#ffad93!important;border-radius:2px!important;box-shadow:none!important}
+html[data-convergencia-page][data-cv-family=support] .feature-ticket :is(svg,figcaption,.detail-plate-code){color:#ffc0a9!important;opacity:1!important}
+html[data-convergencia-page][data-cv-family=support] .feature-ticket :is(li,span){color:var(--cv-white)!important}
+html[data-convergencia-page][data-cv-family=tool] main .cv-opening{min-height:250px!important;padding-block:clamp(25px,4vw,48px)!important}
+html[data-convergencia-page][data-cv-family=tool] main .cv-opening::after{opacity:.45}
+html[data-convergencia-page][data-cv-family=tool] main .workspace .panel h2{font-size:clamp(1.2rem,2.2vw,1.9rem)!important}
+html[data-convergencia-page][data-cv-route^="servico-"] main .cv-opening{min-height:390px;padding-block:42px!important}
+html[data-convergencia-page][data-cv-route^="servico-"] .sd-ficha-guide{margin-bottom:0!important;padding-bottom:0!important}
+html[data-convergencia-page] .cv-opening h1 span{color:inherit}
+html[data-convergencia-page] .cv-opening :is(h1,h2,h3) em{font-family:inherit;font-style:normal;color:var(--cv-signal)}
+html[data-convergencia-page] .cv-context a{max-width:100%;overflow-wrap:normal}
+html[data-convergencia-page] .cv-opening :is(.guide-title,.station-intro-copy,.tc-lead-copy,.aa-hero>div,.feature-copy){min-width:0}
+@media(max-width:600px){html[data-convergencia-page][data-cv-route^="servico-"] main .cv-opening{min-height:0;padding-block:25px!important}html[data-convergencia-page] .cv-context-extras .ao-rail-inner{justify-content:flex-start;gap:8px}.cv-mast .cv-mark img{width:30px;height:30px}}

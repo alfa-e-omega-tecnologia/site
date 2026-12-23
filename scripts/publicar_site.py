@@ -287,6 +287,8 @@ for name in portal_pages:
         continue
     target = output / name
     html = target.read_text(encoding="utf-8")
+    if 'data-convergencia-page="true"' in html:
+        continue
     # A redirect is not a page with a navigable masthead.
     found = re.search(r"<header\b[^>]*>.*?</header>", html, re.IGNORECASE | re.DOTALL)
     if found is None:
@@ -348,31 +350,38 @@ for name in portal_pages:
 # Bundle the support entry's same-directory cascade; do not touch other routes.
 support_home = output / "suporte-informatica.html"
 support_html = support_home.read_text(encoding="utf-8")
-support_head = re.search(r"<head\b[^>]*>.*?</head>", support_html, re.S | re.I)
-if support_head is None:
-    raise RuntimeError("Suporte sem head")
-support_styles = list(re.finditer(
-    r'<link rel="stylesheet" href="(?:\./)?(assets/[^"?]+\.css)(?:\?[^"]*)?">', support_head[0]
-))
-if len(support_styles) < 2:
-    raise RuntimeError("Folhas de estilo do Suporte ausentes")
-support_parts = []
-for match in support_styles:
-    css_path = output / match[1]
-    if css_path.parent != output / "assets":
-        raise RuntimeError("Folha do Suporte fora do diretório esperado")
-    content = css_path.read_text(encoding="utf-8")
-    if re.search(r"@(charset|import)\b", content, re.I):
-        raise RuntimeError("Folha do Suporte não concatenável: " + str(css_path.name))
-    support_parts.append("/* " + css_path.name + " */\n" + content)
-support_bundle = ("\n\n".join(support_parts) + "\n").encode()
-support_token = hashlib.sha256(support_bundle).hexdigest()[:12]
-(output / "assets" / "ao-suporte-bundle.css").write_bytes(support_bundle)
-support_head_new = support_head[0]
-for i in range(len(support_styles)-1, -1, -1):
-    match = support_styles[i]
-    replacement = ('<link rel="stylesheet" href="assets/ao-suporte-bundle.css?v=' +
-                   support_token + '">') if i == 0 else ""
-    support_head_new = support_head_new[:match.start()] + replacement + support_head_new[match.end():]
-support_home.write_text(support_html[:support_head.start()] + support_head_new +
-                        support_html[support_head.end():], encoding="utf-8")
+if 'data-convergencia-page="true"' not in support_html:
+    support_head = re.search(r"<head\b[^>]*>.*?</head>", support_html, re.S | re.I)
+    if support_head is None:
+        raise RuntimeError("Suporte sem head")
+    support_styles = list(re.finditer(
+        r'<link rel="stylesheet" href="(?:\./)?(assets/[^"?]+\.css)(?:\?[^"]*)?">', support_head[0]
+    ))
+    if len(support_styles) < 2:
+        raise RuntimeError("Folhas de estilo do Suporte ausentes")
+    support_parts = []
+    for match in support_styles:
+        css_path = output / match[1]
+        if css_path.parent != output / "assets":
+            raise RuntimeError("Folha do Suporte fora do diretório esperado")
+        content = css_path.read_text(encoding="utf-8")
+        if re.search(r"@(charset|import)\b", content, re.I):
+            raise RuntimeError("Folha do Suporte não concatenável: " + str(css_path.name))
+        support_parts.append("/* " + css_path.name + " */\n" + content)
+    support_bundle = ("\n\n".join(support_parts) + "\n").encode()
+    support_token = hashlib.sha256(support_bundle).hexdigest()[:12]
+    (output / "assets" / "ao-suporte-bundle.css").write_bytes(support_bundle)
+    support_head_new = support_head[0]
+    for i in range(len(support_styles)-1, -1, -1):
+        match = support_styles[i]
+        replacement = ('<link rel="stylesheet" href="assets/ao-suporte-bundle.css?v=' +
+                       support_token + '">') if i == 0 else ""
+        support_head_new = support_head_new[:match.start()] + replacement + support_head_new[match.end():]
+    support_home.write_text(support_html[:support_head.start()] + support_head_new +
+                            support_html[support_head.end():], encoding="utf-8")
+else:
+    # The adapted page already references the legacy bundle and the Convergência
+    # CSS files independently. Rebuild the exact compatibility bundle.
+    legacy_support_files = ['negocios.css', 'suporte-local.css', 'suporte-oficina.css', 'oficina-expansao.css', 'ao-navegacao.css', 'suporte-cinema.css', 'ao-mobile-polish.css', 'ao-shop-theme.css', 'ao-portal-corporativo.css', 'suporte-corporativo.css', 'ao-identidade.css', 'ao-tech-support.css', 'ao-tech-navigation.css', 'ao-portal-headers.css']
+    legacy_support_parts = ['/* ' + n + ' */\n' + (output / 'assets' / n).read_text(encoding='utf-8') for n in legacy_support_files]
+    (output / 'assets' / 'ao-suporte-bundle.css').write_bytes(('\n\n'.join(legacy_support_parts) + '\n').encode())

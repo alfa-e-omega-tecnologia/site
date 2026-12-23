@@ -1,0 +1,128 @@
+/* Convergência: project / institutional / tool adaptations.
+   Preserves original markup, art, data, hidden states, controls and JS. */
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]){
+ --cv-feature-surface:#171920;
+ --cv-feature-raised:#20232c;
+ --cv-feature-input:#11131a;
+ --cv-feature-ink:var(--cv-white,#f6f2eb);
+ --cv-feature-copy:var(--cv-quiet,#c4c6cf);
+ --cv-feature-accent:var(--cv-signal,#ff967d);
+ --cv-feature-on:#231512;
+ --cv-feature-edge:var(--cv-rail,#3f414b);
+ --cv-feature-link:#f7b7a7;
+ --cv-feature-warm:#eaca9e;
+ --cv-feature-positive:#addec9;
+ --cv-feature-info:#b6d6eb;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]):is([data-theme="light"],[data-home-theme="light"]){
+ --cv-feature-surface:#f8f3ec;--cv-feature-raised:#ede4dc;--cv-feature-input:#fffaf3;
+ --cv-feature-ink:#272629;--cv-feature-copy:#4d4b50;--cv-feature-accent:#983d27;
+ --cv-feature-on:#fff7ee;--cv-feature-edge:#a39a92;--cv-feature-link:#903e2e;
+ --cv-feature-warm:#7a4b24;--cv-feature-positive:#295f47;--cv-feature-info:#345b74;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) :is(body,main){
+ --bg:var(--cv-bg,#101115);--panel:var(--cv-feature-surface);--line:var(--cv-feature-edge);
+ --text:var(--cv-feature-ink);--muted:var(--cv-feature-copy);--blue:var(--cv-feature-link);
+ --gold:var(--cv-feature-warm);--ice:var(--cv-feature-link);
+ --ts-bg:var(--cv-bg,#101115);--ts-head:var(--cv-feature-input);--ts-ink:var(--cv-feature-ink);
+ --ts-copy:var(--cv-feature-copy);--ts-line:var(--cv-feature-edge);--ts-panel:var(--cv-feature-surface);
+ --ts-soft:var(--cv-feature-raised);--ts-cyan:var(--cv-feature-link);
+ --ts-copper:var(--cv-feature-warm);--ts-on:var(--cv-feature-on);
+ --ao-canvas:var(--cv-bg,#101115);--ao-chrome:var(--cv-feature-input);
+ --ao-surface:var(--cv-feature-surface);--ao-elevated:var(--cv-feature-raised);
+ --ao-edge:var(--cv-feature-edge);--ao-text:var(--cv-feature-ink);--ao-secondary:var(--cv-feature-copy);
+ --ao-accent:var(--cv-feature-accent);--ao-on-accent:var(--cv-feature-on);--ao-warmth:var(--cv-feature-warm);
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) body{
+ color:var(--cv-feature-ink);background:var(--cv-bg,#101115);
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]):is([data-home-theme="light"],[data-theme="light"]) body{
+ background:#f4eee7;color:var(--cv-feature-ink);--bg:#f4eee7;--ts-bg:#f4eee7;--ao-canvas:#f4eee7;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main{
+ color:var(--cv-feature-ink);min-width:0;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) :is(.tc-header,.ts-site-head,.db-portal-header,.tp-navigation,.tc-rail,.ao-portal-rail){
+ background:var(--cv-feature-input);border-color:var(--cv-feature-edge);color:var(--cv-feature-ink);
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) :is(.tc-nav a[aria-current="page"],.ts-top nav a:hover,.tc-header a:focus-visible){
+ color:var(--cv-feature-ink);background:var(--cv-feature-raised);border-color:var(--cv-feature-edge);
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.tc-lead .eyebrow,.ts-kicker,.eyebrow,.stamp,.label,.sector-id){
+ color:var(--cv-feature-accent);font-size:max(.76rem,12px);font-weight:700;letter-spacing:.12em;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.cv-opening,.tc-lead,.ts-hero,.portfolio-intro){
+ gap:clamp(1.3rem,4vw,4rem);padding-block:clamp(2.5rem,6vw,5.6rem);
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.cv-opening,.tc-lead,.ts-hero,.portfolio-intro) h1{
+ color:var(--cv-feature-ink);font-size:clamp(2.6rem,6vw,5.8rem);font-weight:650;letter-spacing:-.065em;line-height:1.01;max-width:17ch;overflow-wrap:anywhere;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.cv-opening h1 em,.tc-lead h1 em,h1 .accent){
+ color:var(--cv-feature-accent);
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.lead,.ts-lead,.intro,.hint,.source,.description,.notice p,.service p,.sample p,.tc-paths p,.directory p,.next p){
+ color:var(--cv-feature-copy);line-height:1.6;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.primary,.ts-primary,.tc-primary,button.primary){
+ background:var(--cv-feature-accent)!important;color:var(--cv-feature-on)!important;border-color:var(--cv-feature-accent)!important;
+ border-radius:4px;min-height:44px;font-weight:700;white-space:normal;overflow-wrap:anywhere;max-width:100%;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.secondary,.pp-cats a,button:not(.primary),select,input,textarea){
+ color:var(--cv-feature-ink);background:var(--cv-feature-input);border-color:var(--cv-feature-edge);border-radius:4px;min-width:0;max-width:100%;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(label,.meta,.notice,.hint){color:var(--cv-feature-copy)}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(a,button,input,textarea,select,summary):focus-visible{
+ outline:3px solid var(--cv-feature-accent);outline-offset:3px;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.service,.sample,.brief,.ts-card,.ts-note,.ts-final,.directory li,.next,.panel,.hero-panel,.pp-board,.pp-marketing .ts-section){
+ color:var(--cv-feature-ink);background:var(--cv-feature-surface);border-color:var(--cv-feature-edge);border-radius:5px;min-width:0;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"]) main :is(.service,.ts-card,.sector-grid article,.directory li){
+ border:0;border-top:1px solid var(--cv-feature-edge);border-radius:0;background:transparent;
+ padding:clamp(1rem,2vw,1.6rem) clamp(.3rem,1vw,.9rem) 1.5rem;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.hero-panel,.pp-board,.ts-visual){
+ background:linear-gradient(145deg,var(--cv-feature-raised),var(--cv-feature-surface) 72%);
+ border:1px solid var(--cv-feature-edge);border-radius:7px;box-shadow:0 16px 32px #0002;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main .ts-visual .ts-shape{stroke:var(--cv-feature-link)}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main .ts-visual .ts-node{stroke:var(--cv-feature-accent)}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main .status{
+ color:var(--cv-feature-warm);border-color:var(--cv-feature-edge);background:var(--cv-feature-surface);font-size:.77rem;
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main .status.piloto{color:var(--cv-feature-positive)}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main .status.desenvolvimento{color:var(--cv-feature-info)}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.table-scroll,.preview){
+ overflow-x:auto;max-width:100%;background:var(--cv-feature-input);border:1px solid var(--cv-feature-edge);
+}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(th,td,caption){color:var(--cv-feature-ink);border-color:var(--cv-feature-edge)}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main th{background:var(--cv-feature-raised);font-weight:700}
+html[data-convergencia-page][data-cv-family="tool"] main :is(.workspace,.panel,.sales,.preview){min-width:0;max-width:100%}
+html[data-convergencia-page][data-cv-family="tool"] main .workspace{gap:clamp(.75rem,2vw,1.25rem);margin:0 auto}
+html[data-convergencia-page][data-cv-family="tool"] main .panel{padding:clamp(1rem,2.5vw,1.5rem)}
+html[data-convergencia-page][data-cv-family="tool"] main textarea{background:var(--cv-feature-input);color:var(--cv-feature-ink);font-size:1rem;min-height:184px}
+html[data-convergencia-page][data-cv-family="tool"] main #status.error{border-color:var(--cv-feature-accent);color:var(--cv-feature-ink)}
+html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) body>footer:not(.cv-footer){
+ background:var(--cv-feature-input);color:var(--cv-feature-copy);border-color:var(--cv-feature-edge);
+}
+/* Existing desktop/sidebar interactions remain intact; only clamp wide
+   content and collapse intrinsic columns inside the affected mobile pages. */
+@media(max-width:760px){
+ html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.tc-lead,.ts-hero,.hero,.workspace){
+  grid-template-columns:minmax(0,1fr);gap:1.05rem;min-width:0;
+ }
+ html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.grid,.ts-grid,.sector-grid,.filters){
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;
+ }
+ html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.pp-board,.ts-visual,.pp-art,.hero-panel,.tc-rail){
+  min-width:0;max-width:100%;
+ }
+}
+@media(max-width:480px){
+ html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.grid,.ts-grid,.sector-grid,.filters){grid-template-columns:minmax(0,1fr)}
+ html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.cv-opening,.tc-lead,.ts-hero,.portfolio-intro) h1{font-size:clamp(2.1rem,10vw,3.1rem);line-height:1.05;}
+ html[data-convergencia-page][data-cv-family="tool"] main input[type="file"]{width:100%;max-width:100%;min-width:0;}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-convergencia-page]:is([data-cv-family="projects"],[data-cv-family="institutional"],[data-cv-family="tool"]) main :is(.ts-visual,.pp-board,.hero-panel){transition:none}
+}

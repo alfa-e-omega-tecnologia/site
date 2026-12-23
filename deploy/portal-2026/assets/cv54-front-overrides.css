@@ -1,0 +1,410 @@
+/* Convergência — ajustes de famílias formativas e criativas.
+   Exclusivamente páginas marcadas pelo integrador; não atinge a Plataforma Global.
+   Os SVGs, a navegação contextual, o acervo, o jogo e o certificado continuam nativos. */
+html[data-convergencia-page][data-cv-family="academy"]{
+  --cv-front-accent: #bbd5dd;
+  --cv-front-night: #242c35;
+  --cv-front-shadow: #151c24;
+  --cv-front-line: #697782;
+}
+html[data-convergencia-page][data-cv-family="studio"]{
+  --cv-front-accent: #ffb5a6;
+  --cv-front-night: #342128;
+  --cv-front-shadow: #21191e;
+  --cv-front-line: #875f5c;
+}
+html[data-convergencia-page][data-cv-family="verso"]{
+  --cv-front-accent: #c6d4d0;
+  --cv-front-night: #233237;
+  --cv-front-shadow: #16242c;
+  --cv-front-line: #61777b;
+}
+html[data-convergencia-page][data-home-theme="light"][data-cv-family="academy"]{
+  --cv-front-accent:#345361;--cv-front-night:#ecebe5;--cv-front-shadow:#e1e4df;--cv-front-line:#a1aaa8;
+}
+html[data-convergencia-page][data-home-theme="light"][data-cv-family="studio"]{
+  --cv-front-accent:#9c443b;--cv-front-night:#efe2da;--cv-front-shadow:#e5d6cd;--cv-front-line:#a77d74;
+}
+html[data-convergencia-page][data-home-theme="light"][data-cv-family="verso"]{
+  --cv-front-accent:#3d625d;--cv-front-night:#e5e9df;--cv-front-shadow:#d9dfda;--cv-front-line:#9baaa3;
+}
+
+/* Academy: um atlas editorial de aprendizado, com números de trilha em vez de
+   um mosaico de cards artificiais. A estrutura e os nomes de aulas permanecem. */
+html[data-convergencia-page][data-cv-family="academy"] body.aa-studio{
+  --aa-bg:var(--cv-bg);--aa-panel:var(--cv-front-shadow);
+  --aa-line:var(--cv-front-line);--aa-text:var(--cv-white);
+  --aa-quiet:var(--cv-quiet);--aa-blue:var(--cv-front-accent);
+  --aa-gold:var(--cv-signal);--aa-on:var(--cv-bg);
+  background:radial-gradient(ellipse at 92% 8%,var(--cv-front-night),transparent 37rem),var(--cv-bg);
+  color:var(--cv-white);
+}
+html[data-convergencia-page][data-cv-family="academy"] body.aa-studio .aa-wrap{
+  width:min(100% - clamp(2rem,7vw,7rem),80rem); min-width:0;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-hero{
+  position:relative; isolation:isolate; gap:clamp(1.25rem,4vw,4.5rem);
+  min-height:clamp(25rem,63vh,40rem);padding:clamp(2rem,6vw,5.25rem) 0;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cv-front-line),transparent);pointer-events:none;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-hero h1{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:clamp(2.9rem,6.9vw,6.45rem);font-weight:650;
+  letter-spacing:-.058em;line-height:1.01;overflow-wrap:normal;word-break:normal;
+  color:var(--cv-white);
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-hero h1 em{color:var(--cv-front-accent)}
+html[data-convergencia-page][data-cv-family="academy"] .aa-art{
+  align-self:center;min-width:0;padding:0;margin:0;background:transparent;
+  border:0;border-radius:0;overflow:hidden;box-shadow:none;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-art svg{
+  display:block;width:100%;height:auto;
+  filter:drop-shadow(0 1rem 2rem #10111530);
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-art figcaption{
+  color:var(--cv-quiet);border-color:var(--cv-rail);gap:.4rem .7rem;flex-wrap:wrap;
+  padding:.7rem .1rem;line-height:1.55;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-studio .aa-main-cta{
+  border-radius:2px;background:var(--cv-signal);color:#181717;
+  min-height:44px;padding:.65rem 1rem;font-weight:750;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-kicker{
+  letter-spacing:.12em;font-size:.77rem;color:var(--cv-signal);line-height:1.45;
+}
+html[data-convergencia-page][data-cv-family="academy"] :is(.aa-library,.aa-learning,.aa-future){
+  padding-block:clamp(2.2rem,5vw,4.2rem);border-color:var(--cv-rail);
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-studio h2{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:clamp(1.8rem,3.8vw,3.7rem);font-weight:610;line-height:1.08;
+  letter-spacing:-.045em;overflow-wrap:normal;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-poster-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.2rem,3vw,2.5rem);margin-top:2rem;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-poster{
+  display:grid;grid-template-columns:minmax(6.5rem,.35fr) minmax(0,1fr);
+  align-items:stretch;gap:clamp(.8rem,1.5vw,1.4rem);border:0;
+  border-block-start:1px solid var(--cv-rail);background:transparent;border-radius:0;
+  padding:.85rem 0;min-width:0;overflow:visible;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-cover{
+  height:auto;min-height:9rem;align-self:stretch;border-radius:0;
+  background:linear-gradient(140deg,var(--cover),#171922);
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-cover span{
+  font-size:clamp(3.8rem,6vw,6.2rem);color:var(--plate);
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-poster-copy{
+  padding:.45rem 0;min-width:0;gap:.25rem;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-poster h3{
+  font-size:clamp(1.1rem,1.8vw,1.48rem);font-weight:650;line-height:1.2;overflow-wrap:anywhere;
+}
+html[data-convergencia-page][data-cv-family="academy"] :is(.aa-poster p:not(.aa-kicker),.aa-corporate article p){
+  font-size:.98rem;line-height:1.6;color:var(--cv-quiet);
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-poster a{color:var(--cv-front-accent);min-height:44px}
+html[data-convergencia-page][data-cv-family="academy"] .aa-learning ol{
+  border:0;border-inline-start:2px solid var(--cv-signal);border-radius:0;background:transparent;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-corporate article{
+  border:0;border-top:1px solid var(--cv-front-line);border-radius:0;
+  background:transparent;padding:1.1rem .35rem;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-training-brief{
+  border:1px solid var(--cv-front-line);border-radius:0;
+  background:linear-gradient(125deg,var(--cv-front-night),var(--cv-bg));gap:1rem;
+}
+html[data-convergencia-page][data-cv-family="academy"] .aa-future li{
+  border-radius:2px;border-color:var(--cv-rail);
+}
+
+/* Student area + printable certificate. Screen only: preserve native print sheet,
+   controls, disabled states, exercise checkboxes and demo watermark. */
+@media screen{
+html[data-convergencia-page][data-cv-family="academy"] body:has(#trilha):has(#certificado){
+  --bg:var(--cv-bg);--surface:var(--cv-front-shadow);--rule:var(--cv-front-line);
+  --gold:var(--cv-front-accent);--text:var(--cv-white);--secondary:var(--cv-quiet);
+  background:var(--cv-bg);color:var(--cv-white);
+}
+html[data-convergencia-page][data-cv-family="academy"] body:has(#trilha):has(#certificado) .site-head{
+  background:transparent;border-color:var(--cv-rail);
+}
+html[data-convergencia-page][data-cv-family="academy"] body:has(#trilha):has(#certificado) .wrap{
+  width:min(100% - clamp(2rem,7vw,6rem),75rem);
+}
+html[data-convergencia-page][data-cv-family="academy"] body:has(#trilha):has(#certificado) .hero{
+  color:var(--cv-white);padding:clamp(2rem,6vw,4.5rem) 0;
+  background:linear-gradient(115deg,transparent,var(--cv-front-night));
+  border:0;border-radius:0;border-bottom:1px solid var(--cv-rail);
+}
+html[data-convergencia-page][data-cv-family="academy"] body:has(#trilha):has(#certificado) .hero h1{
+  font-size:clamp(2.8rem,6.4vw,6rem);font-weight:650;letter-spacing:-.055em;line-height:1.02;
+  overflow-wrap:normal;word-break:normal;
+}
+html[data-convergencia-page][data-cv-family="academy"] #trilha .card{
+  background:transparent;border-radius:0;border:0;border-top:1px solid var(--cv-front-line);
+  padding:clamp(1.1rem,4vw,2rem) .2rem;
+}
+html[data-convergencia-page][data-cv-family="academy"] :is(.progress-card,.notice){
+  border-radius:2px;border-color:var(--cv-front-line);
+}
+html[data-convergencia-page][data-cv-family="academy"] body:has(#trilha):has(#certificado) .actions .primary{
+  background:var(--cv-signal);border-color:var(--cv-signal);color:#181717;border-radius:2px;
+}
+html[data-convergencia-page][data-cv-family="academy"] #certificado .ao-cert-tools{
+  background:var(--cv-front-shadow);color:var(--cv-white);border-color:var(--cv-front-line);
+}
+html[data-convergencia-page][data-cv-family="academy"] #certificado .ao-cert-tools :is(input,select,button){
+  min-height:44px;max-width:100%;font:inherit;
+}
+html[data-convergencia-page][data-cv-family="academy"] #certificado .ao-cert-tools button:disabled{
+  opacity:.6;cursor:not-allowed;
+}
+}
+
+/* Course pages inherit support styles in the current site. Replace only the
+   visual wrapper, keep route trail, context, illustrations and enrollment CTA. */
+html[data-convergencia-page][data-cv-family="academy"] body.guide-page{
+  --bg:var(--cv-bg);--panel:var(--cv-front-shadow);--line:var(--cv-front-line);
+  --text:var(--cv-white);--muted:var(--cv-quiet);--blue:var(--cv-front-accent);
+  --gold:var(--cv-signal);background:var(--cv-bg);color:var(--cv-white);
+}
+html[data-convergencia-page][data-cv-family="academy"] body.guide-page .guide-main{
+  gap:clamp(1.7rem,4vw,3.7rem);
+}
+html[data-convergencia-page][data-cv-family="academy"] body.guide-page .guide-opening{
+  background:radial-gradient(ellipse at 90% 20%,var(--cv-front-night),transparent 74%),var(--cv-bg);
+  border:0;border-block:1px solid var(--cv-rail);border-radius:0;box-shadow:none;
+  padding:clamp(1.75rem,5vw,4.5rem) clamp(.35rem,2vw,1.5rem);min-width:0;
+}
+html[data-convergencia-page][data-cv-family="academy"] .guide-opening h1{
+  font-size:clamp(2.6rem,5.6vw,5.25rem);line-height:1.035;letter-spacing:-.055em;
+  overflow-wrap:normal;word-break:normal;max-width:19ch;text-wrap:balance;
+}
+html[data-convergencia-page][data-cv-family="academy"] .guide-opening .guide-title>svg{
+  color:var(--cv-front-accent);background:transparent;border:0;border-radius:0;
+  align-self:start;flex:none;
+}
+html[data-convergencia-page][data-cv-family="academy"] .story-panel{
+  border:0;border-block:1px solid var(--cv-rail);border-radius:0;box-shadow:none;
+  background:linear-gradient(140deg,var(--cv-front-shadow),transparent);
+  padding:clamp(1.1rem,3vw,2.5rem) 0;
+}
+html[data-convergencia-page][data-cv-family="academy"] .story-panel figure img{
+  border:0;border-radius:0;display:block;max-width:100%;height:auto;
+}
+html[data-convergencia-page][data-cv-family="academy"] .story-panel figcaption{
+  color:var(--cv-quiet);font-size:.8rem;
+}
+html[data-convergencia-page][data-cv-family="academy"] :is(.guide-note,.story-signals li){
+  border-radius:0;background:transparent;border-color:var(--cv-front-line);
+}
+html[data-convergencia-page][data-cv-family="academy"] .guide-note{border:0;border-top:1px solid var(--cv-front-line)}
+
+/* Studio: same palette and scale as the home, with a film/editorial material.
+   Keep the waveform artwork and distinct typography in the wordmark. */
+html[data-convergencia-page][data-cv-family="studio"] body.studio-editorial{
+  --page:var(--cv-bg);--ink:var(--cv-white);--muted:var(--cv-quiet);
+  --accent:var(--cv-front-accent);--focus:var(--cv-signal);
+  --card:var(--cv-front-shadow);--line:var(--cv-front-line);--radius:2px;
+  background:radial-gradient(ellipse at 86% 6%,var(--cv-front-night),transparent 42rem),var(--cv-bg);
+  color:var(--cv-white);
+}
+html[data-convergencia-page][data-cv-family="studio"] body.studio-editorial .studio-opening{
+  border:0;border-block-end:1px solid var(--cv-rail);margin-block:0 2rem;
+  padding-block:clamp(2rem,6vw,5.2rem);gap:clamp(1.4rem,4vw,4.5rem);
+  align-items:center;min-height:clamp(22rem,60vh,38rem);
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-opening h1{
+  color:var(--cv-white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:clamp(3.5rem,7.8vw,7.05rem);font-weight:650;
+  letter-spacing:-.066em;line-height:.98;overflow-wrap:normal;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-opening h1 em{
+  font-family:Georgia,serif;font-weight:400;color:var(--cv-front-accent);
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .studio-art{
+  background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-art svg{
+  filter:drop-shadow(0 1rem 2rem #0003);max-width:100%;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-art figcaption{
+  color:var(--cv-quiet);border-color:var(--cv-front-line);
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .studio-ctas a{
+  border-radius:2px;border-color:var(--cv-front-line);
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .studio-ctas a:first-child{
+  background:var(--cv-signal);color:#181717;border-color:var(--cv-signal);
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .studio-feature{
+  border:0;border-inline-start:2px solid var(--cv-signal);border-radius:0;
+  background:linear-gradient(125deg,var(--cv-front-night),var(--cv-bg));
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial h2{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:clamp(1.8rem,4vw,3.5rem);font-weight:615;line-height:1.08;letter-spacing:-.046em;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .filter{
+  border-radius:0;border:0;border-block:1px solid var(--cv-rail);background:transparent;padding:.75rem 0;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .filter :is(input,select,button){
+  border-radius:2px;background:var(--cv-front-shadow);
+  color:var(--cv-white);border:1px solid var(--cv-front-line);min-height:44px;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .shelf{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .shelf article{
+  display:grid;grid-template-columns:minmax(5rem,.38fr) minmax(0,1fr);
+  gap:1.15rem;border:0;border-top:1px solid var(--cv-rail);
+  background:transparent;border-radius:0;overflow:visible;padding:.9rem 0;min-width:0;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .poster{
+  width:100%;aspect-ratio:4/5;align-self:start;border:0;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .tile{
+  padding:.15rem 0;min-width:0;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .tile h3{
+  font-size:clamp(1.1rem,2vw,1.6rem);letter-spacing:-.03em;overflow-wrap:anywhere;
+}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .tile details{border-color:var(--cv-front-line)}
+html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .tile summary{min-height:44px}
+
+/* Film downloads can belong to Technology or Studio in integration. Scope by
+   the real route or presence of this exact guide, without changing offer facts. */
+html[data-convergencia-page][data-ao-portal="downloads-filmes.html"] body.guide-page,
+html[data-convergencia-page][data-cv-family="studio"] body.guide-page{
+  --bg:var(--cv-bg);--panel:var(--cv-front-shadow,var(--cv-rail));--line:var(--cv-front-line,var(--cv-rail));
+  --text:var(--cv-white);--muted:var(--cv-quiet);--blue:var(--cv-front-accent,var(--cv-signal));--gold:var(--cv-signal);
+  background:var(--cv-bg);color:var(--cv-white);
+}
+html[data-convergencia-page]:is([data-ao-portal="downloads-filmes.html"],[data-cv-family="studio"]) body.guide-page .guide-opening{
+  border:0;border-block:1px solid var(--cv-rail);border-radius:0;box-shadow:none;
+  background:radial-gradient(ellipse at 91% 10%,var(--cv-front-night,#32272c),transparent 66%),var(--cv-bg);
+  padding:clamp(1.5rem,5vw,4rem) .5rem;
+}
+html[data-convergencia-page]:is([data-ao-portal="downloads-filmes.html"],[data-cv-family="studio"]) body.guide-page .story-panel{
+  border-radius:0;background:transparent;border:0;border-block:1px solid var(--cv-rail);box-shadow:none;
+}
+html[data-convergencia-page]:is([data-ao-portal="downloads-filmes.html"],[data-cv-family="studio"]) body.guide-page :is(.download-entry,.service){
+  border-radius:0;border-color:var(--cv-rail);background:transparent;box-shadow:none;
+}
+html[data-convergencia-page]:is([data-ao-portal="downloads-filmes.html"],[data-cv-family="studio"]) body.guide-page .download-entry a{overflow-wrap:anywhere}
+
+/* Alfaverso: dark atlas as a scene, rather than nested boxes. Its authored
+   island/map still frames the narrative, and the interactive puzzle stays intact. */
+html[data-convergencia-page][data-cv-family="verso"]{
+  --ao-canvas:var(--cv-bg);--ao-chrome:var(--cv-bg);
+  --ao-surface:var(--cv-front-shadow);--ao-elevated:var(--cv-front-night);
+  --ao-text:var(--cv-white);--ao-secondary:var(--cv-quiet);
+  --ao-edge:var(--cv-front-line);--ao-accent:var(--cv-front-accent);
+  --ao-on-accent:#171918;--ao-warmth:var(--cv-signal);
+}
+html[data-convergencia-page][data-cv-family="verso"][data-home-theme="light"]{--ao-on-accent:#fff}
+html[data-convergencia-page][data-cv-family="verso"] body.av-site{
+  background:radial-gradient(ellipse at 78% 9%,var(--cv-front-night),transparent 48rem),var(--cv-bg);
+  color:var(--cv-white);
+}
+html[data-convergencia-page][data-cv-family="verso"] body.av-site main section.hero{
+  min-height:clamp(25rem,63vh,40rem);
+  border:0;border-block-end:1px solid var(--cv-rail);border-radius:0;
+  margin-block:0 2.5rem;padding:clamp(2rem,5vw,4.5rem) .1rem;
+  background:transparent;overflow:visible;gap:clamp(1.1rem,4vw,4.5rem);
+}
+html[data-convergencia-page][data-cv-family="verso"] body.av-site #titulo{
+  color:var(--cv-white);font-size:clamp(3.4rem,7.9vw,7rem);font-weight:680;
+  line-height:.97;letter-spacing:-.063em;overflow-wrap:normal;word-break:normal;
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-site #titulo span{color:var(--cv-front-accent)}
+html[data-convergencia-page][data-cv-family="verso"] .av-site .av-deck{
+  font-size:clamp(1.55rem,3.7vw,3rem);line-height:1.07;
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-map{
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-map svg{width:100%;height:auto}
+html[data-convergencia-page][data-cv-family="verso"] .av-map figcaption{
+  color:var(--cv-quiet);border-color:var(--cv-rail);padding:.75rem 0;
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-hero-actions a{
+  border-radius:2px;border-color:var(--cv-front-line);color:var(--cv-white);
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-hero-actions a.primary{
+  background:var(--cv-signal);border-color:var(--cv-signal);color:#181717;
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-site .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-site .grid .card{
+  background:transparent;border:0;border-top:1px solid var(--cv-front-line);border-radius:0;
+  padding:clamp(1.2rem,3vw,2.25rem) .2rem;
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-site .grid .card h3{
+  font-size:clamp(1.1rem,2.1vw,1.65rem);line-height:1.2;
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-site #missao{
+  border:0;border-block:1px solid var(--cv-rail);border-radius:0;
+  background:linear-gradient(135deg,var(--cv-front-night),var(--cv-bg));
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-site #av-game{
+  border-radius:2px;border-color:var(--cv-front-line);
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-site .actions button{
+  border-radius:2px;min-height:44px;
+}
+html[data-convergencia-page][data-cv-family="verso"] .av-site .actions button:disabled{
+  cursor:not-allowed;opacity:.62;
+}
+
+/* Preserve reading flow in mobile; no overlay on links, captions or forms. */
+@media(max-width:850px){
+  html[data-convergencia-page][data-cv-family="academy"] .aa-hero,
+  html[data-convergencia-page][data-cv-family="studio"] body.studio-editorial main section.studio-opening,
+  html[data-convergencia-page][data-cv-family="verso"] body.av-site main section.hero{
+    grid-template-columns:minmax(0,1fr);min-height:0;gap:1.5rem;
+  }
+  html[data-convergencia-page][data-cv-family="academy"] .aa-art,
+  html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .studio-art,
+  html[data-convergencia-page][data-cv-family="verso"] .av-map{
+    width:min(100%,36rem);max-width:100%;justify-self:start;
+  }
+  html[data-convergencia-page][data-cv-family="academy"] .aa-poster-grid,
+  html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .shelf{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  html[data-convergencia-page][data-cv-family="academy"] .aa-hero h1,
+  html[data-convergencia-page][data-cv-family="academy"] .guide-opening h1,
+  html[data-convergencia-page][data-cv-family="academy"] body:has(#trilha):has(#certificado) .hero h1{
+    font-size:clamp(2.1rem,9.7vw,3.2rem);max-width:100%;overflow-wrap:anywhere;
+  }
+  html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .studio-opening h1,
+  html[data-convergencia-page][data-cv-family="verso"] body.av-site #titulo{
+    font-size:clamp(2.65rem,12vw,4rem);max-width:100%;overflow-wrap:normal;
+  }
+  html[data-convergencia-page][data-cv-family="academy"] .aa-poster,
+  html[data-convergencia-page][data-cv-family="studio"] .studio-editorial .shelf article{
+    grid-template-columns:minmax(4.7rem,.35fr) minmax(0,1fr);gap:.8rem;
+  }
+  html[data-convergencia-page][data-cv-family="academy"] .aa-cover{min-height:7.4rem}
+  html[data-convergencia-page][data-cv-family="verso"] .av-site .grid{grid-template-columns:minmax(0,1fr)}
+  html[data-convergencia-page][data-cv-family="verso"] .av-site #missao{grid-template-columns:minmax(0,1fr)}
+  html[data-convergencia-page][data-cv-family="academy"] .guide-title{gap:.6rem;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-convergencia-page][data-cv-family="academy"] .aa-art,
+  html[data-convergencia-page][data-cv-family="studio"] .studio-art,
+  html[data-convergencia-page][data-cv-family="verso"] .av-map-light{
+    animation:none!important;transition:none!important;
+  }
+}

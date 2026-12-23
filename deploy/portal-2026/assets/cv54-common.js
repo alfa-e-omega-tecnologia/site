@@ -1,0 +1,10 @@
+'use strict';
+(()=>{const mast=document.querySelector('.cv-mast');if(!mast)return;const nav=mast.querySelector('.cv-nav'),menu=mast.querySelector('.cv-menu'),rows=[...mast.querySelectorAll('.cv-entry')];let open=null;
+function close(restore=false){if(!open)return;const b=open.querySelector('.cv-toggle');b.setAttribute('aria-expanded','false');open.querySelector('.cv-flyout').hidden=true;if(restore)b.focus();open=null}
+function show(row){if(open===row)return;close();open=row;row.querySelector('.cv-toggle').setAttribute('aria-expanded','true');row.querySelector('.cv-flyout').hidden=false}
+function mobileClose(){close();nav.classList.remove('cv-open');menu.setAttribute('aria-expanded','false')}
+rows.forEach(row=>{const b=row.querySelector('.cv-toggle');b.addEventListener('click',()=>open===row?close():show(row));row.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:1161px)').matches)show(row)});row.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover) and (min-width:1161px)').matches&&!row.contains(document.activeElement)&&open===row)close()});row.querySelectorAll('a').forEach(a=>a.addEventListener('click',mobileClose));});
+menu.addEventListener('click',()=>{const x=nav.classList.toggle('cv-open');menu.setAttribute('aria-expanded',String(x));if(!x)close()});
+document.addEventListener('pointerdown',e=>{if(!mast.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){e.preventDefault();e.stopImmediatePropagation();close(true)}else if(e.key==='Escape'&&nav.classList.contains('cv-open')){e.preventDefault();mobileClose();menu.focus()}},true);
+const line=mast.querySelector('.cv-reading');let pending=false;function progress(){const remain=document.documentElement.scrollHeight-innerHeight;line.style.transform='scaleX('+Math.min(1,Math.max(0,remain>0?scrollY/remain:0))+')';pending=false}addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(progress)}},{passive:true});addEventListener('resize',progress);progress();
+})();

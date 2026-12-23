@@ -202,5 +202,11 @@
   "assets/ao-tech-navigation.css",
   "assets/ao-tech-navigation.js",
   "assets/ao-tech-station.css",
-  "assets/ao-marketing-redirect.js"
+  "assets/ao-marketing-redirect.js",
+  "assets/cv54-common.css",
+  "assets/cv54-support-overrides.css",
+  "assets/cv54-front-overrides.css",
+  "assets/cv54-project-overrides.css",
+  "assets/cv54-finishing.css",
+  "assets/cv54-common.js"
 ]
