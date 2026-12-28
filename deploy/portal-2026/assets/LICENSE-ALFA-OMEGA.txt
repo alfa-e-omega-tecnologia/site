@@ -1,0 +1,40 @@
+﻿ALFA E ÔMEGA — AVISO DE DIREITOS E LICENÇA PROPRIETÁRIA
+Copyright © 2026 Alfa e Ômega. Todos os direitos reservados.
+
+1. Escopo
+Este aviso se aplica exclusivamente aos elementos próprios protegidos do portal
+institucional Alfa e Ômega (incluindo seu código-fonte, identidade visual e
+conteúdo autoral), na medida em que a Alfa e Ômega detenha os direitos
+patrimoniais correspondentes. Não é uma licença geral de todo o repositório.
+
+2. Reserva de direitos
+Salvo autorização prévia e expressa do titular ou permissões legais aplicáveis,
+não são autorizadas a reprodução, alteração, adaptação, redistribuição,
+licenciamento a terceiros ou exploração comercial dos elementos próprios
+protegidos. A disponibilização pública do portal e de seu código não constitui
+concessão de licença de código aberto nem de exploração comercial.
+
+3. Acesso e exceções
+O acesso e a navegação normais no portal público permanecem permitidos,
+inclusive uso legítimo de tecnologias assistivas, links e recursos necessários
+à exibição. Este aviso não restringe direitos, limitações e exceções
+asseguradas pela legislação aplicável, incluindo citações e demais usos
+legalmente permitidos. Também preserva autorizações válidas já concedidas e
+os direitos de visualização e fork previstos nos termos aplicáveis do GitHub,
+enquanto o repositório estiver público; isso não equivale a uma autorização
+geral para reutilização, redistribuição ou exploração comercial fora desses termos.
+
+4. Materiais de terceiros e projetos independentes
+Marcas, imagens, textos, bibliotecas, dependências, componentes, referências
+e demais materiais de terceiros permanecem sujeitos aos direitos e licenças
+dos respectivos titulares. Este aviso não revoga, substitui nem amplia essas
+licenças. Projetos independentes, incluindo a Plataforma Global de
+Evangelização (PGE) e Ludicamente, não são abrangidos por este aviso.
+
+5. Referências
+Lei nº 9.610/1998 (direitos autorais):
+https://www.planalto.gov.br/ccivil_03/leis/l9610.htm
+Lei nº 9.609/1998 (programas de computador):
+https://www.planalto.gov.br/ccivil_03/leis/l9609.htm
+GitHub — Licenciamento de repositórios:
+https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
