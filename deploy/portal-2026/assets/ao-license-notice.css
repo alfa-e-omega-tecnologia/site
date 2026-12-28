@@ -1,0 +1,5 @@
+/* Institutional notice only: no restriction on viewing, copying controls or accessibility. */
+footer.ao-license-footer{flex-wrap:wrap}
+footer .ao-license-notice{display:block;box-sizing:border-box;width:100%;max-width:100%;flex-basis:100%;grid-column:1/-1;margin:.85rem auto .2rem;padding:0 1rem;text-align:center;font-size:.82rem;line-height:1.5;color:inherit;overflow-wrap:anywhere}
+footer .ao-license-notice a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+footer .ao-license-notice a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
