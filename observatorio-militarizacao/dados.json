@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-30T17:51:03.897591+00:00",
-  "status": "ok",
+  "checked_at": "2026-12-31T17:58:58.804431+00:00",
+  "status": "parcial",
   "metrics": [
     {
       "id": "poverty",
@@ -1456,5 +1456,10 @@
       "url": "https://data.worldbank.org/indicator/SI.POV.DDAY?locations=1W"
     }
   ],
-  "errors": []
+  "errors": [
+    {
+      "id": "slums",
+      "reason": "TimeoutError"
+    }
+  ]
 }
